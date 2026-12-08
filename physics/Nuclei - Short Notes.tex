@@ -1,0 +1,342 @@
+% ======================================================================
+%  NUCLEI  |  JEE Main short notes
+%  Source of truth: NCERT Physics Class XII, Chapter 13 (2020-21)
+%  Compile: lualatex "Nuclei - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+\input{physics-style}
+
+\physicsheader{NUCLEI}{JEE Main revision \textperiodcentered\ NCERT Class XII, Ch.\ 13}
+
+\begin{document}
+
+\chapterbar{Nuclei}{size, binding energy, radioactivity}{NCERT Ch.\ 13 \S13.1--13.7 \textperiodcentered\ fission, fusion, decay law}{%
+\textbf{size} $R=R_0A^{1/3}$ \quad$\vert$\quad \textbf{binding} $E_b=\Delta Mc^2$ \quad$\vert$\quad \textbf{decay} $N=N_0e^{-\lambda t}$ \quad$\vert$\quad \textbf{activity} $R=\lambda N$}
+
+% ---------------------------------------------------------------- constants
+{\fontsize{6.45}{7.5}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\cellcolor{navy}\color{white}\bfseries 1 u & \cellcolor{navy}\color{white}\bfseries $m_p$ & \cellcolor{navy}\color{white}\bfseries $m_n$ & \cellcolor{navy}\color{white}\bfseries $R_0$ & \cellcolor{navy}\color{white}\bfseries 1 MeV & \cellcolor{navy}\color{white}\bfseries 1 Ci\\
+$931.5$ MeV/$c^2$ & $1.00727$ u & $1.00866$ u & $1.2$ fm & $1.6\times10^{-13}$ J & $3.7\times10^{10}$ Bq\\
+\end{tabularx}}
+\noteunit{$1$ u $=1.6605\times10^{-27}$ kg; $m_e=0.00055$ u. Nuclear masses are usually quoted in u; convert with 931.5 MeV/u.}
+
+\vspace{1.2mm}
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{COMPOSITION \& ISOTOPES}{cPurple}
+A nucleus has $Z$ protons and $N$ neutrons; the \kw{mass number} is $A=Z+N$. It is written \nuclide{A}{Z}{X}.
+\fml{Z=\text{protons},\quad N=\text{neutrons},\quad A=Z+N}
+{\fontsize{6.6}{7.8}\selectfont
+\setlength{\tabcolsep}{0.55mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}X@{}}
+\cellcolor{cPurple}\color{white}\bfseries Species & \cellcolor{cPurple}\color{white}\bfseries Same & \cellcolor{cPurple}\color{white}\bfseries Example\\
+\rowcolor{gray!8}Isotopes & $Z$ & \nuclide{1}{1}{H}, \nuclide{2}{1}{H}, \nuclide{3}{1}{H}\\
+Isobars & $A$ & \nuclide{3}{1}{H}, \nuclide{3}{2}{He}\\
+\rowcolor{gray!8}Isotones & $N$ & \nuclide{198}{80}{Hg}, \nuclide{197}{79}{Au}\\
+\end{tabularx}}
+
+\sub{Masses and the neutron}
+\fml{1\ \text{u}=\frac{1}{12}m(\nuclide{12}{6}{C})=1.6605\times10^{-27}\ \text{kg}=931.5\ \text{MeV}/c^2}
+\fml{m_p=1.00727\ \text{u},\qquad m_n=1.00866\ \text{u},\qquad m_e=0.00055\ \text{u}}
+Chadwick discovered the neutron in 1932 by bombarding beryllium with $\alpha$-particles. A \kw{free neutron is unstable}: $n\to p+e^-+\bar\nu$, mean life about 1000 s; inside a nucleus it is stable.
+\end{note}
+
+% ======================================================================
+\begin{note}{SIZE \& DENSITY}{cBlue}
+Scattering experiments give the nuclear radius
+\fml{R=R_0A^{1/3},\qquad R_0=1.2\times10^{-15}\ \text{m}=1.2\ \text{fm}}
+\begin{itemize}
+\item Volume $V=\frac43\pi R^3\propto A$, so the \kw{density is independent of $A$}: $\rho\approx2.3\times10^{17}$ kg\,m$^{-3}$.
+\item Atom $\sim10^{-10}$ m; nucleus $\sim10^{-15}$--$10^{-14}$ m, about $10^4$ times smaller. More than 99.9\% of the mass is in the nucleus.
+\item Electron scattering senses the \kw{charge} distribution; $\alpha$-scattering senses the \kw{matter} distribution.
+\item Nuclear density is enormous compared with water ($10^3$ kg\,m$^{-3}$): most of the atom is empty space.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{NUCLEAR FORCE}{cTeal}
+The force that binds nucleons is not gravitational or electromagnetic.
+\begin{itemize}
+\item \kw{Strongest} of the four interactions at nuclear distances; much stronger than Coulomb repulsion between protons.
+\item \kw{Short range}: falls rapidly to zero beyond a few fm. Potential minimum at $r_0\approx0.8$ fm: attractive for $r>r_0$, strongly repulsive for $r<r_0$.
+\item \kw{Charge independent}: $nn$, $pp$ and $pn$ forces are approximately equal.
+\item \kw{Saturation}: a nucleon interacts only with its nearest neighbours, which is why $E_b/A$ is nearly constant for $30<A<170$.
+\item No simple formula (unlike Coulomb's or Newton's law).
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{FORCE vs COULOMB \textperiodcentered\ ONE GLANCE}{cGrey}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cGrey}\color{white}\bfseries Property & \cellcolor{cGrey}\color{white}\bfseries Nuclear force\\
+\rowcolor{gray!8}Range & few fm; zero beyond\\
+Magnitude & $\gg$ Coulomb at short range\\
+\rowcolor{gray!8}Charge dependence & none ($nn=pp=pn$)\\
+Distance law & no simple $1/r^2$ form\\
+\rowcolor{gray!8}At $r<0.8$ fm & strongly repulsive\\
+\end{tabularx}}
+\end{note}
+
+% ======================================================================
+\begin{note}{ATOMIC MASS \& ABUNDANCE}{cBlue}
+The atomic mass of an element is the \kw{weighted average} of its isotope masses.
+\fml{\bar m=\frac{\sum_i f_i m_i}{\sum_i f_i}}
+Chlorine: 75.4\% of 34.98 u and 24.6\% of 36.98 u gives
+\fml{\bar m=\frac{75.4(34.98)+24.6(36.98)}{100}=35.47\ \text{u}}
+which is why the periodic table quotes 35.5 u, not an integer. Mass spectrometry separates the isotopes.
+\end{note}
+
+% ======================================================================
+\begin{note}{MASS--ENERGY SCALE}{cOrange}
+\fml{E=mc^2}
+$1$ g of matter $\to 9\times10^{13}$ J. Nuclear reactions release $\sim$MeV per nucleus, chemical reactions $\sim$eV per molecule: a factor of about $10^6$ per unit mass. That is why 1 kg of uranium yields $\sim10^{14}$ J, while 1 kg of coal yields $\sim10^7$ J.
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{MASS DEFECT \& BINDING ENERGY}{cOrange}
+The mass of a nucleus is always \emph{less} than the sum of the masses of its free nucleons.
+\fml{\Delta M=[Zm_p+(A-Z)m_n]-M}
+\fml{E_b=\Delta Mc^2,\qquad E_{bn}=\frac{E_b}{A}}
+$E_b$ is the energy needed to tear the nucleus into free protons and neutrons; $E_{bn}$ is the average binding per nucleon.
+\fml{1\ \text{u}\equiv931.5\ \text{MeV}/c^2}
+\sub{Example: \nuclide{16}{8}{O}}
+Expected mass $=8m_p+8m_n=16.12744$ u; actual nuclear mass $=15.99053$ u; $\Delta M=0.13691$ u, so $E_b=127.5$ MeV.
+\end{note}
+
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.5}{8.6}\selectfont\bfseries\color{navy}BINDING ENERGY PER NUCLEON}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}shape only; peak at Fe-56}
+
+\vspace{0.4mm}
+\begin{center}
+\begin{tikzpicture}[x=0.29mm,y=5.0mm,baseline=(current bounding box.north)]
+\draw[ax] (0,0)--(258,0) node[below,font=\tiny] at (130,0) {$A$};
+\draw[ax] (0,0)--(0,10.2) node[left,font=\tiny]{$E_{bn}$/MeV};
+\draw[gd] (0,8.0)--(255,8.0);
+\draw[gr,cBlue] plot[smooth] coordinates {(2,1.0) (12,3.5) (20,6.2) (30,7.6) (56,8.75) (90,8.6) (120,8.4) (170,8.05) (238,7.6) (250,7.55)};
+\fill[cRed] (56,8.75) circle (1.2pt);
+\node[font=\tiny,text=cRed,above] at (56,8.75) {Fe-56};
+\node[font=\tiny,text=muted,below left] at (238,7.55) {U-238};
+\node[font=\tiny,text=muted,anchor=west] at (150,8.30) {plateau $\approx8$ MeV};
+\end{tikzpicture}
+\end{center}
+\noteunit{Maximum \val{8.75 MeV} at $A=56$; about 8 MeV over $30<A<170$; \val{7.6 MeV} at $A=238$. Light nuclei ($A<30$) and heavy nuclei ($A>170$) are less tightly bound.}
+\end{plainbox}
+
+% ======================================================================
+\begin{note}{READING THE BE CURVE}{cGreen}
+\begin{itemize}
+\item The \kw{peak at Fe-56} is the most stable region: moving toward it releases energy.
+\item \kw{Light nuclei} ($A<30$): fusion to a heavier nucleus climbs the curve $\Rightarrow$ energy released (stars).
+\item \kw{Heavy nuclei} ($A>170$): fission into medium nuclei climbs the curve $\Rightarrow$ energy released (reactors).
+\item The \kw{flat plateau} ($30<A<170$) is the saturation of the short-range nuclear force: each nucleon binds only its neighbours.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY FISSION \& FUSION RELEASE ENERGY}{cRed}
+A nucleus moves toward greater binding energy per nucleon, and the mass difference appears as energy.
+\begin{itemize}
+\item \kw{Fission:} a heavy nucleus ($A\approx240$, $E_{bn}\approx7.6$ MeV) splits into two medium nuclei ($A\approx120$, $E_{bn}\approx8.5$ MeV). Gain $\approx0.9$ MeV per nucleon $\Rightarrow$ about \val{200 MeV} per fission.
+\item \kw{Fusion:} two light nuclei join to form a more tightly bound nucleus; the Sun's energy comes from fusion of hydrogen into helium.
+\item Neither process ``destroys'' mass: the \kw{mass defect} of the products is larger, so the missing mass reappears as kinetic energy of the fragments.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{BE PER NUCLEON: NUMBERS WORTH REMEMBERING}{cTeal}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cTeal}\color{white}\bfseries Nuclide & \cellcolor{cTeal}\color{white}\bfseries $E_b/A$ (MeV) & \cellcolor{cTeal}\color{white}\bfseries Note\\
+deuteron & 1.11 & loosely bound\\
+\rowcolor{gray!8}He-4 & 7.07 & tight for a light nucleus\\
+C-12 & 7.68 & \\
+\rowcolor{gray!8}O-16 & 7.97 & \\
+Fe-56 & 8.75 & the peak\\
+\rowcolor{gray!8}U-238 & 7.57 & heavy, less stable\\
+\end{tabularx}}
+\end{note}
+
+\end{multicols}
+
+
+\newpage
+
+% ======================================================================
+%  PAGE 2 : RADIOACTIVITY, FISSION, FUSION
+% ======================================================================
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{LAW OF RADIOACTIVE DECAY}{cRed}
+\fml{\frac{dN}{dt}=-\lambda N\ \Rightarrow\ N(t)=N_0e^{-\lambda t}}
+\fml{R=-\frac{dN}{dt}=\lambda N=R_0e^{-\lambda t}}
+\fml{T_{1/2}=\frac{\ln2}{\lambda}=\frac{0.693}{\lambda},\qquad \tau=\frac1\lambda}
+$T_{1/2}$ = half-life, $\tau$ = mean life; $T_{1/2}=\tau\ln2\approx0.693\tau$. After $n$ half-lives, $N=N_0/2^n$. Activity: $1$ Bq $=1$ decay s$^{-1}$; $1$ Ci $=3.7\times10^{10}$ Bq.
+
+\begin{center}
+\begin{tikzpicture}[x=11mm,y=15mm,baseline=(current bounding box.north)]
+\draw[ax] (0,0)--(4.5,0) node[below,font=\tiny]{$t/T_{1/2}$};
+\draw[ax] (0,0)--(0,1.15) node[left,font=\tiny]{$N/N_0$};
+\draw[gr,cRed] plot[smooth] coordinates {(0,1.0) (0.5,0.72) (1,0.5) (1.5,0.36) (2,0.25) (2.5,0.18) (3,0.125) (3.5,0.09) (4,0.062)};
+\foreach \x/\y in {1/0.5,2/0.25,3/0.125} \fill[cRed] (\x,\y) circle (1.0pt);
+\node[font=\tiny,text=muted,right] at (1.05,0.52) {$\frac12$};
+\node[font=\tiny,text=muted,right] at (2.05,0.27) {$\frac14$};
+\node[font=\tiny,text=muted,right] at (3.05,0.145) {$\frac18$};
+\end{tikzpicture}
+\end{center}
+\end{note}
+
+% ======================================================================
+\begin{note}{$\alpha$, $\beta$, $\gamma$ DECAY}{cPurple}
+{\fontsize{6.7}{8.1}\selectfont
+\begin{itemize}
+\item \kw{$\alpha$}: emits \nuclide{4}{2}{He}; daughter has $A-4$, $Z-2$. Example:
+$\nuclide{238}{92}{U}\to\nuclide{234}{90}{Th}+\alpha$; \ $Q=(m_X-m_Y-m_\alpha)c^2$.
+\item \kw{$\beta^-$}: emits $e^-+\bar\nu$; $A$ same, $Z+1$. Basic process $n\to p+e^-+\bar\nu$. Example:
+$\nuclide{32}{15}{P}\to\nuclide{32}{16}{S}+e^-+\bar\nu$.
+\item \kw{$\beta^+$}: emits $e^++\nu$; $A$ same, $Z-1$. Basic process $p\to n+e^++\nu$ (inside a nucleus only, because $m_p<m_n$). Example:
+$\nuclide{22}{11}{Na}\to\nuclide{22}{10}{Ne}+e^++\nu$.
+\item \kw{$\gamma$}: a photon; $A$ and $Z$ unchanged. An excited nucleus drops to a lower state; usually follows $\alpha$ or $\beta$ decay.
+\item \kw{$Q$-value}: $Q=(m_{\text{initial}}-m_{\text{final}})c^2=K_{\text{final}}-K_{\text{initial}}$. $Q>0$ for a spontaneous decay.
+\end{itemize}}
+\end{note}
+
+% ======================================================================
+\begin{note}{FISSION \& THE REACTOR}{cOrange}
+{\fontsize{6.7}{8.2}\selectfont
+\noindent$\nuclide{1}{0}{n}+\nuclide{235}{92}{U}\to\nuclide{236}{92}{U}\to\nuclide{144}{56}{Ba}+\nuclide{89}{36}{Kr}+3\,\nuclide{1}{0}{n}$\par}
+Other fragment pairs: $\nuclide{133}{51}{Sb}+\nuclide{99}{41}{Nb}+4n$, or $\nuclide{140}{54}{Xe}+\nuclide{94}{38}{Sr}+2n$. Energy released $\approx$\val{200 MeV} per fission; about \val{2.5 neutrons} per fission, enabling a \kw{chain reaction}.
+\begin{itemize}
+\item \kw{Multiplication factor $K$}: fission neutrons in one generation / those in the previous generation. $K=1$ critical (steady), $K>1$ supercritical, $K<1$ subcritical.
+\item \kw{Moderator} (water, D$_2$O, graphite) slows fast neutrons; slow (thermal) neutrons fission \nuclide{235}{92}{U} far more effectively.
+\item \kw{Control rods} (cadmium) absorb neutrons; \kw{coolant} removes heat; \kw{shielding} stops radiation.
+\item $\nuclide{238}{92}{U}+n\to\nuclide{239}{92}{U}\to\nuclide{239}{93}{Np}+e^-+\bar\nu\to\nuclide{239}{94}{Pu}+e^-+\bar\nu$; plutonium is fissile with slow neutrons.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{RADIOACTIVE DATING}{cTeal}
+Living matter keeps its C-14 ratio constant by exchange with the atmosphere; at death the exchange stops and C-14 decays with $T_{1/2}=5730$ yr.
+\fml{A=A_0e^{-\lambda t}\ \Rightarrow\ t=\frac{1}{\lambda}\ln\frac{A_0}{A}=\frac{T_{1/2}}{0.693}\ln\frac{A_0}{A}}
+An artefact with $1/8$ of the original activity is $3$ half-lives old: $t=3(5730)\approx1.72\times10^4$ yr.
+\end{note}
+
+% ======================================================================
+\begin{note}{NATURAL DECAY SERIES}{cGrey}
+\begin{itemize}
+\item $\nuclide{238}{92}{U}\to\nuclide{206}{82}{Pb}$: $8\alpha$, $6\beta^-$; $T_{1/2}=4.5\times10^9$ yr.
+\item $\nuclide{232}{90}{Th}\to\nuclide{208}{82}{Pb}$: $6\alpha$, $4\beta^-$; $T_{1/2}=1.4\times10^{10}$ yr.
+\item $\nuclide{235}{92}{U}\to\nuclide{207}{82}{Pb}$: $7\alpha$, $4\beta^-$; $T_{1/2}=7.0\times10^8$ yr.
+\end{itemize}
+Each $\alpha$ lowers $A$ by 4 and each $\beta$ leaves $A$ unchanged, so the chains follow $A=4n+2$, $4n$ and $4n+3$ respectively.
+\end{note}
+
+% ======================================================================
+\begin{note}{TWO NUMERICALS TO KNOW COLD}{cBlue}
+\textbf{(a) Half-life.} For $T_{1/2}=20$ min,
+\fml{\lambda=\frac{0.693}{20\times60}=5.78\times10^{-4}\ \text{s}^{-1}}
+After 1 h $=3$ half-lives, $N/N_0=1/8=12.5\%$.
+
+\textbf{(b) Activity of 1 g of \nuclide{226}{88}{Ra}} ($T_{1/2}=1600$ yr): $N=mN_A/M=2.66\times10^{21}$,
+\fml{A=\lambda N=\frac{0.693}{1600(3.15\times10^7)}(2.66\times10^{21})\approx3.7\times10^{10}\ \text{Bq}}
+which is exactly 1 curie.
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{FUSION \textperiodcentered\ ENERGY OF STARS}{cGreen}
+Write $p=\nuclide{1}{1}{H}$, $d=\nuclide{2}{1}{H}$, $t=\nuclide{3}{1}{H}$. Light nuclei fuse into a more tightly bound nucleus:
+\fml{p+p\to d+e^++\nu+0.42\ \text{MeV}}
+\fml{d+d\to\nuclide{3}{2}{He}+n+3.27\ \text{MeV}}
+\fml{d+d\to t+p+4.03\ \text{MeV}}
+The \kw{p--p chain} in the Sun has the net result
+\fml{4p+2e^-\to\nuclide{4}{2}{He}+2\nu+6\gamma+26.7\ \text{MeV}}
+\textbf{Why high temperature?} The nuclei repel; the Coulomb barrier for two protons is about \val{400 keV}, requiring $T\sim3\times10^9$ K for average protons. The Sun's core is $1.5\times10^7$ K, hot enough only through the high-energy tail of the Maxwell distribution. Fusion by heating is \kw{thermonuclear fusion}; controlled fusion needs $\sim10^8$ K plasma.
+\end{note}
+
+% ======================================================================
+\begin{note}{FORMULA SHEET}{cBlue}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Quantity & \cellcolor{cBlue}\color{white}\bfseries Relation\\
+\rowcolor{gray!8}Nuclear radius & $R=R_0A^{1/3}$, $R_0=1.2$ fm\\
+Density & $\rho=3m/(4\pi R^3)$, independent of $A$\\
+\rowcolor{gray!8}Mass defect & $\Delta M=Zm_p+(A-Z)m_n-M$\\
+Binding energy & $E_b=\Delta Mc^2$, $E_{bn}=E_b/A$\\
+\rowcolor{gray!8}Decay law & $N=N_0e^{-\lambda t}$\\
+Activity & $R=\lambda N=R_0e^{-\lambda t}$\\
+\rowcolor{gray!8}Half-life & $T_{1/2}=0.693/\lambda$\\
+Mean life & $\tau=1/\lambda$; $T_{1/2}=\tau\ln2$\\
+\rowcolor{gray!8}$Q$-value & $Q=(m_i-m_f)c^2$\\
+\end{tabularx}}
+\end{note}
+
+% ======================================================================
+\begin{note}{$\alpha$, $\beta$, $\gamma$: HOW THEY BEHAVE}{cPurple}
+{\fontsize{6.4}{7.5}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cPurple}\color{white}\bfseries Property & \cellcolor{cPurple}\color{white}\bfseries $\alpha$ & \cellcolor{cPurple}\color{white}\bfseries $\beta$ & \cellcolor{cPurple}\color{white}\bfseries $\gamma$\\
+\rowcolor{gray!8}Nature & He nucleus & fast $e^\pm$ & photon\\
+Charge & $+2e$ & $\mp e$ & $0$\\
+\rowcolor{gray!8}Rest mass & $4$ u & $m_e$ & $0$\\
+Speed & $\sim10^7$ m s$^{-1}$ & up to $0.99c$ & $c$\\
+\rowcolor{gray!8}Ionising power & strongest & medium & weakest\\
+Penetration & paper, few cm air & few mm Al & cm of Pb\\
+\rowcolor{gray!8}Deflection & small & large & none\\
+\end{tabularx}}
+\end{note}
+
+% ======================================================================
+\begin{note}{PARTS OF A REACTOR}{cOrange}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cOrange}\color{white}\bfseries Part & \cellcolor{cOrange}\color{white}\bfseries Job\\
+\rowcolor{gray!8}Fuel rods & enriched U-235; each fission gives $\sim$200 MeV\\
+Moderator & water, D$_2$O or graphite; slows neutrons to thermal\\
+\rowcolor{gray!8}Control rods & Cd or B; absorb neutrons; hold $K=1$\\
+Coolant & water, CO$_2$ or liquid Na; carries heat to the steam generator\\
+\rowcolor{gray!8}Shielding & thick concrete and lead; absorbs $\gamma$ and stray neutrons\\
+\end{tabularx}}
+\end{note}
+
+% ======================================================================
+\begin{note}{$Q$-VALUE IN ONE LINE}{cOrange}
+For \nuclide{238}{92}{U} $\alpha$-decay:
+\fml{Q=(238.05079-234.04363-4.00260)\times931.5}
+\fml{=4.25\ \text{MeV}}
+$Q>0$, so the decay is spontaneous. If $Q<0$, the decay cannot occur without supplying energy. In $\beta$ decay, use nuclear masses; atomic masses include the electrons and the electron mass terms cancel for $\beta^-$ (but not for $\beta^+$).
+\end{note}
+
+% ======================================================================
+\begin{note}{EXAM TRAPS \& ONE-LINERS}{cRed}
+\begin{itemize}
+\item $E_{bn}$ is maximum near Fe-56 (\val{8.75 MeV}), not at uranium. Both fission and fusion move toward this peak.
+\item Fission releases energy because the fragments are \kw{more tightly bound}, not because mass simply disappears.
+\item $\alpha$: $A-4$, $Z-2$. $\beta^-$: $Z+1$. $\beta^+$: $Z-1$. $\gamma$: no change in $A$ or $Z$.
+\item After 1, 2, 3 half-lives: $1/2$, $1/4$, $1/8$ remains. Activity falls by the same factors.
+\item $\tau=1/\lambda>T_{1/2}$: mean life is about $1.44\,T_{1/2}$.
+\item $Q>0$ means spontaneous; $Q<0$ means energy must be supplied.
+\item Nuclear density is constant because $R\propto A^{1/3}$, so $V\propto A$.
+\item Moderator \emph{slows} neutrons; control rods \emph{absorb} them. Do not interchange.
+\item Free neutron decays ($n\to p+e^-+\bar\nu$); free proton does not.
+\item Fusion needs high $T$ to overcome the Coulomb barrier; fission of U-235 works best with slow neutrons.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\end{document}

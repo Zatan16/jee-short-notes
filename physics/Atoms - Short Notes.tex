@@ -1,0 +1,321 @@
+% ======================================================================
+%  ATOMS  |  JEE Main short notes
+%  Source of truth: NCERT Physics Class XII, Chapter 12 (2020-21)
+%  Compile: lualatex "Atoms - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+\input{physics-style}
+
+\physicsheader{ATOMS}{JEE Main revision \textperiodcentered\ NCERT Class XII, Ch.\ 12}
+
+\begin{document}
+
+\chapterbar{Atoms}{Rutherford to Bohr}{NCERT Ch.\ 12 \S12.1--12.6 \textperiodcentered\ scattering, Bohr model, hydrogen spectrum}{%
+\textbf{Rutherford} $d=\dfrac{2Ze^2}{4\pi\epsilon_0K}$ \quad$\vert$\quad \textbf{Bohr} $r_n=n^2a_0$,\ $E_n=-13.6/n^2$ eV \quad$\vert$\quad \textbf{Rydberg} $\dfrac1\lambda=R\left(\dfrac1{n_f^2}-\dfrac1{n_i^2}\right)$}
+
+% ======================================================================
+%  RUTHERFORD
+% ======================================================================
+\begin{plainbox}{cOrange}
+{\fontsize{7.6}{8.8}\selectfont\bfseries\color{cOrange}RUTHERFORD'S NUCLEAR MODEL \textperiodcentered{} the experiment that found the nucleus}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}Geiger--Marsden, 1911}
+
+\vspace{0.5mm}
+{\fontsize{6.8}{8.0}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\textbf{Set-up.} A beam of \val{5.5 MeV} $\alpha$-particles from \nuclide{214}{83}{Bi} is collimated and falls on a \val{$2.1\times10^{-7}$ m} gold foil. Scattered $\alpha$s strike a ZnS screen and produce scintillations counted through a microscope at angle $\theta$.
+&
+\textbf{What was seen.} Most $\alpha$s pass straight through; only \val{0.14\%} scatter by more than $1^\circ$, and about \val{1 in 8000} by more than $90^\circ$. A few even come straight back.
+\\[1.2mm]
+\textbf{Conclusion.} The positive charge and almost all the mass sit in a tiny \kw{nucleus}: $R\sim10^{-15}$--$10^{-14}$ m, while the atom is $\sim10^{-10}$ m. The atom is mostly empty space; the light electrons cannot deflect a fast $\alpha$.
+&
+\textbf{Impact parameter} $b$: the perpendicular distance of the initial velocity line from the nucleus. Small $b$ $\Rightarrow$ large $\theta$; $b=0$ is a head-on collision, $\theta=180^\circ$; large $b$ $\Rightarrow$ almost no deflection.
+\end{tabularx}}
+
+\vspace{0.8mm}
+{\fontsize{6.8}{8.0}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}X@{}}
+\textbf{Distance of closest approach.} At the turning point all kinetic energy is electrostatic potential energy:
+\fml{K=\frac{1}{4\pi\epsilon_0}\frac{(2e)(Ze)}{d}\ \Rightarrow\ d=\frac{2Ze^2}{4\pi\epsilon_0K}}
+For 7.7 MeV $\alpha$ on gold ($Z=79$), $d\approx3.0\times10^{-14}$ m $=30$ fm; hence $R_{\text{Au}}<30$ fm.
+&
+\textbf{Why the model fails.} (i) The orbiting electron is accelerating, so classically it must radiate, lose energy and spiral into the nucleus: the atom is unstable. (ii) It would emit a continuous spectrum, not the observed sharp line spectrum. Rutherford's model says nothing about how electrons occupy stable orbits.
+\end{tabularx}}
+\end{plainbox}
+
+\vspace{1.0mm}
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{BOHR'S THREE POSTULATES}{cPurple}
+\begin{enumerate}
+\item \kw{Stationary orbits.} An electron can revolve only in certain stable orbits without radiating energy. Each orbit has a definite total energy.
+\item \kw{Quantised angular momentum.} Only those orbits are allowed for which
+\fml{L=mvr=\frac{nh}{2\pi},\qquad n=1,2,3,\dots}
+$n$ is the \kw{principal quantum number}.
+\item \kw{Transitions.} Radiation is emitted or absorbed only when the electron jumps between two stationary orbits:
+\fml{h\nu=E_i-E_f\quad(E_i>E_f\ \text{for emission})}
+\end{enumerate}
+Bohr combined classical Coulomb force with Planck's quantum idea. The postulates are not derived; they are justified by the agreement with experiment (and later by de Broglie).
+\end{note}
+
+% ======================================================================
+\begin{note}{BOHR RESULTS FOR HYDROGEN}{cBlue}
+\sub{Force balance}
+\fml{\frac{1}{4\pi\epsilon_0}\frac{e^2}{r^2}=\frac{mv^2}{r}}
+\fml{K=\frac{e^2}{8\pi\epsilon_0r},\quad U=-\frac{e^2}{4\pi\epsilon_0r},\quad E=K+U=-\frac{e^2}{8\pi\epsilon_0r}}
+\sub{After imposing $L=nh/2\pi$}
+\fml{r_n=n^2a_0,\qquad a_0=5.29\times10^{-11}\ \text{m}=0.529\ \text{\AA}}
+\fml{v_n=\frac{2.18\times10^6}{n}\ \text{m s}^{-1},\qquad E_n=-\frac{13.6}{n^2}\ \text{eV}}
+$K=-E$ and $U=2E$: kinetic energy is positive, potential energy negative, total energy negative (bound electron).
+
+\sub{Hydrogenic ion of atomic number $Z$}
+\fml{r_n=\frac{a_0n^2}{Z},\quad v_n=\frac{2.18\times10^6Z}{n},\quad E_n=-\frac{13.6Z^2}{n^2}\ \text{eV}}
+This covers \ensuremath{\mathrm{He}^+}, \ensuremath{\mathrm{Li}^{2+}}, etc. (one electron only).
+\end{note}
+
+% ======================================================================
+\begin{note}{WHERE THE BOHR FORMULAE COME FROM}{cGrey}
+Three steps, no more:
+\begin{enumerate}
+\item \kw{Coulomb force = centripetal force:}
+\fml{\frac{1}{4\pi\epsilon_0}\frac{e^2}{r^2}=\frac{mv^2}{r}\ \Rightarrow\ r=\frac{e^2}{4\pi\epsilon_0mv^2}}
+\item \kw{Impose $L=mvr=nh/2\pi$:}
+\fml{r_n=\frac{n^2h^2\epsilon_0}{\pi me^2}=n^2a_0}
+\item \kw{Add kinetic and potential energy:}
+\fml{E_n=-\frac{me^4}{8\epsilon_0^2h^2n^2}=-\frac{13.6}{n^2}\ \text{eV}}
+\end{enumerate}
+The same chain gives $v_n\propto1/n$ and $E_n\propto-1/n^2$.
+\end{note}
+
+% ======================================================================
+\begin{note}{WHAT BOHR GOT RIGHT}{cGreen}
+\begin{itemize}
+\item \kw{Stability:} the stationary orbit does not radiate, so the atom does not collapse.
+\item \kw{Line spectrum:} only photon energies $E_i-E_f$ are emitted, so only discrete wavelengths appear.
+\item \kw{Rydberg constant:} the calculated $R$ agrees with the empirical value $1.097\times10^7$ m$^{-1}$.
+\item \kw{Ionisation energy:} 13.6 eV for hydrogen, in excellent agreement with experiment.
+\item \kw{Series:} predicts Lyman, Balmer, Paschen, Brackett and Pfund series before/with observation.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.5}{8.6}\selectfont\bfseries\color{navy}HYDROGEN ENERGY LEVELS}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}$E_n=-13.6/n^2$ eV; transitions not to scale}
+
+\vspace{0.4mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=5.0mm,baseline=(current bounding box.north)]
+\draw[ax] (0,-0.1)--(0,14.9);
+\node[font=\tiny,text=muted,rotate=90,above] at (-2.0,7) {$E$ (eV)};
+\foreach \y/\l in {0.4/1,10.6/2,12.49/3,13.15/4,13.46/5,14/\infty}{
+  \draw[line width=0.55pt] (8,\y)--(58,\y);
+  \node[left,font=\tiny] at (7,\y) {$n=\l$};
+}
+\foreach \y in {12.49,13.15,13.46}{
+  \draw[-{Stealth[length=0.85mm]},cRed,line width=0.55pt] (52,\y)--(52,10.6);
+}
+\draw[-{Stealth[length=0.85mm]},cBlue,line width=0.55pt] (45,10.6)--(45,0.4);
+\draw[-{Stealth[length=0.85mm]},cGreen,line width=0.55pt] (39,12.49)--(39,10.6);
+\node[font=\tiny,text=cRed,anchor=west] at (59,12.4) {Balmer};
+\node[font=\tiny,text=cBlue,anchor=west] at (59,5.0) {Lyman};
+\node[font=\tiny,text=cGreen,anchor=west] at (59,11.5) {Paschen};
+\end{tikzpicture}
+\end{center}
+\noteunit{Energy increases upwards (less negative). The gap $n=1\to2$ is 10.2 eV, $1\to3$ is 12.09 eV, $1\to4$ is 12.75 eV; ionisation from $n=1$ needs 13.6 eV.}
+\end{plainbox}
+
+% ======================================================================
+\begin{note}{LEVELS \& EXCITATION}{cGreen}
+{\fontsize{6.6}{7.8}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\cellcolor{cGreen}\color{white}\bfseries $n$ & \cellcolor{cGreen}\color{white}\bfseries 1 & \cellcolor{cGreen}\color{white}\bfseries 2 & \cellcolor{cGreen}\color{white}\bfseries 3 & \cellcolor{cGreen}\color{white}\bfseries 4\\
+$E_n$/eV & $-13.6$ & $-3.40$ & $-1.51$ & $-0.85$\\
+\end{tabularx}}
+\begin{itemize}
+\item \kw{Ground state} $n=1$: most hydrogen atoms at room temperature are here.
+\item \kw{Excited state} $n>1$: produced by collisions or by absorbing a photon of exactly the right energy.
+\item \kw{Ionisation energy} from ground state $=13.6$ eV. From $n=2$ it is only 3.4 eV.
+\item As $n$ increases, levels crowd together and the atom becomes easier to ionise; $E_\infty=0$.
+\item The electron can have any energy above 0 (continuum), but only discrete energies below 0.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{TRANSITION ARITHMETIC}{cBlue}
+{\fontsize{6.3}{7.5}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\centering\arraybackslash}p{0.17\linewidth}>{\centering\arraybackslash}p{0.17\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Transition & \cellcolor{cBlue}\color{white}\bfseries $\Delta E$ (eV) & \cellcolor{cBlue}\color{white}\bfseries $\lambda$ (nm) & \cellcolor{cBlue}\color{white}\bfseries Name / region\\
+\rowcolor{gray!8}$2\to1$ & 10.20 & 121.6 & Lyman-$\alpha$, UV\\
+$3\to2$ & 1.89 & 656.3 & H$\alpha$, red\\
+\rowcolor{gray!8}$4\to2$ & 2.55 & 486.1 & H$\beta$, blue-green\\
+$5\to2$ & 2.86 & 434.1 & H$\gamma$, violet\\
+\rowcolor{gray!8}$\infty\to2$ & 3.40 & 364.6 & Balmer limit\\
+$\infty\to1$ & 13.60 & 91.2 & Lyman limit\\
+\end{tabularx}}
+Use $\Delta E=13.6(1/n_f^2-1/n_i^2)$ eV and $\lambda=1240/\Delta E$ nm.
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 2 : SPECTRUM, DE BROGLIE, LIMITS
+% ======================================================================
+\begin{plainbox}{cRed}
+{\fontsize{7.6}{8.8}\selectfont\bfseries\color{cRed}HYDROGEN SPECTRUM \textperiodcentered{} the Rydberg formula}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}all series are differences of two terms}
+
+\vspace{0.5mm}
+\fml{\frac{1}{\lambda}=RZ^2\left(\frac{1}{n_f^2}-\frac{1}{n_i^2}\right),\qquad R=1.097\times10^7\ \text{m}^{-1},\qquad n_i>n_f}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.55mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\centering\arraybackslash}p{0.055\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}X@{}}
+\cellcolor{cRed}\color{white}\bfseries Series & \cellcolor{cRed}\color{white}\bfseries $n_f$ & \cellcolor{cRed}\color{white}\bfseries $n_i$ & \cellcolor{cRed}\color{white}\bfseries Region & \cellcolor{cRed}\color{white}\bfseries First line & \cellcolor{cRed}\color{white}\bfseries Series limit & \cellcolor{cRed}\color{white}\bfseries Notes\\
+\rowcolor{gray!8}Lyman & 1 & 2,3,\dots & ultraviolet & 121.6 nm & 91.2 nm & ground-state absorption\\
+Balmer & 2 & 3,4,\dots & visible & 656.3 nm & 364.6 nm & H$\alpha$, H$\beta$, H$\gamma$\\
+\rowcolor{gray!8}Paschen & 3 & 4,5,\dots & infrared & 1875 nm & 820 nm & $n=3$ is metastable\\
+Brackett & 4 & 5,6,\dots & infrared & 4050 nm & 1458 nm & \\
+\rowcolor{gray!8}Pfund & 5 & 6,7,\dots & infrared & 7460 nm & 2279 nm & \\
+\end{tabularx}}
+\noteunit{Balmer: H$\alpha$ 656.3 nm (3$\to$2), H$\beta$ 486.1 nm (4$\to$2), H$\gamma$ 434.1 nm (5$\to$2). Longest $\lambda$ in a series: $n_i=n_f+1$; shortest $\lambda$: $n_i=\infty$ (series limit). An absorption spectrum has dark lines at exactly the same wavelengths.}
+\end{plainbox}
+
+% ======================================================================
+{\fontsize{7.2}{8.4}\selectfont\bfseries\color{navy}FORMULA SHEET \textperiodcentered{} one line per result}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}$Z=1$ for H; replace by the nuclear charge for hydrogenic ions}
+
+\vspace{0.5mm}
+{\fontsize{6.55}{7.7}\selectfont
+\setlength{\tabcolsep}{0.55mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Quantity & \cellcolor{navy}\color{white}\bfseries Relation & \cellcolor{navy}\color{white}\bfseries Notes\\
+\rowcolor{gray!8}Closest approach & $d=2Ze^2/(4\pi\epsilon_0K)$ & $K$ in joules; $\alpha$ charge $2e$\\
+Bohr radius & $r_n=n^2a_0/Z$ & $a_0=5.29\times10^{-11}$ m\\
+\rowcolor{gray!8}Bohr speed & $v_n=2.18\times10^6Z/n$ m\,s$^{-1}$ & $v\propto1/n$\\
+Bohr energy & $E_n=-13.6Z^2/n^2$ eV & $-2.18\times10^{-18}Z^2/n^2$ J\\
+\rowcolor{gray!8}Energy split & $K=-E$, $U=2E$ & $E=K+U$ is negative\\
+Angular momentum & $L=mvr=nh/2\pi$ & $n=1,2,3,\dots$\\
+\rowcolor{gray!8}Transition & $h\nu=E_i-E_f=hc/\lambda$ & $E_i>E_f$ for emission\\
+Rydberg & $1/\lambda=RZ^2(1/n_f^2-1/n_i^2)$ & $R=1.097\times10^7$ m$^{-1}$\\
+\rowcolor{gray!8}de Broglie condition & $2\pi r_n=n\lambda$ & equivalent to $L=nh/2\pi$\\
+\end{tabularx}}
+
+\vspace{1.2mm}
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{DE BROGLIE EXPLAINS BOHR'S SECOND POSTULATE}{cTeal}
+Treat the electron as a wave on a circular orbit. A stable standing wave needs a whole number of wavelengths in the circumference:
+\fml{2\pi r_n=n\lambda,\qquad \lambda=\frac{h}{mv_n}}
+\fml{\Rightarrow\ m v_n r_n=\frac{nh}{2\pi}}
+This is exactly Bohr's quantisation condition. Only resonant standing waves survive; other wavelengths interfere destructively. So the allowed orbits and discrete energies are a consequence of the \kw{wave nature of the electron}.
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY BOHR'S MODEL IS LIMITED}{cOrange}
+\begin{itemize}
+\item Valid only for \kw{hydrogenic} (one-electron) atoms and ions. It cannot be extended even to helium: it ignores electron--electron repulsion.
+\item Cannot explain the \kw{relative intensities} of spectral lines (some transitions are more probable than others).
+\item Uses definite circular orbits, in conflict with the uncertainty principle; modern quantum mechanics replaces orbits by \kw{orbitals} (probability distributions).
+\item It does, however, get the gross features right: energy levels, spectral series and the Rydberg constant.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{FRANCK--HERTZ \textperiodcentered\ LEVELS ARE REAL}{cPurple}
+Electrons are accelerated through mercury vapour. The current rises with voltage and then drops sharply at \val{4.9 eV}: an electron has lost exactly 4.9 eV in an inelastic collision, exciting a Hg atom. The excited atom falls back, emitting a photon of
+\fml{\lambda=\frac{hc}{4.9\ \text{eV}}=\frac{1240}{4.9}=253\ \text{nm}}
+which is observed. This is direct proof that atomic energy levels are discrete (Nobel 1925).
+\end{note}
+
+% ======================================================================
+\begin{note}{BOHR MODEL: WORKED NUMBERS}{cGreen}
+\textbf{1. Radius.} $r_n=n^2a_0$: for $n=2$, $r=4(5.29\times10^{-11})=2.12\times10^{-10}$ m.
+
+\textbf{2. Speed.} $v_n=2.18\times10^6/n$: for $n=2$, $v=$ \val{$1.09\times10^6$} m s$^{-1}$.
+
+\textbf{3. Energy.} $E_n=-13.6/n^2$ eV: $n=3$ gives $-1.51$ eV, so ionising it costs \val{1.51 eV}.
+
+\textbf{4. He$^+$.} $Z=2$, $n=2$: $E=-13.6(4)/4=-13.6$ eV, the same as the hydrogen ground state.
+\end{note}
+
+% ======================================================================
+\begin{note}{EMISSION vs ABSORPTION}{cOrange}
+\begin{itemize}
+\item \kw{Emission}: hot, low-pressure gas; bright lines on a dark background; electrons drop to lower levels.
+\item \kw{Absorption}: cool gas between the observer and a continuous source; dark lines at exactly the same wavelengths; electrons rise.
+\item The pattern of lines is a \kw{fingerprint} of the element; the Sun's dark Fraunhofer lines reveal its composition.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{SCALING LAWS \textperiodcentered\ QUICK COMPARISONS}{cBlue}
+{\fontsize{6.6}{7.8}\selectfont
+\setlength{\tabcolsep}{0.55mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\centering\arraybackslash}p{0.20\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Quantity & \cellcolor{cBlue}\color{white}\bfseries Dependence & \cellcolor{cBlue}\color{white}\bfseries Consequence\\
+\rowcolor{gray!8}radius $r_n$ & $\propto n^2/Z$ & orbits get farther apart as $n^2$\\
+speed $v_n$ & $\propto Z/n$ & electron slows down at large $n$\\
+\rowcolor{gray!8}kinetic $K_n$ & $\propto Z^2/n^2$ & $K=-E>0$\\
+potential $U_n$ & $\propto -Z^2/n^2$ & $U=2E$\\
+\rowcolor{gray!8}total $E_n$ & $\propto -Z^2/n^2$ & negative; zero at $n=\infty$\\
+angular momentum & $\propto n$ & $L=nh/2\pi$\\
+\rowcolor{gray!8}period $T_n$ & $\propto n^3/Z^2$ & $T=2\pi r/v$\\
+\end{tabularx}}
+\sub{Useful numbers}
+\begin{itemize}
+\item $a_0=0.529$ \AA{} $=5.29\times10^{-11}$ m; $v_1=2.18\times10^6$ m s$^{-1}$.
+\item $E_1=-13.6$ eV $=-2.18\times10^{-18}$ J.
+\item $hc=1240$ eV nm: photon energy for a transition is $1240/\lambda(\text{nm})$ eV.
+\item $Rc=3.29\times10^{15}$ Hz; $R=1.097\times10^7$ m$^{-1}$.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{HYDROGEN-LIKE IONS}{cPurple}
+One electron, nuclear charge $Z$: replace $a_0$ by $a_0/Z$ and $13.6$ eV by $13.6Z^2$ eV.
+{\fontsize{6.3}{7.5}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\centering\arraybackslash}p{0.08\linewidth}>{\centering\arraybackslash}p{0.18\linewidth}>{\centering\arraybackslash}p{0.18\linewidth}X@{}}
+\cellcolor{cPurple}\color{white}\bfseries Ion & \cellcolor{cPurple}\color{white}\bfseries $Z$ & \cellcolor{cPurple}\color{white}\bfseries $r_1$ (pm) & \cellcolor{cPurple}\color{white}\bfseries $E_1$ (eV) & \cellcolor{cPurple}\color{white}\bfseries Lyman-$\alpha$ (nm)\\
+\rowcolor{gray!8}H & 1 & 52.9 & $-13.6$ & 121.6\\
+He$^+$ & 2 & 26.5 & $-54.4$ & 30.4\\
+\rowcolor{gray!8}Li$^{2+}$ & 3 & 17.6 & $-122.4$ & 13.5\\
+Be$^{3+}$ & 4 & 13.2 & $-217.6$ & 7.6\\
+\end{tabularx}}
+Higher $Z$ pulls the electron in: $r\propto1/Z$, $|E|\propto Z^2$, $\lambda\propto1/Z^2$.
+\end{note}
+
+% ======================================================================
+\begin{note}{EXAM TRAPS \& ONE-LINERS}{cRed}
+\begin{itemize}
+\item $E$ negative means \kw{bound}; the electron is free only for $E\ge0$.
+\item \kw{Excitation energy} is a positive difference $E_{\text{high}}-E_{\text{low}}$; do not use the negative $E_n$ directly as an answer.
+\item $r\propto n^2$, not $n$; $v\propto1/n$; $E\propto-1/n^2$.
+\item For \ensuremath{\mathrm{He}^+} use $Z=2$: $E_n=-54.4/n^2$ eV and $r_n=a_0n^2/2$.
+\item Lyman is UV, Balmer visible, Paschen/Brackett/Pfund IR. The series limit is the \kw{shortest} wavelength in that series.
+\item ``Longest wavelength'' means the smallest energy gap, i.e.\ adjacent levels $n_f+1\to n_f$.
+\item Ionisation from $n=2$ costs 3.4 eV, not 13.6 eV; from $n=\infty$ it costs 0.
+\item Bohr model gives the correct spectrum only for one-electron species; it says nothing about line intensities.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ORBIT vs ORBITAL}{cTeal}
+Bohr \kw{orbit}: a definite circular path; valid for one-electron atoms; energy depends only on $n$.
+
+Quantum \kw{orbital}: a probability distribution $|\psi|^2$; no definite path; in many-electron atoms the energy depends on $n$ and $l$. Bohr's orbits are replaced by regions of high probability, but the Bohr energy-level picture survives because it reproduces the hydrogen spectrum.
+\end{note}
+
+\end{multicols}
+
+\end{document}

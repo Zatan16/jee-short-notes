@@ -9,6 +9,15 @@ for f in "Group 1"[3-6]" - Short Notes"; do
   lualatex -interaction=nonstopmode -halt-on-error "$f.tex" >/dev/null
 done
 
+for f in "Dual Nature" "Atoms" "Nuclei"; do
+  echo "== physics/$f"
+  (
+    cd physics
+    lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex" >/dev/null
+    lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex" >/dev/null
+  )
+done
+
 git add -A
 if git diff --cached --quiet; then
   echo "nothing to commit"

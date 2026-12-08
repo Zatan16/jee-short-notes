@@ -1,0 +1,356 @@
+% ======================================================================
+%  DUAL NATURE OF RADIATION AND MATTER  |  JEE Main short notes
+%  Source of truth: NCERT Physics Class XII, Chapter 11 (2020-21)
+%  Compile: lualatex "Dual Nature - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+\input{physics-style}
+
+\physicsheader{DUAL NATURE \textperiodcentered\ RADIATION \& MATTER}{JEE Main revision \textperiodcentered\ NCERT Class XII, Ch.\ 11}
+
+\begin{document}
+
+\chapterbar{Dual Nature}{of Radiation and Matter}{NCERT Ch.\ 11 \S11.1--11.9 \textperiodcentered\ photoelectric effect, photon, matter waves}{%
+\textbf{photon} $E=h\nu$ \quad$\vert$\quad \textbf{photoelectric} $h\nu=\phi_0+eV_0$ \quad$\vert$\quad \textbf{de Broglie} $\lambda=h/p$ \quad$\vert$\quad graphs show shape only, never to scale}
+
+% ---------------------------------------------------------------- constants
+{\fontsize{6.45}{7.5}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\cellcolor{navy}\color{white}\bfseries $h$ & \cellcolor{navy}\color{white}\bfseries $c$ & \cellcolor{navy}\color{white}\bfseries $e$ & \cellcolor{navy}\color{white}\bfseries $m_e$ & \cellcolor{navy}\color{white}\bfseries 1 eV & \cellcolor{navy}\color{white}\bfseries $hc$\\
+$6.63\times10^{-34}$ J\,s & $3.00\times10^8$ m\,s$^{-1}$ & $1.60\times10^{-19}$ C & $9.11\times10^{-31}$ kg & $1.60\times10^{-19}$ J & $1240$ eV\,nm\\
+\end{tabularx}}
+\noteunit{Use $hc=1240$ eV\,nm throughout: $E(\text{eV})=1240/\lambda(\text{nm})$. The electron volt is the natural unit here.}
+
+\vspace{1.2mm}
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{PHOTON \textperiodcentered\ THE QUANTUM OF LIGHT}{cPurple}
+Light of frequency $\nu$ is a stream of photons, each of energy $h\nu$.
+\fml{E=h\nu=\frac{hc}{\lambda},\qquad p=\frac{h\nu}{c}=\frac{h}{\lambda}}
+\begin{itemize}
+\item Photons travel at $c$, have zero rest mass, no charge; \kw{not deflected} by electric or magnetic fields.
+\item All photons of a given $\nu$ (or $\lambda$) have the \kw{same $E$ and $p$}. Intensity only increases the \kw{number} of photons per second, not the energy of each.
+\item In a photon--particle collision total energy and momentum are conserved; the \kw{number of photons need not be conserved} (a photon may be absorbed or created).
+\item Photon flux from a source of power $P$: \fml{N=\frac{P}{h\nu}=\frac{P\lambda}{hc}\ \text{photons s}^{-1}}
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{PHOTOELECTRIC EFFECT}{cBlue}
+\kw{Work function} $\phi_0$: minimum energy needed to eject an electron from a metal surface. Light of frequency $\nu$ ejects electrons only if $h\nu>\phi_0$.
+\fml{h\nu=\phi_0+K_{\max},\qquad K_{\max}=eV_0}
+\fml{\nu_0=\frac{\phi_0}{h},\qquad \lambda_0=\frac{hc}{\phi_0}=\frac{1240}{\phi_0(\text{eV})}\ \text{nm}}
+\fml{V_0=\frac{h}{e}\nu-\frac{\phi_0}{e}}
+$V_0$ = stopping potential; $K_{\max}$ is the energy of the \emph{fastest} electron, not of every electron.
+
+\sub{What changes with what}
+{\fontsize{6.7}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Change & \cellcolor{cBlue}\color{white}\bfseries Effect\\
+\rowcolor{gray!8}intensity $\uparrow$ ($\nu$ fixed) & saturation current $\uparrow$; $K_{\max}$, $V_0$ unchanged\\
+frequency $\uparrow$ & $K_{\max}\uparrow$, $V_0\uparrow$; current unchanged if intensity fixed\\
+$\nu<\nu_0$ & no emission, however large the intensity\\
+time & emission is \kw{instantaneous} (no measurable lag)\\
+\end{tabularx}}
+
+\sub{Why the wave picture fails}
+A classical wave would give every electron enough energy if it waited long enough: it predicts no threshold, $K_{\max}\propto$ intensity, and a measurable delay. Experiment says otherwise. One photon is absorbed by one electron, so the energy transfer is one-shot.
+\end{note}
+
+% ======================================================================
+\begin{note}{LAWS OF PHOTOELECTRIC EMISSION}{cOrange}
+\begin{enumerate}
+\item For a given metal and frequency, the \kw{saturation current is proportional to intensity}.
+\item For a given metal, $K_{\max}$ increases linearly with $\nu$ and is \kw{independent of intensity}.
+\item Below the threshold $\nu_0=\phi_0/h$ there is \kw{no emission}, however intense the light.
+\item Emission begins \kw{instantaneously} once $\nu>\nu_0$ (no measurable delay).
+\item $K_{\max}$ depends on the metal through $\phi_0$, so different metals have different thresholds.
+\end{enumerate}
+The photon picture explains all five; the wave picture fails on 2--4.
+\end{note}
+
+% ======================================================================
+\begin{note}{PHOTOCELL}{cTeal}
+An evacuated glass tube with a \kw{semi-cylindrical photosensitive cathode} and a wire anode; light enters through a window and falls on the cathode.
+\begin{itemize}
+\item If $\nu>\nu_0$, photoelectrons cross to the anode: a current flows, proportional to intensity.
+\item No external supply is needed for basic operation; a reverse bias can stop the current at $V_0$.
+\item Uses: light meters, automatic door openers, burglar alarms, counters, sound-film reproduction.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{PHOTON FLUX: A ONE-LINE CALCULATION}{cBlue}
+A 1 mW laser at 633 nm emits
+\fml{N=\frac{P\lambda}{hc}=\frac{10^{-3}(633\times10^{-9})}{(6.63\times10^{-34})(3\times10^8)}=3.2\times10^{15}\ \text{s}^{-1}}
+Each photon carries $1240/633=1.96$ eV, so the beam is a stream of about $3\times10^{15}$ photons per second.
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.5}{8.6}\selectfont\bfseries\color{navy}TWO GRAPHS YOU MUST BE ABLE TO READ}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}same metal, frequency fixed in the left graph}
+
+\vspace{0.4mm}
+\begin{center}
+\begin{tikzpicture}[x=6.2mm,y=5.4mm,baseline=(current bounding box.north)]
+\draw[ax] (-2.9,0)--(2.6,0) node[below,font=\tiny]{$V$};
+\draw[ax] (0,-0.35)--(0,2.75) node[left,font=\tiny]{$I$};
+\draw[gr,cBlue] (-2.25,0) .. controls (-1.75,0.35) and (-0.8,0.95) .. (0.2,1.15) -- (2.3,1.15);
+\draw[gr,cRed] (-2.25,0) .. controls (-1.75,0.55) and (-0.8,1.75) .. (0.2,2.10) -- (2.3,2.10);
+\node[font=\tiny,text=cRed] at (1.55,2.30) {$I_2$};
+\node[font=\tiny,text=cBlue] at (1.55,1.35) {$I_1$};
+\node[font=\tiny,text=muted,below] at (-2.25,-0.03) {$V_0$};
+\node[font=\tiny,text=muted] at (0.8,-0.75) {$I_2>I_1$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.2mm,y=5.4mm,baseline=(current bounding box.north)]
+\draw[ax] (0,0)--(3.2,0) node[below,font=\tiny]{$\nu$};
+\draw[ax] (0,-0.35)--(0,2.55) node[left,font=\tiny]{$K_{\max}$};
+\draw[gr,cBlue] (0.95,0)--(3.05,2.05);
+\fill[cBlue] (0.95,0) circle (1.05pt);
+\node[font=\tiny,text=muted,below] at (0.95,-0.03) {$\nu_0$};
+\node[font=\tiny,text=cBlue] at (2.15,0.95) {slope $h$};
+\node[font=\tiny,text=muted] at (1.7,-0.75) {same slope for every metal};
+\end{tikzpicture}
+\end{center}
+\noteunit{Left: $V_0$ is the same for both intensities. Right: the intercept on the $\nu$-axis is $\nu_0=\phi_0/h$. A $V_0$--$\nu$ graph has slope $h/e$ and intercept $-\phi_0/e$.}
+\end{plainbox}
+
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.4}{8.5}\selectfont\bfseries\color{navy}THE PHOTOELECTRIC TUBE}\hfill
+{\fontsize{6.0}{6.9}\selectfont\color{muted}how $I$ and $V_0$ are actually measured}
+
+\vspace{0.3mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.north)]
+\draw[draw=cGrey,line width=0.5pt,fill=gray!4,rounded corners=4mm] (0,0) rectangle (62,24);
+% cathode: curved plate
+\draw[line width=0.7pt,fill=cBlue!20,draw=cBlue] (11,4) .. controls (7.5,7) and (7.5,17) .. (11,20) -- (12.5,20) .. controls (9,17) and (9,7) .. (12.5,4) -- cycle;
+\node[font=\tiny,text=cBlue] at (6.8,2.4) {C};
+% anode
+\draw[line width=0.9pt,cOrange] (47,6)--(47,18);
+\node[font=\tiny,text=cOrange] at (47,20.4) {A};
+% light
+\foreach \y in {8,12,16} \draw[-{Stealth},cPurple,line width=0.5pt] (-4,\y)--(8.2,\y);
+\node[font=\tiny,text=cPurple] at (-1.2,19.4) {$h\nu$};
+% photoelectrons
+\draw[-{Stealth},cBlue,line width=0.5pt,dashed] (14,12)--(44,12);
+\node[font=\tiny,text=cBlue,above] at (29,12) {$e^-$};
+\node[font=\tiny,text=muted] at (31,26.2) {evacuated tube};
+% circuit
+\draw[line width=0.5pt] (11,4)--(11,-7)--(23,-7);
+\draw[line width=0.5pt] (47,6)--(47,-7)--(40,-7);
+\draw[line width=0.5pt] (23,-7)--(25.5,-7);
+\draw[line width=1.3pt] (25.5,-9.5)--(25.5,-4.5);
+\draw[line width=0.6pt] (27,-8.5)--(27,-5.5);
+\draw[line width=0.5pt] (27,-7)--(30,-7);
+\draw[line width=0.5pt] (33,-7) circle (2.1);
+\node[font=\tiny] at (33,-7) {$\mu$A};
+\draw[line width=0.5pt] (30,-7)--(30.9,-7);
+\draw[line width=0.5pt] (35.1,-7)--(40,-7);
+\node[font=\tiny,text=muted] at (30.5,-11.5) {variable $V$};
+\end{tikzpicture}
+\end{center}
+\noteunit{Cathode C is the photosensitive plate, A the anode. Forward $V$ collects the photoelectrons (current $I$); reversing $V$ lets you find the stopping potential $V_0$ at which $I$ just vanishes.}
+\end{plainbox}
+
+% ======================================================================
+\begin{note}{MILLIKAN'S MEASUREMENT OF $h$}{cPurple}
+For each frequency, measure the stopping potential $V_0$ and plot $V_0$ against $\nu$:
+\fml{eV_0=h\nu-\phi_0\ \Rightarrow\ V_0=\frac{h}{e}\nu-\frac{\phi_0}{e}}
+The graph is a straight line of slope $h/e$ for every metal; its intercept gives $-\phi_0/e$. Millikan (1914) obtained $h=6.57\times10^{-34}$ J s, close to Planck's value; the modern value is $6.63\times10^{-34}$ J s. This confirmed Einstein's photon equation.
+\end{note}
+
+% ======================================================================
+\begin{note}{MATTER WAVES \textperiodcentered\ DE BROGLIE}{cTeal}
+Every moving particle has a wavelength
+\fml{\lambda=\frac{h}{p}=\frac{h}{mv}=\frac{h}{\sqrt{2mK}}}
+An electron accelerated from rest through a potential $V$ has $K=eV$, so
+\fml{\lambda=\frac{h}{\sqrt{2meV}}=\frac{1.227}{\sqrt{V}}\ \text{nm}\quad(V\text{ in volts})}
+\begin{itemize}
+\item Same $K$: $\lambda\propto 1/\sqrt{m}$ $\Rightarrow$ $\alpha$ has the shortest, electron the longest.
+\item Same momentum: same $\lambda$ (independent of charge and nature of the particle).
+\item Same $\lambda$: $K\propto 1/m$ $\Rightarrow$ the lighter particle has the larger kinetic energy.
+\item Macroscopic bodies: $\lambda\sim10^{-34}$ m, unmeasurably small, so wave nature is not seen.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{UNCERTAINTY \& DAVISSON--GERMER}{cGreen}
+\fml{\Delta x\,\Delta p\gtrsim\hbar\quad(\text{rigorous:}\ \ge\hbar/2),\qquad \hbar=\frac{h}{2\pi}=1.05\times10^{-34}\ \text{J s}}
+A definite momentum ($\Delta p=0$) means a definite wavelength extending over all space, so $\Delta x\to\infty$; a localised wave packet contains a spread of wavelengths and hence a spread of momenta. Born: the \kw{intensity of the matter wave} at a point gives the probability density of finding the particle there.
+
+\sub{The experiment}
+Davisson and Germer (1927) scattered electrons from a nickel crystal. At $V=54$ V a strong diffraction peak appeared at $\theta=50^\circ$; the measured wavelength was \val{0.165 nm}, while de Broglie predicted $1.227/\sqrt{54}=0.167$ nm. G.P. Thomson confirmed it independently in 1928. This is direct evidence for the wave nature of electrons (and the basis of the electron microscope).
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 2 : FORMULA SHEET, TRAPS, NUMBERS
+% ======================================================================
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{navy}FORMULA SHEET \textperiodcentered{} everything this chapter can ask}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}SI unless stated; $E$ in eV when $\lambda$ is in nm}
+
+\vspace{0.5mm}
+{\fontsize{6.55}{7.7}\selectfont
+\setlength{\tabcolsep}{0.55mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.195\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Quantity & \cellcolor{navy}\color{white}\bfseries Relation & \cellcolor{navy}\color{white}\bfseries Notes / shortcut\\
+\rowcolor{gray!8}Photon energy & $E=h\nu=hc/\lambda$ & $E(\text{eV})=1240/\lambda(\text{nm})$\\
+Photon momentum & $p=h/\lambda=E/c$ & same for photon and particle of that $\lambda$\\
+Photons per second & $N=P/(h\nu)=P\lambda/hc$ & $P$ = source power\\
+\rowcolor{gray!8}Photoelectric equation & $h\nu=\phi_0+K_{\max}$ & energy conservation, one photon $\to$ one electron\\
+Stopping potential & $eV_0=K_{\max}$ & $V_0$ measures only the fastest electrons\\
+\rowcolor{gray!8}Threshold & $\nu_0=\phi_0/h$,\ \ $\lambda_0=hc/\phi_0$ & $\lambda_0(\text{nm})=1240/\phi_0(\text{eV})$\\
+$V_0$ versus $\nu$ & $V_0=(h/e)\nu-\phi_0/e$ & slope $h/e=4.14\times10^{-15}$ V\,s\\
+\rowcolor{gray!8}de Broglie & $\lambda=h/p=h/\sqrt{2mK}$ & valid for all matter\\
+Electron through $V$ & $\lambda=1.227/\sqrt{V}$ nm & $K=eV$; at 100 V, $\lambda=0.123$ nm\\
+\rowcolor{gray!8}Uncertainty & $\Delta x\,\Delta p\ge\hbar/2$ & $\hbar=h/2\pi$\\
+\end{tabularx}}
+
+\vspace{1.6mm}
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{GRAPH \& EXAM TRAPS}{cRed}
+\begin{itemize}
+\item $V_0$ is \kw{independent of intensity}; saturation current is \kw{proportional to intensity}. Two intensity curves meet the $V$-axis at the same $V_0$.
+\item $K_{\max}$ is independent of intensity too: brighter light gives \emph{more} electrons, not faster ones.
+\item The $V_0$--$\nu$ line has the \kw{same slope $h/e$ for every metal}; only the intercept ($-\phi_0/e$) changes. Millikan used this to measure $h$.
+\item Below $\nu_0$ there is \kw{no emission at all}, no matter how intense the light or how long it shines.
+\item Doubling $\nu$ does \emph{not} double $K_{\max}$, because $\phi_0$ is subtracted: $K_{\max}=h\nu-\phi_0$.
+\item A photon has no rest mass but has momentum $h/\lambda$; ``mass of a photon'' $=E/c^2$ is not a rest mass.
+\item For the same $K$, heavier $\Rightarrow$ shorter $\lambda$. For the same $\lambda$, heavier $\Rightarrow$ larger $K$.
+\item $1$ eV $=1.6\times10^{-19}$ J; $1$ nm $=10^{-9}$ m; $1$ \AA{} $=0.1$ nm.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ONE-LINE ANSWERS}{cOrange}
+\begin{enumerate}
+\item \textbf{Why instantaneous?} One photon is absorbed by one electron in a single event; no energy build-up is needed.
+\item \textbf{Why a threshold?} The photon energy $h\nu$ must exceed the work function $\phi_0$.
+\item \textbf{Why is $K_{\max}$ intensity-independent?} Each photon carries $h\nu$; intensity changes only the number of photons.
+\item \textbf{Why no wave nature for a cricket ball?} $\lambda=h/p\sim10^{-34}$ m, far below any measurable length.
+\item \textbf{Which has the shortest $\lambda$ at the same $K$?} $\alpha$-particle, then proton, then electron ($\lambda\propto1/\sqrt m$).
+\item \textbf{What did Davisson--Germer prove?} Electrons diffract like waves, confirming $\lambda=h/p$.
+\item \textbf{Photocell?} Converts a change in light intensity into a change in current (light meter, door opener, burglar alarm).
+\item \textbf{Relation between $\phi_0$ and $\nu_0$?} $\phi_0=h\nu_0$; equivalently $\lambda_0=hc/\phi_0$.
+\end{enumerate}
+\end{note}
+
+% ======================================================================
+\begin{note}{THREE WORKED NUMBERS}{cGreen}
+\textbf{1.} 200 nm light on Ni ($\phi_0=5.15$ eV):
+\fml{E=\frac{1240}{200}=6.20\ \text{eV},\quad K_{\max}=1.05\ \text{eV},\quad V_0=1.05\ \text{V}}
+\textbf{2.} A metal has threshold 600 nm: $\phi_0=1240/600=2.07$ eV.
+
+\textbf{3.} Proton through 100 V: $\lambda=h/\sqrt{2m_peV}=2.87\times10^{-12}$ m $=0.00287$ nm.
+\end{note}
+
+% ======================================================================
+\begin{note}{SAME VOLTAGE, DIFFERENT WAVELENGTH}{cTeal}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}X@{}}
+\cellcolor{cTeal}\color{white}\bfseries Particle & \cellcolor{cTeal}\color{white}\bfseries $m$ (kg) & \cellcolor{cTeal}\color{white}\bfseries $\lambda$ at 100 V & \cellcolor{cTeal}\color{white}\bfseries Note\\
+\rowcolor{gray!8}electron & $9.11\times10^{-31}$ & $0.123$ nm & $K=eV$\\
+proton & $1.67\times10^{-27}$ & $2.87\times10^{-3}$ nm & $K=eV$\\
+\rowcolor{gray!8}$\alpha$ & $6.64\times10^{-27}$ & $1.02\times10^{-3}$ nm & $K=2eV$\\
+\end{tabularx}}
+The electron has the largest $\lambda$ because it is the lightest: at fixed $V$, $\lambda\propto1/\sqrt{mq}$.
+\end{note}
+
+% ======================================================================
+\begin{note}{WAVE--PARTICLE DUALITY}{cPurple}
+\begin{itemize}
+\item \kw{Light}: interference, diffraction and polarisation need the wave picture; the photoelectric effect and Compton scattering need the photon.
+\item \kw{Matter}: electron diffraction needs waves; deflection in fields and collisions need particles.
+\item The two aspects are \kw{complementary}: a given experiment reveals one face, never both at once.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{NUMBERS TO RECOGNISE}{cBlue}
+\begin{itemize}
+\item Work functions: Cs \val{2.14}, K \val{2.30}, Na \val{2.75}, Mo \val{4.17}, Ni \val{5.15} eV. Cs responds to visible light; Ni needs UV.
+\item Threshold of Na: $\lambda_0=1240/2.75=451$ nm (blue).
+\item 400 nm photon: $E=1240/400=3.10$ eV. On Na, $K_{\max}=3.10-2.75=0.35$ eV, so $V_0=0.35$ V.
+\item Electron at 100 V: $\lambda=1.227/\sqrt{100}=0.123$ nm (X-ray range). At 54 V: 0.167 nm.
+\item A 2 mW beam at 600 nm: $E=2.07$ eV per photon, $N=6.0\times10^{15}$ photons s$^{-1}$.
+\item Visible range $\approx$ 400--700 nm; violet end has the most energetic photons.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{navy}CLASSICAL WAVE PICTURE vs PHOTON PICTURE}\hfill
+{\fontsize{6.0}{6.9}\selectfont\color{muted}the discriminator is $V_0$, not current}
+
+\vspace{0.5mm}
+{\fontsize{6.5}{7.6}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cGrey}\color{white}\bfseries Observation & \cellcolor{cGrey}\color{white}\bfseries Wave theory & \cellcolor{cGrey}\color{white}\bfseries Photon picture\\
+\rowcolor{gray!8}Threshold $\nu_0$ & none predicted & $h\nu_0=\phi_0$\\
+$K_{\max}$ vs intensity & should increase & independent (one photon--one electron)\\
+\rowcolor{gray!8}Emission time & measurable delay & instantaneous\\
+Current vs intensity & proportional & proportional (more photons)\\
+\end{tabularx}}
+\end{plainbox}
+
+\vspace{1.2mm}
+{\fontsize{6.5}{7.6}\selectfont\color{muted}
+\textbf{Exam habit:} write the photon equation first, then substitute $hc=1240$ eV\,nm; convert $K_{\max}$ to eV before comparing with $\phi_0$. For electron wavelengths use $1.227/\sqrt V$ nm; for any other particle use $h/\sqrt{2mK}$ with SI units.}
+
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.4}{8.5}\selectfont\bfseries\color{navy}ELECTRON DIFFRACTION TUBE}\hfill
+{\fontsize{6.0}{6.9}\selectfont\color{muted}the experiment that shows $\lambda=h/p$}
+
+\vspace{0.3mm}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.north)]
+\draw[draw=cGrey,line width=0.5pt,fill=gray!4,rounded corners=3mm] (0,0) rectangle (64,26);
+\draw[fill=cBlue!20,draw=cBlue] (3,9) rectangle (10,17);
+\node[font=\tiny,text=cBlue] at (6.5,6.7) {e-gun};
+\draw[-{Stealth},cBlue,line width=0.6pt] (10,13)--(25.5,13);
+\draw[line width=1.1pt,cOrange] (26,6)--(26,20);
+\node[font=\tiny,text=cOrange,above] at (26,20.2) {graphite};
+\draw[fill=cGreen!8,draw=cGreen] (37,3) rectangle (59,23);
+\foreach \r in {2.2,4.4,6.6} \draw[cGreen,line width=0.5pt] (48,13) circle (\r);
+\fill[cGreen] (48,13) circle (0.8);
+\node[font=\tiny,text=muted] at (48,1.2) {screen};
+\end{tikzpicture}
+\end{center}
+\noteunit{Electrons accelerated through a few kV pass through a thin graphite film; the screen shows concentric rings. The ring radii obey Bragg's law, confirming $\lambda=h/p$ (G.P. Thomson, 1928).}
+\end{plainbox}
+
+% ======================================================================
+\begin{note}{RESOLUTION: WHY ELECTRON MICROSCOPES WIN}{cBlue}
+The smallest detail you can resolve is about the wavelength used. Green light ($\lambda\approx500$ nm) limits an optical microscope to $\sim200$ nm, far too coarse for atoms.
+\fml{\lambda_e=\frac{1.227}{\sqrt V}\ \text{nm}\ \Rightarrow\ \text{at }100\ \text{kV},\ \lambda\approx0.004\ \text{nm}}
+An electron microscope can therefore resolve individual atoms ($\sim0.1$ nm); electron diffraction also maps crystal surfaces.
+\end{note}
+
+% ======================================================================
+\begin{note}{WHAT UNCERTAINTY FORBIDS}{cRed}
+\begin{itemize}
+\item A definite position and momentum cannot coexist, so an \kw{electron trajectory} (Bohr orbit) is not a valid picture.
+\item Confining an electron to $\Delta x\sim10^{-10}$ m requires $\Delta p\ge\hbar/(2\Delta x)\sim5\times10^{-25}$ kg m s$^{-1}$, a speed spread $\sim5\times10^5$ m s$^{-1}$: it is delocalised.
+\item $\Delta E\,\Delta t\ge\hbar/2$: a short-lived state has an uncertain energy, which broadens its spectral line.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\end{document}
