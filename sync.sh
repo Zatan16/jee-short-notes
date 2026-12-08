@@ -1,20 +1,27 @@
 #!/usr/bin/env bash
-# Build every chapter, then commit and push the result.
+# Build every chapter, move the PDFs into pdfs/, then commit and push.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-for f in "Group 1"[3-6]" - Short Notes"; do
-  echo "== $f"
-  lualatex -interaction=nonstopmode -halt-on-error "$f.tex" >/dev/null
-  lualatex -interaction=nonstopmode -halt-on-error "$f.tex" >/dev/null
+# Chemistry sources live in chemistry/; built PDFs go to pdfs/chemistry/.
+for f in "Group 13" "Group 14" "Group 15" "Group 16" "Group 17" "Group 18"; do
+  echo "== chemistry/$f"
+  (
+    cd chemistry
+    lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex" >/dev/null
+    lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex" >/dev/null
+    mv -f "$f - Short Notes.pdf" ../pdfs/chemistry/
+  )
 done
 
+# Physics sources live in physics/; built PDFs go to pdfs/physics/.
 for f in "Dual Nature" "Atoms" "Nuclei"; do
   echo "== physics/$f"
   (
     cd physics
     lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex" >/dev/null
     lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex" >/dev/null
+    mv -f "$f - Short Notes.pdf" ../pdfs/physics/
   )
 done
 

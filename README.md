@@ -4,25 +4,39 @@ Dense, colour-coded revision sheets built strictly from NCERT, in the style of
 handwritten short notes: trend graphs, structure galleries, formula tables and
 one-line recall boxes instead of text walls.
 
+## Layout
+
+```
+chemistry/          LaTeX sources, figures and gallery generator
+physics/            LaTeX sources and the shared physics style file
+pdfs/chemistry/     built chemistry PDFs
+pdfs/physics/       built physics PDFs
+```
+
+Build in the source folder, then keep the PDF in `pdfs/<subject>/`;
+`sync.sh` does both steps automatically.
+
 ## Chemistry — p-block
 
-| Chapter | File | Pages |
-|---|---|---|
-| Group 13 — The Boron Family | `Group 13 - Short Notes.tex` | 4 |
-| Group 14 — The Carbon Family | `Group 14 - Short Notes.tex` | 5 |
-| Group 15 — The Nitrogen Family | `Group 15 - Short Notes.tex` | 6 |
-| Group 16 — The Oxygen Family | `Group 16 - Short Notes.tex` | 6 |
+| Chapter | Source | PDF | Pages |
+|---|---|---|---|
+| Group 13 — The Boron Family | `chemistry/Group 13 - Short Notes.tex` | `pdfs/chemistry/Group 13 - Short Notes.pdf` | 4 |
+| Group 14 — The Carbon Family | `chemistry/Group 14 - Short Notes.tex` | `pdfs/chemistry/Group 14 - Short Notes.pdf` | 5 |
+| Group 15 — The Nitrogen Family | `chemistry/Group 15 - Short Notes.tex` | `pdfs/chemistry/Group 15 - Short Notes.pdf` | 6 |
+| Group 16 — The Oxygen Family | `chemistry/Group 16 - Short Notes.tex` | `pdfs/chemistry/Group 16 - Short Notes.pdf` | 6 |
+| Group 17 — The Halogens | `chemistry/Group 17 - Short Notes.tex` | `pdfs/chemistry/Group 17 - Short Notes.pdf` | 6 |
+| Group 18 — The Noble Gases | `chemistry/Group 18 - Short Notes.tex` | `pdfs/chemistry/Group 18 - Short Notes.pdf` | 4 |
 
 Each chemistry chapter: concept pages → "structures you must be able to draw"
 gallery → definitions / self-check / compound index.
 
 ## Physics — modern physics
 
-| Chapter | File | Pages |
-|---|---|---|
-| Dual Nature of Radiation and Matter | `physics/Dual Nature - Short Notes.tex` | 2 |
-| Atoms | `physics/Atoms - Short Notes.tex` | 2 |
-| Nuclei | `physics/Nuclei - Short Notes.tex` | 2 |
+| Chapter | Source | PDF | Pages |
+|---|---|---|---|
+| Dual Nature of Radiation and Matter | `physics/Dual Nature - Short Notes.tex` | `pdfs/physics/Dual Nature - Short Notes.pdf` | 2 |
+| Atoms | `physics/Atoms - Short Notes.tex` | `pdfs/physics/Atoms - Short Notes.pdf` | 2 |
+| Nuclei | `physics/Nuclei - Short Notes.tex` | `pdfs/physics/Nuclei - Short Notes.pdf` | 2 |
 
 Two sides per chapter: formulas, key theory, shape-only graphs and compact
 tables. The shared layout lives in `physics/physics-style.tex`.
@@ -34,19 +48,22 @@ Run each file twice: the second pass resolves the `LastPage` reference in the
 footer.
 
 ```sh
-for f in "Group 1"[3-6]" - Short Notes"; do
+cd chemistry
+for f in "Group 1"[3-8]" - Short Notes"; do
   lualatex -interaction=nonstopmode -halt-on-error "$f.tex"
   lualatex -interaction=nonstopmode -halt-on-error "$f.tex"
+  mv -f "$f.pdf" ../pdfs/chemistry/
 done
 
+cd ../physics
 for f in "Dual Nature" "Atoms" "Nuclei"; do
-  ( cd physics
-    lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex"
-    lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex" )
+  lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex"
+  lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex"
+  mv -f "$f - Short Notes.pdf" ../pdfs/physics/
 done
 ```
 
-`./sync.sh` builds everything, commits, and pushes.
+`./sync.sh` builds everything, moves the PDFs, commits, and pushes.
 
 ## Structure galleries
 
@@ -54,6 +71,7 @@ The "structures you must be able to draw" pages are generated, not hand-edited.
 From a clean clone:
 
 ```sh
+cd chemistry
 python3 figures/gen_structs.py   # geometry-heavy figures -> figures/figs.json
 python3 figures/gen_more.py      # hand-built molecules  -> figures/figs.json
 python3 make_galleries.py        # inject galleries into Groups 14/15/16

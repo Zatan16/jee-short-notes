@@ -1,0 +1,805 @@
+% ======================================================================
+%  GROUP 16 - THE OXYGEN FAMILY   |   JEE Main short notes from NCERT
+%  Source of truth: NCERT Chemistry Class XII, Part 1, Unit 7 (2020-21)
+%  Compile:  lualatex "Group 16 - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+
+\usepackage[a4paper,left=9mm,right=9mm,top=13mm,bottom=9mm,headsep=2.5mm,footskip=4mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Scale=0.90]
+\setsansfont{Noto Sans}[Scale=0.90]
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{multicol}
+\usepackage{array,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{navy}{HTML}{12304A}
+\definecolor{cGreen}{HTML}{2E7D4F}
+\definecolor{cBlue}{HTML}{1F5FA8}
+\definecolor{cOrange}{HTML}{C2410C}
+\definecolor{cPurple}{HTML}{6D28A8}
+\definecolor{cTeal}{HTML}{0F766E}
+\definecolor{cRed}{HTML}{B3261E}
+\definecolor{cGrey}{HTML}{4B5563}
+\definecolor{ncgreen}{HTML}{256B45}
+\definecolor{valblue}{HTML}{0B4A8F}
+\definecolor{ptA}{HTML}{1F5FA8}
+\definecolor{ptB}{HTML}{B3261E}
+\definecolor{rxncol}{HTML}{8A3B12}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55mm}
+\RaggedRight
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{leftmargin=2.6mm,itemsep=0.35mm,topsep=0.5mm,parsep=0mm,partopsep=0mm,label=\textcolor{muted}{\scriptsize$\blacktriangleright$}}
+\setlist[enumerate]{leftmargin=3.2mm,itemsep=0.3mm,topsep=0.4mm,parsep=0mm,partopsep=0mm}
+
+\newcommand{\ch}[1]{\ensuremath{\ce{#1}}}
+\newcommand{\rx}[1]{\par\vspace{0.15mm}\noindent{\color{rxncol}\ch{#1}}\par}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\val}[1]{{\bfseries\color{valblue}#1}}
+\newcommand{\fml}[1]{\par\vspace{0.45mm}\noindent{\color{valblue}\ensuremath{\displaystyle #1}}\par\vspace{0.35mm}}
+\newcommand{\nuclide}[3]{\ensuremath{{}^{#1}_{#2}\mathrm{#3}}}
+\newcommand{\nq}[1]{{\itshape\color{ncgreen}#1}}
+\newcommand{\noteunit}[1]{{\fontsize{6.2}{7}\selectfont\color{muted}#1}}
+\newcommand{\sub}[1]{\par\vspace{0.7mm}{\fontsize{7.3}{8.6}\selectfont\bfseries\color{ink}#1}\par}
+\newcommand{\sechead}[3]{%
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0.7mm,boxrule=0pt,
+  left=2.2mm,right=2.2mm,top=0.7mm,bottom=0.8mm,before skip=0mm,after skip=1.8mm]
+{\color{white}\bfseries\fontsize{8.4}{9.6}\selectfont #1\enspace\textperiodcentered\enspace #2}\hfill
+{\color{white!70}\fontsize{6.3}{7}\selectfont #3}
+\end{tcolorbox}}
+
+\newtcolorbox{note}[2]{enhanced,
+  colback=white,colframe=#2,boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.7mm,right=1.4mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont,
+  title={#1},fonttitle=\bfseries\fontsize{7.7}{9}\selectfont,
+  colbacktitle=#2,coltitle=white,
+  toptitle=0.45mm,bottomtitle=0.6mm,titlerule=0pt}
+
+\newtcolorbox{plainbox}[1]{enhanced,
+  colback=#1!4,colframe=#1,boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.8mm,right=1.6mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{7}{8}\selectfont\bfseries\color{navy}GROUP 18 \textperiodcentered\ THE NOBLE GASES}
+\fancyhead[R]{\fontsize{7}{8}\selectfont\color{muted}JEE Main revision \textperiodcentered\ NCERT Class XII, Unit 7}
+\fancyfoot[C]{\fontsize{6.6}{7}\selectfont\color{muted}\thepage\ / \pageref{LastPage}}
+
+\tikzset{
+  ax/.style={draw=gray!55,line width=0.25pt},
+  tl/.style={line width=0.9pt,line cap=round,line join=round},
+}
+
+
+\tikzset{
+  stb/.style={line width=0.42pt,draw=ink!85},
+  ca/.style={circle,draw=cPurple,fill=cPurple!10,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.3}{5}\selectfont},
+  oa/.style={circle,draw=cRed,fill=cRed!10,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.3}{5}\selectfont},
+  ha/.style={circle,draw=muted,fill=white,inner sep=0pt,minimum size=2.5mm,font=\fontsize{3.9}{4.6}\selectfont},
+  pa/.style={circle,draw=cOrange,fill=cOrange!12,inner sep=0pt,minimum size=3.1mm,font=\fontsize{4.3}{5}\selectfont},
+  sa/.style={circle,draw=yellow!55!black,fill=yellow!30,inner sep=0pt,minimum size=3.2mm,font=\fontsize{4.3}{5}\selectfont},
+  cla/.style={circle,draw=cGreen,fill=cGreen!10,inner sep=0pt,minimum size=3.2mm,font=\fontsize{4.0}{4.8}\selectfont},
+  sia/.style={circle,draw=navy,fill=navy!8,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.0}{4.8}\selectfont},
+}
+
+
+\begin{document}
+
+% ======================================================================
+%  TITLE
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0mm,boxrule=0pt,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm]
+{\color{white}\fontsize{20}{22}\selectfont\bfseries Group 18}\hspace{2.5mm}%
+{\color{white!85}\fontsize{12}{14}\selectfont The Noble Gases}\hfill
+{\color{white!75}\fontsize{6.6}{8}\selectfont\bfseries SHORT NOTES \textperiodcentered\ JEE MAIN\\[0.3mm]
+NCERT Unit 7 \S7.23 \textperiodcentered\ everything here is examinable}
+\end{tcolorbox}
+\vspace{-0.4mm}
+{\fontsize{6.6}{7.6}\selectfont\color{muted}\textbf{He} \textperiodcentered\ \textbf{Ne} \textperiodcentered\ \textbf{Ar} \textperiodcentered\ \textbf{Kr} \textperiodcentered\ \textbf{Xe} \textperiodcentered\ \textbf{Rn} \textperiodcentered\ \textbf{Og}\quad$\vert$\quad
+configuration \ch{ns^2np^6} (He: \ch{1s^2}) \quad$\vert$\quad monoatomic, closed-shell, chemically inert\quad$\vert$\quad
+\textit{graphs show shape only --- never to scale; numbers are in the table}}
+
+\vspace{1.2mm}
+
+% ======================================================================
+%  GROUP FRAME
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}THE NOBLE GASES, IN ONE BOX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}group frame \textperiodcentered\ JEE “general introduction”}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.1}\selectfont
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Group 18: He, Ne, Ar, Kr, Xe, Rn, Og. All are \kw{monoatomic gases}; the valence shell is \kw{completely filled}.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Closed shell $\Rightarrow$ very high ionisation enthalpy, positive electron gain enthalpy, almost no tendency to gain or lose electrons.\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} Only \kw{dispersion forces} between atoms $\Rightarrow$ very low m.p./b.p.; He has the lowest b.p. of any substance (4.2 K).
+&
+\textcolor{cGrey}{$\blacktriangleright$} Chemistry is essentially \kw{xenon} chemistry (XeF$_2$, XeF$_4$, XeF$_6$, XeO$_3$, XeOF$_4$); KrF$_2$ is known; RnF$_2$ only by radiotracer.\\
+\end{tabularx}}
+\end{plainbox}
+
+% ======================================================================
+%  TREND STRIP
+% ======================================================================
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}TRENDS AT A GLANCE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}points labelled with the element; the red dot is the fact to quote}
+
+\vspace{0.6mm}
+\begin{center}
+\begin{tikzpicture}[x=7.6mm,y=1.10mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(5.5,0);
+\draw[tl,ptA] (0,2.0)--(1,4.2)--(2,6.2)--(3,7.4)--(4,8.8)--(5,10.4);
+\foreach \x/\y in {0/2.0,1/4.2,2/6.2,3/7.4,4/8.8,5/10.4} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/He,1/Ne,2/Ar,3/Kr,4/Xe,5/Rn} \node[font=\tiny,text=ink] at (\x,-2.1) {\l};
+\node[font=\tiny,text=muted] at (2.5,-4.4) {atomic radius};
+\node[font=\tiny,text=muted] at (2.5,-5.9) {increases down};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=7.6mm,y=1.10mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(5.5,0);
+\draw[tl,ptA] (0,10.6)--(1,9.4)--(2,7.0)--(3,6.2)--(4,5.2)--(5,4.4);
+\foreach \x/\y in {0/10.6,1/9.4,2/7.0,3/6.2,4/5.2,5/4.4} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/He,1/Ne,2/Ar,3/Kr,4/Xe,5/Rn} \node[font=\tiny,text=ink] at (\x,-2.1) {\l};
+\node[font=\tiny,text=muted] at (2.5,-4.4) {IE$_1$};
+\node[font=\tiny,text=muted] at (2.5,-5.9) {very high; falls};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=7.6mm,y=1.10mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(5.5,0);
+\draw[tl,ptA] (0,2.4)--(1,4.6)--(2,6.4)--(3,7.8)--(4,9.2)--(5,10.4);
+\foreach \x/\y in {0/2.4,1/4.6,2/6.4,3/7.8,4/9.2,5/10.4} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/He,1/Ne,2/Ar,3/Kr,4/Xe,5/Rn} \node[font=\tiny,text=ink] at (\x,-2.1) {\l};
+\node[font=\tiny,text=muted] at (2.5,-4.4) {b.p.};
+\node[font=\tiny,text=muted] at (2.5,-5.9) {He lowest (4.2 K)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=7.6mm,y=1.10mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(5.5,0);
+\draw[tl,ptA] (0,10.2)--(1,8.6)--(2,7.0)--(3,5.4)--(4,3.6)--(5,2.0);
+\foreach \x/\y in {0/10.2,1/8.6,2/7.0,3/5.4,4/3.6,5/2.0} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (5,2.0) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/He,1/Ne,2/Ar,3/Kr,4/Xe,5/Rn} \node[font=\tiny,text=ink] at (\x,-2.1) {\l};
+\node[font=\tiny,text=muted] at (2.5,-4.4) {reactivity};
+\node[font=\tiny,text=muted] at (2.5,-5.9) {Xe $>$ Kr $\gg$ Ar, Ne, He};
+\end{tikzpicture}
+\end{center}
+\noteunit{The low boiling points come from weak dispersion forces between monoatomic species, not from chemical bonding.}
+\end{plainbox}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{OCCURRENCE}{cGreen}
+\begin{itemize}
+\item All except \kw{Rn} and \kw{Og} occur in the atmosphere. Dry air contains about \val{1\%} by volume of noble gases, mostly \kw{argon}.
+\item \kw{He} and sometimes \kw{Ne} occur in radioactive minerals: pitchblende, monazite, cleveite. The commercial source of He is \kw{natural gas}.
+\item \kw{Rn} is a decay product of \ch{^{226}_{88}Ra}:
+\fml{\nuclide{226}{88}{Ra}\to\nuclide{222}{86}{Rn}+\nuclide{4}{2}{He}}
+\item \kw{Xe} and \kw{Rn} are the rarest; Rn is radioactive.
+\item \kw{Og} (oganesson, $Z=118$) is synthetic:
+\fml{\nuclide{249}{98}{Cf}+\nuclide{48}{20}{Ca}\to\nuclide{294}{118}{Og}+3n}
+Its half-life is about \val{0.7 ms}; only predictions about its chemistry exist.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ELECTRONIC CONFIGURATION}{cPurple}
+{\fontsize{6.45}{7.6}\selectfont
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cPurple}\color{white}\bfseries El. & \cellcolor{cPurple}\color{white}\bfseries Configuration\\
+\rowcolor{gray!8}He & \ch{1s^2}\\
+Ne & \ch{[He]2s^22p^6}\\
+\rowcolor{gray!8}Ar & \ch{[Ne]3s^23p^6}\\
+Kr & \ch{[Ar]3d^{10}4s^24p^6}\\
+\rowcolor{gray!8}Xe & \ch{[Kr]4d^{10}5s^25p^6}\\
+Rn & \ch{[Xe]4f^{14}5d^{10}6s^26p^6}\\
+\end{tabularx}}
+He is the exception: it has a \kw{duet} (\ch{1s^2}), not an octet. All others have \ch{ns^2np^6}. The closed shell is the reason for the very high IE and the positive electron gain enthalpy.
+\end{note}
+
+% ======================================================================
+\begin{note}{ISOLATION FROM AIR \textperiodcentered\ FRACTIONAL DISTILLATION}{cTeal}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.north),
+  b/.style={draw=cTeal,fill=cTeal!6,rounded corners=1.1mm,align=center,font=\tiny,inner sep=1.0mm}]
+\node[b] (a) at (0,0) {air\\ (CO$_2$, H$_2$O\\ removed)};
+\node[b] (b) at (31,0) {liquefy;\\ fractional\\ distillation};
+\node[b] (c) at (64,0) {He, Ne\\ (lowest b.p.)};
+\node[b] (d) at (64,-13) {Ar, Kr, Xe\\ (higher b.p.)};
+\draw[-{Stealth},cTeal,line width=0.5pt] (a)--(b);
+\draw[-{Stealth},cTeal,line width=0.5pt] (b)--(c);
+\draw[-{Stealth},cTeal,line width=0.5pt] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\kw{He} is also obtained commercially from \kw{natural gas}, where it has accumulated from radioactive decay. \kw{Ar} is the major noble gas in air because it is continually produced by the decay of \ch{^{40}K} in rocks; He escapes from the atmosphere.
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY MONATOMIC? WHY SO LOW A BOILING POINT?}{cBlue}
+Noble-gas atoms have a \kw{closed shell}, so they form no covalent bonds with each other. The only attraction between two atoms is the \kw{weak dispersion force}.
+\begin{itemize}
+\item No covalent lattice and no hydrogen bonding $\Rightarrow$ very low m.p./b.p.
+\item b.p. rises with the number of electrons: He $<$ Ne $<$ Ar $<$ Kr $<$ Xe $<$ Rn.
+\item He has the \kw{lowest b.p. of any substance} (\val{4.2} K).
+\item He is so small that it \kw{diffuses through rubber, glass and plastics} --- a practical problem when handling it.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{ATOMIC \& PHYSICAL PROPERTIES}{cBlue}
+{\fontsize{6.05}{7.15}\selectfont
+\setlength{\tabcolsep}{0.35mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Property & \cellcolor{cBlue}\color{white}\bfseries He & \cellcolor{cBlue}\color{white}\bfseries Ne & \cellcolor{cBlue}\color{white}\bfseries Ar & \cellcolor{cBlue}\color{white}\bfseries Kr & \cellcolor{cBlue}\color{white}\bfseries Xe & \cellcolor{cBlue}\color{white}\bfseries Rn\\
+\rowcolor{gray!8}$Z$ & 2 & 10 & 18 & 36 & 54 & 86\\
+$M$/g mol$^{-1}$ & 4.00 & 20.18 & 39.95 & 83.80 & 131.30 & 222.0\\
+\rowcolor{gray!8}$r$/pm & 120 & 160 & 190 & 200 & 220 & --\\
+IE$_1$/kJ mol$^{-1}$ & 2372 & 2080 & 1520 & 1351 & 1170 & 1037\\
+\rowcolor{gray!8}$\Delta_{eg}H$/kJ mol$^{-1}$ & +48 & +116 & +96 & +96 & +77 & +68\\
+$\rho$/g cm$^{-3}$ & $1.8\!\times\!10^{-4}$ & $9.0\!\times\!10^{-4}$ & $1.8\!\times\!10^{-3}$ & $3.7\!\times\!10^{-3}$ & $5.9\!\times\!10^{-3}$ & $9.7\!\times\!10^{-3}$\\
+\rowcolor{gray!8}m.p./K & -- & 24.6 & 83.8 & 115.9 & 161.3 & 202\\
+b.p./K & 4.2 & 27.1 & 87.2 & 119.7 & 165.0 & 211\\
+\rowcolor{gray!8}air/\% by vol. & $5.24\!\times\!10^{-4}$ & -- & $1.82\!\times\!10^{-3}$ & 0.934 & $1.14\!\times\!10^{-4}$ & $8.7\!\times\!10^{-6}$\\
+\end{tabularx}}
+\noteunit{Electron gain enthalpy is \emph{positive}: energy must be supplied to force an electron onto a closed shell.}
+\end{note}
+
+% ======================================================================
+\begin{note}{FIVE TRENDS IN THE TABLE}{cBlue}
+\begin{itemize}
+\item \kw{Atomic radius increases} He $\to$ Rn: new shells are added.
+\item \kw{Ionisation enthalpy falls} 2372 $\to$ 1037 kJ mol$^{-1}$: the outer electron is farther from the nucleus and better shielded.
+\item \kw{Density increases} because the mass increases much faster than the atomic volume.
+\item \kw{m.p. and b.p. increase}: more electrons $\Rightarrow$ stronger dispersion forces.
+\item \kw{Abundance does not follow a smooth trend}: Ar is the major atmospheric noble gas; He is rare in air but concentrated in natural gas.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{HELIUM \textperiodcentered\ THE EXTREME CASE}{cPurple}
+\begin{itemize}
+\item \kw{Configuration \ch{1s^2}:} a duet, not an octet --- the only noble gas with two valence electrons.
+\item \kw{Lowest b.p.} of any known substance (\val{4.2} K); liquid He is the standard cryogen.
+\item \kw{Non-flammable and very light:} used in meteorological balloons; safer than H$_2$.
+\item \kw{Gas-cooled nuclear reactors} and \kw{superconducting magnets} for NMR and MRI.
+\item \kw{Diving gas:} He is used as a diluent for O$_2$ because it is only sparingly soluble in blood, so it avoids nitrogen narcosis and bubbles.
+\item \kw{Tiny atom:} diffuses through glass, rubber and plastics.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY Ar DOMINATES THE AIR}{cGreen}
+Argon is produced continuously by the \kw{radioactive decay of \ch{^{40}K}} in rocks and soil and is heavy enough to stay in the atmosphere. Helium is also produced by radioactive decay, but its tiny atoms escape from the top of the atmosphere, so its atmospheric abundance is only $5.24\times10^{-4}\%$.
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 2 : INERTNESS + XENON FLUORIDES
+% ======================================================================
+\sechead{02}{INERTNESS \& XENON FLUORIDES}{why inert \textperiodcentered\ Bartlett \textperiodcentered\ XeF$_2$/XeF$_4$/XeF$_6$ \textperiodcentered\ shapes \textperiodcentered\ hydrolysis}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{WHY ARE THEY SO INERT?}{cOrange}
+\begin{enumerate}
+\item \kw{Complete valence shell:} \ch{ns^2np^6} (He: \ch{1s^2}) leaves no vacancy for an incoming electron and no easy electron to remove.
+\item \kw{Very high ionisation enthalpy:} removing an electron costs far more than any lattice or hydration energy can repay.
+\item \kw{Positive electron gain enthalpy:} adding an electron to a filled shell costs energy; the anion is unstable.
+\item \kw{No low-energy empty orbitals:} the next orbital is much higher for He and Ne; for Xe, the 5d/6s empty orbitals are close enough to be used under forcing conditions.
+\end{enumerate}
+Inertness is therefore \kw{kinetic and thermodynamic}: the gases do not react because both the electron transfer and the orbital overlap are unfavourable.
+\end{note}
+
+% ======================================================================
+\begin{note}{BARTLETT'S DISCOVERY (1962)}{cPurple}
+Neil Bartlett prepared the red compound \ch{O2PtF6} and noticed that the first ionisation enthalpy of \ch{O2} (\val{1175} kJ mol$^{-1}$) is almost identical to that of \kw{Xe} (\val{1170} kJ mol$^{-1}$). He mixed \ch{PtF6} with xenon and obtained a red solid, \ch{XePtF6}:
+\fml{\ch{Xe + PtF6 -> XePtF6}}
+The key idea: \ch{PtF6} is a very strong oxidiser, able to remove an electron from Xe because Xe's IE is low enough. This broke the idea that noble gases cannot form compounds. Later work produced \ch{XeF2}, \ch{XeF4}, \ch{XeF6}, \ch{XeO3} and \ch{XeOF4}.
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY XENON, AND NOT NEON OR HELIUM?}{cRed}
+\begin{itemize}
+\item \kw{Ionisation enthalpy falls down the group:} He 2372, Ne 2080, Ar 1520, Kr 1351, Xe 1170, Rn 1037 kJ mol$^{-1}$. Xe is the first member with a low enough IE to be oxidised by \ch{PtF6} or F$_2$.
+\item \kw{Empty 5d orbitals are accessible} in Xe (and to a lesser extent Kr), so it can expand its octet and form 2, 4 or 6 bonds.
+\item \kw{Kr} forms only \ch{KrF2} (few compounds); \kw{Rn} compounds such as \ch{RnF2} are only identified by radiotracer technique because Rn is radioactive with a short half-life.
+\item \kw{He, Ne and Ar} form no true compounds: their IE is too high and no low-energy orbitals are available.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{THE XENON FAMILY \textperiodcentered\ ONE TABLE}{cPurple}
+{\fontsize{6.25}{7.35}\selectfont
+\setlength{\tabcolsep}{0.35mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}X@{}}
+\cellcolor{cPurple}\color{white}\bfseries Species & \cellcolor{cPurple}\color{white}\bfseries Xe state & \cellcolor{cPurple}\color{white}\bfseries Shape & \cellcolor{cPurple}\color{white}\bfseries How made / role\\
+\rowcolor{gray!8}\ch{XeF2} & +2 & linear & Xe + F$_2$, 673 K, 1 bar\\
+\ch{XeF4} & +4 & square planar & Xe + 2F$_2$, 873 K, 7 bar\\
+\rowcolor{gray!8}\ch{XeF6} & +6 & distorted octahedral & Xe + 3F$_2$, 573 K, 60--70 bar\\
+\ch{XeO3} & +6 & pyramidal & hydrolysis of XeF$_4$/XeF$_6$\\
+\rowcolor{gray!8}\ch{XeOF4} & +6 & square pyramidal & partial hydrolysis of XeF$_6$\\
+\ch{XeO2F2} & +6 & -- & further partial hydrolysis\\
+\rowcolor{gray!8}\ch{XePtF6} & +1 & ionic & Bartlett's first compound\\
+\ch{KrF2} & +2 & linear & only well-studied Kr compound\\
+\rowcolor{gray!8}\ch{RnF2} & +2 & -- & radiotracer only\\
+\end{tabularx}}
+\end{note}
+
+% ======================================================================
+\begin{note}{PREPARATION \textperiodcentered\ READ THE CONDITIONS}{cGreen}
+The product is controlled by the \kw{Xe : F$_2$ ratio} and by temperature/pressure:
+\begin{itemize}
+\item \kw{Xe in excess}, 1 bar, 673 K $\Rightarrow$ \ch{XeF2} (only two F available per Xe).
+\item \kw{1 : 5 ratio}, 7 bar, 873 K $\Rightarrow$ \ch{XeF4}.
+\item \kw{1 : 20 ratio}, 60--70 bar, 573 K $\Rightarrow$ \ch{XeF6}.
+\end{itemize}
+Higher pressure keeps more F$_2$ in contact with Xe; higher temperature supplies the activation energy. \ch{XeF6} can also be made by fluorinating \ch{XeF4} with \ch{O2F2} at \val{143} K:
+\fml{\ch{XeF4 + O2F2 -> XeF6 + O2}}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{XENON FLUORIDES \textperiodcentered\ PREPARATION}{cGreen}
+Direct reaction of Xe and F$_2$ under controlled conditions:
+\fml{\ch{Xe + F2 -> XeF2}\quad(673\ \text{K},\ 1\ \text{bar},\ \text{Xe excess})}
+\fml{\ch{Xe + 2F2 -> XeF4}\quad(873\ \text{K},\ 7\ \text{bar},\ 1:5)}
+\fml{\ch{Xe + 3F2 -> XeF6}\quad(573\ \text{K},\ 60\text{--}70\ \text{bar},\ 1:20)}
+\ch{XeF6} can also be made at 143 K:
+\fml{\ch{XeF4 + O2F2 -> XeF6 + O2}}
+\end{note}
+
+% ======================================================================
+\begin{note}{PROPERTIES \& SHAPES}{cBlue}
+\begin{itemize}
+\item \ch{XeF2}, \ch{XeF4}, \ch{XeF6}: colourless crystalline solids; sublime readily at 298 K.
+\item Powerful \kw{fluorinating agents}; readily hydrolysed even by traces of water.
+\item Shapes from VSEPR:
+\begin{itemize}
+\item \ch{XeF2}: \kw{linear}; 5 electron pairs (2 bond + 3 lone) $\Rightarrow$ sp$^3$d.
+\item \ch{XeF4}: \kw{square planar}; 6 pairs (4 bond + 2 lone) $\Rightarrow$ sp$^3$d$^2$.
+\item \ch{XeF6}: \kw{distorted octahedral}; 7 pairs (6 bond + 1 lone) $\Rightarrow$ sp$^3$d$^3$.
+\end{itemize}
+\item The lone pairs occupy equatorial/axial sites so as to minimise repulsion; that is why \ch{XeF6} is not a perfect octahedron.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{XeF$_2$ / XeF$_4$ / XeF$_6$ \textperiodcentered\ COMPARISON}{cBlue}
+{\fontsize{6.15}{7.25}\selectfont
+\setlength{\tabcolsep}{0.3mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\centering\arraybackslash}p{0.06\linewidth}>{\centering\arraybackslash}p{0.07\linewidth}>{\centering\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Species & \cellcolor{cBlue}\color{white}\bfseries Xe & \cellcolor{cBlue}\color{white}\bfseries bp & \cellcolor{cBlue}\color{white}\bfseries lp & \cellcolor{cBlue}\color{white}\bfseries Shape & \cellcolor{cBlue}\color{white}\bfseries Hybrid & \cellcolor{cBlue}\color{white}\bfseries Hydrolysis\\
+\rowcolor{gray!8}\ch{XeF2} & +2 & 2 & 3 & linear & sp$^3$d & Xe + HF + O$_2$\\
+\ch{XeF4} & +4 & 4 & 2 & square planar & sp$^3$d$^2$ & XeO$_3$ + Xe + HF + O$_2$\\
+\rowcolor{gray!8}\ch{XeF6} & +6 & 6 & 1 & distorted octahedral & sp$^3$d$^3$ & XeO$_3$ + HF\\
+\end{tabularx}}
+Total pairs = bp + lp: 5, 6, 7 respectively. The lone pairs always choose positions that minimise repulsion, so the observed shape is the \kw{electron-pair geometry minus the lone pairs}.
+\end{note}
+
+% ======================================================================
+\begin{note}{VSEPR COUNTING FOR XENON}{cTeal}
+{\fontsize{6.3}{7.4}\selectfont
+\setlength{\tabcolsep}{0.35mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}X@{}}
+\cellcolor{cTeal}\color{white}\bfseries Species & \cellcolor{cTeal}\color{white}\bfseries Valence e$^-$ & \cellcolor{cTeal}\color{white}\bfseries Bond pairs & \cellcolor{cTeal}\color{white}\bfseries Lone pairs & \cellcolor{cTeal}\color{white}\bfseries Total & \cellcolor{cTeal}\color{white}\bfseries Geometry\\
+\rowcolor{gray!8}\ch{XeF2} & 8 & 2 & 3 & 5 & trigonal bipyramid $\to$ linear\\
+\ch{XeF4} & 8 & 4 & 2 & 6 & octahedron $\to$ square planar\\
+\rowcolor{gray!8}\ch{XeF6} & 8 & 6 & 1 & 7 & pentagonal bipyramid $\to$ distorted octahedron\\
+\ch{XeO3} & 8 & 3 & 1 & 4 & tetrahedron $\to$ pyramidal\\
+\rowcolor{gray!8}\ch{XeOF4} & 8 & 5 & 1 & 6 & octahedron $\to$ square pyramidal\\
+\end{tabularx}}
+Count \kw{all} valence electrons on Xe (8), then subtract one electron per Xe--F/Xe--O bond; the remainder forms lone pairs.
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY Xe CAN EXPAND ITS OCTET}{cPurple}
+Xe has the configuration \ch{[Kr]4d^{10}5s^25p^6}. In an excited state one or more \ch{5p} electrons are promoted to empty \ch{5d} orbitals, giving 2, 4 or 6 unpaired electrons:
+{\fontsize{6.5}{7.6}\selectfont
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\hline
+Bonds formed & Promotion & Example\\
+\hline
+2 & one \ch{5p} $\to$ \ch{5d} & \ch{XeF2}\\
+4 & two \ch{5p} $\to$ \ch{5d} & \ch{XeF4}\\
+6 & three \ch{5p} $\to$ \ch{5d} & \ch{XeF6}\\
+\hline
+\end{tabular}
+\end{center}}
+Only the most electronegative atoms (F, O) can stabilise the high positive oxidation state of Xe; that is why xenon chemistry is essentially \kw{fluorine and oxygen chemistry}.
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 3 : XENON CHEMISTRY + STRUCTURES + USES
+% ======================================================================
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{HYDROLYSIS OF XENON FLUORIDES}{cRed}
+\begin{itemize}
+\item \ch{XeF2} is reduced to Xe; water is oxidised to O$_2$:
+\fml{\ch{2XeF2 + 2H2O -> 2Xe + 4HF + O2}}
+\item \ch{XeF4} gives Xe and \ch{XeO3}:
+\fml{\ch{6XeF4 + 12H2O -> 4Xe + 2XeO3 + 24HF + 3O2}}
+\item \ch{XeF6} gives \ch{XeO3}:
+\fml{\ch{XeF6 + 3H2O -> XeO3 + 6HF}}
+\item \kw{Partial hydrolysis} of \ch{XeF6} gives oxyfluorides:
+\fml{\ch{XeF6 + H2O -> XeOF4 + 2HF}}
+\fml{\ch{XeF6 + 2H2O -> XeO2F2 + 4HF}}
+\end{itemize}
+The hydrolysis of \ch{XeF6} to \ch{XeOF4}/\ch{XeO2F2} is \kw{not} a redox change: Xe remains +6 throughout.
+\end{note}
+
+% ======================================================================
+\begin{note}{CATIONIC \& ANIONIC SPECIES}{cPurple}
+Xenon fluorides act as \kw{fluoride acceptors} (forming cations) or \kw{fluoride donors} (forming anions):
+\fml{\ch{XeF2 + PF5 -> [XeF]^+[PF6]^-}}
+\fml{\ch{XeF4 + SbF5 -> [XeF3]^+[SbF6]^-}}
+\fml{\ch{XeF6 + MF -> M^+[XeF7]^-}\quad(M = Na, K, Rb, Cs)}
+This is strong evidence that Xe can form genuine chemical bonds, not just weak adducts.
+\end{note}
+
+% ======================================================================
+\begin{note}{XENON OXIDES \& OXYFLUORIDES}{cOrange}
+\begin{itemize}
+\item \ch{XeO3}: colourless, \kw{explosive solid}; \kw{pyramidal} (three Xe--O bonds + one lone pair). Xe is +6.
+\item \ch{XeOF4}: colourless volatile liquid; \kw{square pyramidal} (four F in the base, O at the apex, one lone pair). Xe is +6.
+\item \ch{XeO2F2}: formed by partial hydrolysis; Xe is +6.
+\end{itemize}
+Oxidation-state check: in \ch{XeO3}, $x+3(-2)=0\Rightarrow x=+6$; in \ch{XeOF4}, $x+(-2)+4(-1)=0\Rightarrow x=+6$.
+\end{note}
+
+% ======================================================================
+\begin{note}{OXIDATION STATES OF XENON \textperiodcentered\ LADDER}{cBlue}
+{\fontsize{6.3}{7.4}\selectfont
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries State & \cellcolor{cBlue}\color{white}\bfseries Species & \cellcolor{cBlue}\color{white}\bfseries Comment\\
+\rowcolor{gray!8}0 & \ch{Xe} & free element\\
++1 & \ch{XePtF6} & \ch{Xe^+} in an ionic solid\\
+\rowcolor{gray!8}+2 & \ch{XeF2} & two bonds, three lone pairs\\
++4 & \ch{XeF4} & four bonds, two lone pairs\\
+\rowcolor{gray!8}+6 & \ch{XeF6}, \ch{XeO3}, \ch{XeOF4}, \ch{XeO2F2} & the common highest state in NCERT\\
+\end{tabularx}}
+For any Xe compound: let F = --1 and O = --2, then solve for Xe. In \ch{XeOF4}: $x+(-2)+4(-1)=0\Rightarrow x=+6$.
+\end{note}
+
+% ======================================================================
+\begin{note}{HYDROLYSIS \textperiodcentered\ BALANCE CHECK}{cRed}
+\fml{\ch{2XeF2 + 2H2O -> 2Xe + 4HF + O2}}
+\fml{\ch{6XeF4 + 12H2O -> 4Xe + 2XeO3 + 24HF + 3O2}}
+\fml{\ch{XeF6 + 3H2O -> XeO3 + 6HF}}
+\fml{\ch{XeF6 + H2O -> XeOF4 + 2HF}}
+\fml{\ch{XeF6 + 2H2O -> XeO2F2 + 4HF}}
+\begin{itemize}
+\item \ch{XeF2} and \ch{XeF4} hydrolysis is a \kw{redox} reaction: Xe is reduced to 0 while water is oxidised to O$_2$.
+\item \ch{XeF6} $\to$ \ch{XeO3}/\ch{XeOF4}/\ch{XeO2F2} is \kw{not} redox: Xe stays +6 throughout.
+\item This distinction is a favourite assertion--reason question.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{COVALENT OR IONIC? \textperiodcentered\ READ THE FORMULA}{cTeal}
+{\fontsize{6.3}{7.4}\selectfont
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}X@{}}
+\cellcolor{cTeal}\color{white}\bfseries Species & \cellcolor{cTeal}\color{white}\bfseries Type & \cellcolor{cTeal}\color{white}\bfseries Key point\\
+\rowcolor{gray!8}\ch{XeF2}, \ch{XeF4}, \ch{XeF6} & covalent molecular & discrete molecules; VSEPR shapes\\
+\ch{XeO3}, \ch{XeOF4} & covalent molecular & Xe--O multiple bonding\\
+\rowcolor{gray!8}\ch{XePtF6} & ionic & \ch{Xe^+[PtF6]^-}\\
+\ch{[XeF]^+[PF6]^-} & ionic & XeF$_2$ donates F$^-$ to PF$_5$\\
+\rowcolor{gray!8}\ch{[XeF3]^+[SbF6]^-} & ionic & XeF$_4$ donates F$^-$ to SbF$_5$\\
+\ch{M^+[XeF7]^-} & ionic & MF donates F$^-$ to XeF$_6$\\
+\end{tabularx}}
+Xenon fluorides are therefore \kw{amphoteric towards fluoride}: they can donate F$^-$ (to a strong acceptor such as PF$_5$ or SbF$_5$) or accept F$^-$ (from an alkali-metal fluoride).
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{STRUCTURES TO DRAW}{cTeal}
+\begin{center}
+\begin{tikzpicture}[x=7.0mm,y=7.0mm,baseline=(current bounding box.north)]
+\node[font=\scriptsize,text=cPurple] (Xe) at (0,0) {Xe};
+\node[font=\scriptsize,text=cGreen] (F1) at (-1,0) {F};
+\node[font=\scriptsize,text=cGreen] (F2) at (1,0) {F};
+\draw[stb] (Xe)--(F1); \draw[stb] (Xe)--(F2);
+\node[font=\tiny,text=muted] at (0,-1.4) {XeF$_2$ (linear)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=7.0mm,y=7.0mm,baseline=(current bounding box.north)]
+\node[font=\scriptsize,text=cPurple] (Xe) at (0,0) {Xe};
+\node[font=\scriptsize,text=cGreen] (F1) at (-1,0) {F};
+\node[font=\scriptsize,text=cGreen] (F2) at (1,0) {F};
+\node[font=\scriptsize,text=cGreen] (F3) at (0,1) {F};
+\node[font=\scriptsize,text=cGreen] (F4) at (0,-1) {F};
+\draw[stb] (Xe)--(F1); \draw[stb] (Xe)--(F2); \draw[stb] (Xe)--(F3); \draw[stb] (Xe)--(F4);
+\node[font=\tiny,text=muted] at (0,-1.8) {XeF$_4$ (square planar)};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=7.0mm,y=7.0mm,baseline=(current bounding box.north)]
+\node[font=\scriptsize,text=cPurple] (Xe) at (0,0) {Xe};
+\node[font=\scriptsize,text=cRed] (O) at (0,1.15) {O};
+\node[font=\scriptsize,text=cGreen] (F1) at (-1,0) {F};
+\node[font=\scriptsize,text=cGreen] (F2) at (1,0) {F};
+\node[font=\scriptsize,text=cGreen] (F3) at (0,-1) {F};
+\node[font=\scriptsize,text=cGreen] (F4) at (0.75,0.75) {F};
+\draw[stb] (Xe)--(O); \draw[stb] (Xe)--(F1); \draw[stb] (Xe)--(F2); \draw[stb] (Xe)--(F3); \draw[stb] (Xe)--(F4);
+\node[font=\tiny,text=muted] at (0,-1.8) {XeOF$_4$ (square pyramidal)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=7.0mm,y=7.0mm,baseline=(current bounding box.north)]
+\node[font=\scriptsize,text=cPurple] (Xe) at (0,0) {Xe};
+\node[font=\scriptsize,text=cRed] (O1) at (-0.9,-0.7) {O};
+\node[font=\scriptsize,text=cRed] (O2) at (0.9,-0.7) {O};
+\node[font=\scriptsize,text=cRed] (O3) at (0,1.0) {O};
+\draw[stb] (Xe)--(O1); \draw[stb] (Xe)--(O2); \draw[stb] (Xe)--(O3);
+\node[font=\tiny,text=muted] at (0,-1.7) {XeO$_3$ (pyramidal)};
+\end{tikzpicture}
+\end{center}
+\noteunit{XeF$_6$ is a distorted octahedron: six bond pairs + one lone pair. Draw it as an octahedron with one vertex pushed away by the lone pair.}
+\end{note}
+
+% ======================================================================
+\begin{note}{USES OF NOBLE GASES}{cGreen}
+{\fontsize{6.45}{7.55}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cGreen}\color{white}\bfseries Gas & \cellcolor{cGreen}\color{white}\bfseries Use\\
+\rowcolor{gray!8}He & balloons for meteorology (light, non-inflammable); gas-cooled nuclear reactors; cryogenics (b.p. 4.2 K); superconducting magnets for NMR/MRI; diluent for O$_2$ in diving (low solubility in blood).\\
+Ne & discharge tubes and fluorescent bulbs for advertisement; botanical gardens and greenhouses.\\
+\rowcolor{gray!8}Ar & inert atmosphere in high-temperature metallurgy and arc welding; filling electric bulbs; handling air-sensitive substances.\\
+Kr, Xe & special-purpose light bulbs; Xe in high-intensity lamps.\\
+\rowcolor{gray!8}Rn & radioactive; no significant uses (hazard).\\
+\end{tabularx}}
+\end{note}
+
+% ======================================================================
+\begin{note}{EXAM TRAPS}{cRed}
+\begin{itemize}
+\item He has a \kw{duet}, not an octet; do not write \ch{ns^2np^6} for He.
+\item Noble gases have \kw{positive} electron gain enthalpy (energy required), not negative.
+\item \ch{XeF6} is \kw{distorted octahedral}, not perfect octahedral: one lone pair.
+\item \ch{XeF2} is linear; \ch{XeF4} square planar; \ch{XeOF4} square pyramidal; \ch{XeO3} pyramidal.
+\item Hydrolysis of \ch{XeF6} to \ch{XeO3} is \kw{not} redox; Xe stays +6.
+\item Only Xe (and to a small extent Kr) forms isolable compounds; no true compounds of He, Ne or Ar.
+\item \ch{O2PtF6} is the clue that led Bartlett to Xe: compare IE(O$_2$) with IE(Xe).
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{STRUCTURES \textperiodcentered\ WHAT TO LABEL}{cBlue}
+{\fontsize{6.3}{7.4}\selectfont
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Species & \cellcolor{cBlue}\color{white}\bfseries Geometry & \cellcolor{cBlue}\color{white}\bfseries Lone pairs & \cellcolor{cBlue}\color{white}\bfseries Where they sit\\
+\rowcolor{gray!8}\ch{XeF2} & linear & 3 & equatorial; F--Xe--F = 180$^\circ$\\
+\ch{XeF4} & square planar & 2 & one above, one below the plane\\
+\rowcolor{gray!8}\ch{XeF6} & distorted octahedral & 1 & one vertex pushed out\\
+\ch{XeO3} & pyramidal & 1 & at the apex\\
+\rowcolor{gray!8}\ch{XeOF4} & square pyramidal & 1 & trans to the Xe=O bond\\
+\end{tabularx}}
+Draw the \kw{lone pairs} as well as the bonds --- most marks are lost by drawing a perfect octahedron for \ch{XeF6} or a flat \ch{XeO3}.
+\end{note}
+
+% ======================================================================
+\begin{note}{MATCH THE GAS TO THE JOB}{cGreen}
+{\fontsize{6.4}{7.5}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.35mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cGreen}\arabic*.}]
+\item Balloons for meteorology; cryogenic magnets; diving diluent. \textbf{He}
+\item Discharge tubes and fluorescent advertisement bulbs. \textbf{Ne}
+\item Inert atmosphere in arc welding and electric bulbs. \textbf{Ar}
+\item Special-purpose high-intensity lamps. \textbf{Kr / Xe}
+\item Radioactive gas with no significant commercial use. \textbf{Rn}
+\end{enumerate}}
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 4 : DEFINITIONS, SELF-CHECK, INDEX
+% ======================================================================
+\sechead{04}{DEFINITIONS, SELF-CHECK \& INDEX}{one-liners \textperiodcentered\ recall \textperiodcentered\ JEE traps \textperiodcentered\ every compound named}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{DEFINITIONS IN ONE LINE}{cGreen}
+\begin{itemize}
+\item \kw{Noble gas:} group 18 element with a closed valence shell; monoatomic and chemically inert.
+\item \kw{Ionisation enthalpy:} energy needed to remove an electron from a gaseous atom; very high for noble gases.
+\item \kw{Electron gain enthalpy:} enthalpy change on adding an electron; positive for noble gases.
+\item \kw{Dispersion force:} weak instantaneous-dipole attraction; the only intermolecular force in noble gases.
+\item \kw{Bartlett reaction:} \ch{Xe + PtF6 -> XePtF6}; first noble-gas compound (1962).
+\item \kw{Xenon fluoride:} \ch{XeF2}, \ch{XeF4}, \ch{XeF6}; strong fluorinating agents.
+\item \kw{Hydrolysis:} reaction with water; \ch{XeF6} gives \ch{XeO3}, \ch{XeOF4} or \ch{XeO2F2}.
+\item \kw{Clathrate:} cage compound in which a noble gas is trapped, not bonded (concept only).
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{SELF-CHECK (answers in bold)}{cBlue}
+{\fontsize{6.7}{8.0}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.4mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cBlue}\arabic*.}]
+\item Lowest b.p. of any substance: \textbf{He (4.2 K)}.
+\item Most abundant noble gas in air: \textbf{Ar}.
+\item Shape of \ch{XeF2}: \textbf{linear}.
+\item Shape of \ch{XeF4}: \textbf{square planar}.
+\item Shape of \ch{XeF6}: \textbf{distorted octahedral}.
+\item Shape of \ch{XeO3}: \textbf{pyramidal}.
+\item Shape of \ch{XeOF4}: \textbf{square pyramidal}.
+\item Oxidation state of Xe in \ch{XeO3}: \textbf{+6}.
+\item IE of Xe is closest to: \textbf{O$_2$ (1170 vs 1175 kJ mol$^{-1}$)}.
+\item Compound that started noble-gas chemistry: \textbf{XePtF$_6$}.
+\end{enumerate}}
+\end{note}
+
+% ======================================================================
+\begin{note}{DEFINITIONS \textperiodcentered\ PART 2}{cPurple}
+\begin{itemize}
+\item \kw{Monoatomic:} exists as single atoms; no covalent bond in the element (all noble gases).
+\item \kw{Duet:} a filled \ch{1s^2} shell; the noble-gas rule for He only.
+\item \kw{Kinetic inertness:} the gas \emph{could} react thermodynamically but the activation barrier is too high.
+\item \kw{Thermodynamic inertness:} reaction is unfavourable because the closed shell has very high IE and positive electron gain enthalpy.
+\item \kw{Radiotracer technique:} identifying a compound by its radioactivity when too little of it exists to weigh (used for \ch{RnF2}).
+\item \kw{Oganesson (Og):} $Z=118$, synthetic, \val{0.7} ms half-life; only predicted chemistry.
+\item \kw{Clathrate:} a cage solid in which a noble-gas atom is physically trapped, not chemically bonded.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{NCERT QUOTES TO USE}{cGreen}
+\begin{itemize}
+\item \nq{``All these are gases and chemically unreactive.''}
+\item \nq{``Helium has the lowest boiling point (4.2 K) of any known substance.''}
+\item \nq{``Only the difluoride (KrF$_2$) has been studied in detail.''}
+\item \nq{``Compounds of radon have not been isolated but only identified by radiotracer technique.''}
+\item \nq{``Hydrolysis of XeF$_6$ to XeOF$_4$ and XeO$_2$F$_2$ is not a redox change.''}
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{JEE-STYLE CHECK}{cRed}
+{\fontsize{6.7}{8.0}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.4mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cRed}\arabic*.}]
+\item Why is He used in diving apparatus? \textbf{very low solubility in blood; avoids bends}.
+\item Why is Ar used in electric bulbs? \textbf{inert; prevents oxidation of the filament}.
+\item Why do noble gases have low b.p.? \textbf{only weak dispersion forces}.
+\item Why is \ch{XeF6} not a perfect octahedron? \textbf{one lone pair distorts it}.
+\item Why does Xe form compounds but He does not? \textbf{Xe has low IE and accessible 5d/6s orbitals; He has very high IE and no low empty orbitals}.
+\item Which noble gas is obtained from \ch{^{226}Ra}? \textbf{Rn}.
+\item Give the product of \ch{XeF2 + PF5}. \textbf{[XeF]$^+$[PF$_6$]$^-$}.
+\item Is hydrolysis of \ch{XeF6} to \ch{XeO3} redox? \textbf{No; Xe remains +6}.
+\end{enumerate}}
+\end{note}
+
+% ======================================================================
+\begin{note}{TRAPS \& ONE-LINERS}{cOrange}
+\begin{itemize}
+\item Noble gases are \kw{monoatomic}; no covalent bonds in the element.
+\item He: \ch{1s^2}; all others: \ch{ns^2np^6}.
+\item Only \kw{Xe} chemistry is extensive; KrF$_2$ is known; RnF$_2$ only by radiotracer.
+\item \ch{XeF6} + \ch{H2O} (partial) $\to$ \ch{XeOF4}; + excess water $\to$ \ch{XeO3}.
+\item \ch{XeF4} + \ch{SbF5} gives \ch{[XeF3]^+[SbF6]^-}; \ch{XeF6} + MF gives \ch{M^+[XeF7]^-}.
+\item Ar is the major atmospheric noble gas; He is commercial from natural gas.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{MORE JEE-STYLE CHECK}{cRed}
+{\fontsize{6.7}{8.0}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.4mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cRed}\arabic*.}]
+\item Which noble gas has the highest IE? \textbf{He}.
+\item Which noble gas is most abundant in the atmosphere? \textbf{Ar}.
+\item Why is \ch{XeF2} linear although Xe has three lone pairs? \textbf{the three lone pairs occupy equatorial sites; the two F atoms are axial}.
+\item What is the hybridisation of Xe in \ch{XeF4}? \textbf{sp$^3$d$^2$}.
+\item Give the shape of \ch{XeO3}. \textbf{pyramidal}.
+\item Which fluoride is used to make \ch{XeF6} at 143 K? \textbf{\ch{O2F2}}.
+\item Why is \ch{RnF2} difficult to study? \textbf{Rn is radioactive with a very short half-life}.
+\item Which noble gas is used in MRI magnets? \textbf{He (liquid He coolant)}.
+\end{enumerate}}
+\end{note}
+
+% ======================================================================
+\begin{note}{NUMBERS TO REMEMBER}{cBlue}
+{\fontsize{6.35}{7.45}\selectfont
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Quantity & \cellcolor{cBlue}\color{white}\bfseries Value & \cellcolor{cBlue}\color{white}\bfseries Note\\
+\rowcolor{gray!8}b.p. of He & 4.2 K & lowest of any substance\\
+IE of Xe & 1170 kJ mol$^{-1}$ & close to O$_2$ (1175)\\
+\rowcolor{gray!8}IE of Rn & 1037 kJ mol$^{-1}$ & lowest in group\\
+b.p. of Rn & 211 K & highest in group\\
+\rowcolor{gray!8}XeF$_2$ preparation & 673 K, 1 bar & Xe excess\\
+XeF$_4$ preparation & 873 K, 7 bar & Xe : F$_2$ = 1 : 5\\
+\rowcolor{gray!8}XeF$_6$ preparation & 573 K, 60--70 bar & Xe : F$_2$ = 1 : 20\\
+Og half-life & 0.7 ms & synthetic\\
+\end{tabularx}}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  COMPOUND & ION INDEX
+% ======================================================================
+{\fontsize{6.55}{7.65}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.2mm,before skip=0mm]
+{\fontsize{7.7}{9}\selectfont\bfseries\color{cGrey}COMPOUND \& ION INDEX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}everything named in these notes, with its one-line role}
+
+\vspace{0.7mm}
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}X>{\raggedright\arraybackslash}p{0.17\linewidth}X@{}}
+\cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role & \cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role\\
+\ch{XeF2} & linear; fluorinating agent & \ch{XeO3} & pyramidal; explosive solid\\
+\ch{XeF4} & square planar & \ch{XeOF4} & square pyramidal; volatile liquid\\
+\ch{XeF6} & distorted octahedral & \ch{XeO2F2} & partial-hydrolysis product\\
+\ch{XePtF6} & first noble-gas compound & \ch{O2PtF6} & Bartlett's red starting material\\
+\ch{[XeF]^+[PF6]^-} & cationic Xe species & \ch{[XeF3]^+[SbF6]^-} & cationic Xe species\\
+\ch{M^+[XeF7]^-} & anionic Xe species & \ch{KrF2} & krypton difluoride\\
+\ch{RnF2} & radon difluoride (radiotracer) & \ch{^{226}_{88}Ra} & radon source\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=white,colframe={cRed},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.2mm,before skip=2.2mm]
+{\fontsize{7.7}{9}\selectfont\bfseries\color{cRed}RAPID-FIRE \textperiodcentered\ 14 ONE-LINERS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}say the answer before you read it}
+\vspace{0.6mm}
+{\fontsize{6.45}{7.55}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}X@{}}
+\hline
+\bfseries Question & \bfseries Answer & \bfseries Question & \bfseries Answer\\
+\hline
+Noble gases: atomic or molecular? & monoatomic & He configuration & \ch{1s^2} (duet)\\
+Lowest b.p. of any substance & He, 4.2 K & Most abundant noble gas in air & Ar\\
+Commercial source of He & natural gas & Only extensive noble-gas chemistry & Xe\\
+First noble-gas compound & \ch{XePtF6}, 1962 & Shape of \ch{XeF2} & linear\\
+Shape of \ch{XeF4} & square planar & Shape of \ch{XeF6} & distorted octahedral\\
+Shape of \ch{XeO3} & pyramidal & Shape of \ch{XeOF4} & square pyramidal\\
+Well-studied Kr compound & \ch{KrF2} & Rn compound known only by tracer & \ch{RnF2}\\
+\hline
+\end{tabularx}}
+\end{tcolorbox}
+
+\end{document}

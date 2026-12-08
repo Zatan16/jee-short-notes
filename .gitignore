@@ -10,6 +10,10 @@
 *.snm
 *.vrb
 
+# built PDFs are moved into pdfs/<subject>/; keep sources clean
+chemistry/*.pdf
+physics/*.pdf
+
 # scratch logs from the gallery generator
 b*.log
 build*.log
