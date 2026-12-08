@@ -1,0 +1,1489 @@
+% ======================================================================
+%  GROUP 15 - THE NITROGEN FAMILY   |   JEE Main short notes from NCERT
+%  Source of truth: NCERT Chemistry Class XII, Part 1, Unit 7 (2020-21)
+%  Compile:  lualatex "Group 15 - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+
+\usepackage[a4paper,left=9mm,right=9mm,top=13mm,bottom=9mm,headsep=2.5mm,footskip=4mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Scale=0.90]
+\setsansfont{Noto Sans}[Scale=0.90]
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{array,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{navy}{HTML}{12304A}
+\definecolor{cGreen}{HTML}{2E7D4F}
+\definecolor{cBlue}{HTML}{1F5FA8}
+\definecolor{cOrange}{HTML}{C2410C}
+\definecolor{cPurple}{HTML}{6D28A8}
+\definecolor{cTeal}{HTML}{0F766E}
+\definecolor{cRed}{HTML}{B3261E}
+\definecolor{cGrey}{HTML}{4B5563}
+\definecolor{ncgreen}{HTML}{256B45}
+\definecolor{valblue}{HTML}{0B4A8F}
+\definecolor{ptA}{HTML}{1F5FA8}
+\definecolor{ptB}{HTML}{B3261E}
+\definecolor{rxncol}{HTML}{8A3B12}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55mm}
+\RaggedRight
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{leftmargin=2.6mm,itemsep=0.35mm,topsep=0.5mm,parsep=0mm,partopsep=0mm,label=\textcolor{muted}{\scriptsize$\blacktriangleright$}}
+\setlist[enumerate]{leftmargin=3.2mm,itemsep=0.3mm,topsep=0.4mm,parsep=0mm,partopsep=0mm}
+
+\newcommand{\ch}[1]{\ensuremath{\ce{#1}}}
+\newcommand{\rx}[1]{\par\vspace{0.15mm}\noindent{\color{rxncol}\ch{#1}}\par}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\val}[1]{{\bfseries\color{valblue}#1}}
+\newcommand{\nq}[1]{{\itshape\color{ncgreen}#1}}
+\newcommand{\noteunit}[1]{{\fontsize{6.2}{7}\selectfont\color{muted}#1}}
+\newcommand{\sub}[1]{\par\vspace{0.7mm}{\fontsize{7.3}{8.6}\selectfont\bfseries\color{ink}#1}\par}
+\newcommand{\sechead}[3]{%
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0.7mm,boxrule=0pt,
+  left=2.2mm,right=2.2mm,top=0.7mm,bottom=0.8mm,before skip=0mm,after skip=1.8mm]
+{\color{white}\bfseries\fontsize{8.4}{9.6}\selectfont #1\enspace\textperiodcentered\enspace #2}\hfill
+{\color{white!70}\fontsize{6.3}{7}\selectfont #3}
+\end{tcolorbox}}
+
+\newtcolorbox{note}[2]{enhanced,
+  colback=white,colframe=#2,boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.7mm,right=1.4mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont,
+  title={#1},fonttitle=\bfseries\fontsize{7.7}{9}\selectfont,
+  colbacktitle=#2,coltitle=white,
+  toptitle=0.45mm,bottomtitle=0.6mm,titlerule=0pt}
+
+\newtcolorbox{plainbox}[1]{enhanced,
+  colback=#1!4,colframe=#1,boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.8mm,right=1.6mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{7}{8}\selectfont\bfseries\color{navy}GROUP 15 \textperiodcentered\ THE NITROGEN FAMILY}
+\fancyhead[R]{\fontsize{7}{8}\selectfont\color{muted}JEE Main revision \textperiodcentered\ NCERT Class XII, Unit 7}
+\fancyfoot[C]{\fontsize{6.6}{7}\selectfont\color{muted}\thepage\ / \pageref{LastPage}}
+
+\tikzset{
+  ax/.style={draw=gray!55,line width=0.25pt},
+  tl/.style={line width=0.9pt,line cap=round,line join=round},
+}
+
+
+\tikzset{
+  stb/.style={line width=0.42pt,draw=ink!85},
+  ca/.style={circle,draw=cPurple,fill=cPurple!10,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.3}{5}\selectfont},
+  oa/.style={circle,draw=cRed,fill=cRed!10,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.3}{5}\selectfont},
+  ha/.style={circle,draw=muted,fill=white,inner sep=0pt,minimum size=2.5mm,font=\fontsize{3.9}{4.6}\selectfont},
+  pa/.style={circle,draw=cOrange,fill=cOrange!12,inner sep=0pt,minimum size=3.1mm,font=\fontsize{4.3}{5}\selectfont},
+  sa/.style={circle,draw=yellow!55!black,fill=yellow!30,inner sep=0pt,minimum size=3.2mm,font=\fontsize{4.3}{5}\selectfont},
+  cla/.style={circle,draw=cGreen,fill=cGreen!10,inner sep=0pt,minimum size=3.2mm,font=\fontsize{4.0}{4.8}\selectfont},
+  sia/.style={circle,draw=navy,fill=navy!8,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.0}{4.8}\selectfont},
+}
+
+\begin{document}
+
+% ======================================================================
+%  TITLE
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0mm,boxrule=0pt,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm]
+{\color{white}\fontsize{20}{22}\selectfont\bfseries Group 15}\hspace{2.5mm}%
+{\color{white!85}\fontsize{12}{14}\selectfont The Nitrogen Family}\hfill
+{\color{white!75}\fontsize{6.6}{8}\selectfont\bfseries SHORT NOTES \textperiodcentered\ JEE MAIN\\[0.3mm]
+NCERT Unit 7 \S7.1--7.9 \textperiodcentered\ everything here is examinable}
+\end{tcolorbox}
+\vspace{-0.4mm}
+{\fontsize{6.6}{7.6}\selectfont\color{muted}\textbf{N} \textperiodcentered\ \textbf{P} \textperiodcentered\ \textbf{As} \textperiodcentered\ \textbf{Sb} \textperiodcentered\ \textbf{Bi}\quad$\vert$\quad
+configuration \ch{ns^2np^3} \quad$\vert$\quad oxidation states \textbf{--3, +3, +5}\quad$\vert$\quad
+\textit{graphs show shape only --- never to scale; numbers are in the table}}
+
+\vspace{1.2mm}
+
+% ======================================================================
+%  p-BLOCK FRAME
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}THE p-BLOCK, IN ONE BOX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}chapter frame \textperiodcentered\ JEE “general introduction”}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.1}\selectfont
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Six groups, 13--18; the last electron enters an \ch{np} orbital. Valence configuration \ch{ns^2np^{1-6}} (He: \ch{1s^2}).
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Maximum oxidation state} = number of valence electrons = group number $-$ 10; other states differ by 2 (\kw{inert pair}).\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} Non-metals and metalloids occur \emph{only} in the p-block; metallic character increases down a group.
+&
+\textcolor{cGrey}{$\blacktriangleright$} First member anomaly: small size, no d orbitals $\Rightarrow$ maximum covalence 4, strong p$\pi$--p$\pi$ bonds; N forms no \ch{NCl5}.\\
+\end{tabularx}}
+\end{plainbox}
+
+% ======================================================================
+%  TREND STRIP
+% ======================================================================
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}TRENDS AT A GLANCE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}points labelled with the element; red dot = the anomaly to quote in an answer}
+
+\vspace{0.6mm}
+\begin{center}
+% ---- row 1 ------------------------------------------------------------
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,6.9)--(2,8.4)--(3,10.8)--(4,11);
+\foreach \x/\y in {0/2,1/6.9,2/8.4,3/10.8,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {r (atomic)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {big jump N$\to$P};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,5.6)--(2,4.8)--(3,3.7)--(4,2);
+\foreach \x/\y in {0/11,1/5.6,2/4.8,3/3.7,4/2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_1$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {falls throughout};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,4.5)--(2,4.0)--(3,2.9)--(4,3.0);
+\foreach \x/\y in {0/11,1/4.5,2/4.0,3/2.9,4/3.0} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_2$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {slight up Bi};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,4.2)--(2,3.7)--(3,2.6)--(4,2.7);
+\foreach \x/\y in {0/11,1/4.2,2/3.7,3/2.6,4/2.7} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_3$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {slight up Bi};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,3.3)--(2,2.9)--(3,2.4)--(4,2.4);
+\foreach \x/\y in {0/11,1/3.3,2/2.9,3/2.4,4/2.4} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (0,11) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=ptB,below=0.4mm] at (0,11) {3.0};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {EN};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {N highest};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,8)--(2,6)--(3,4)--(4,2);
+\foreach \x/\y in {0/11,1/8,2/6,3/4,4/2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (4,2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {EH$_3$ stability / basicity};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {NH$_3$ $>$ PH$_3$ $>$ \dots};
+\end{tikzpicture}
+
+\vspace{1.0mm}
+% ---- row 2 ------------------------------------------------------------
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,4.4)--(2,11)--(3,9.3)--(4,6.4);
+\foreach \x/\y in {0/2,1/4.4,3/9.3,4/6.4} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (2,11) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=ptB,above=0.4mm] at (2,11) {1089};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {m.p.};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {max at As};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,4.2)--(2,5.6)--(3,11)--(4,10.9);
+\foreach \x/\y in {0/2,1/4.2,2/5.6,3/11,4/10.9} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {b.p.};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {rises to Sb};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,2.4)--(2,5.9)--(3,6.7)--(4,11);
+\foreach \x/\y in {0/2,1/2.4,2/5.9,3/6.7,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {$\rho$ (density)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {always $\uparrow$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,4)--(2,6)--(3,8)--(4,11);
+\foreach \x/\y in {0/2,1/4,2/6,3/8,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (4,11) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {stability of +3};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {inert pair};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,8)--(2,6)--(3,4)--(4,2);
+\foreach \x/\y in {0/11,1/8,2/6,3/4,4/2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (4,2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {stability of +5};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {BiF$_5$ only};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,4)--(2,6)--(3,8)--(4,11);
+\foreach \x/\y in {0/2,1/4,2/6,3/8,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (4,11) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {EH$_3$ reducing};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {BiH$_3$ strongest};
+\end{tikzpicture}
+\end{center}
+\end{plainbox}
+
+% ======================================================================
+%  DATA TABLE
+% ======================================================================
+\vspace{1.0mm}
+{\fontsize{6.9}{8.0}\selectfont\bfseries\color{navy}TABLE 7.1 (NCERT, condensed) \textperiodcentered{} atomic \& physical data}
+\vspace{0.6mm}
+
+{\fontsize{6.15}{7.15}\selectfont
+\setlength{\tabcolsep}{0.35mm}%
+\begin{tabularx}{\dimexpr\linewidth-1.6mm\relax}{@{}>{\raggedright\arraybackslash}p{0.075\linewidth}*{11}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries Element & \cellcolor{navy}\color{white}\bfseries Z & \cellcolor{navy}\color{white}\bfseries A & \cellcolor{navy}\color{white}\bfseries r & \cellcolor{navy}\color{white}\bfseries r(E$^{n-}$) & \cellcolor{navy}\color{white}\bfseries IE$_1$ & \cellcolor{navy}\color{white}\bfseries IE$_2$ & \cellcolor{navy}\color{white}\bfseries IE$_3$ & \cellcolor{navy}\color{white}\bfseries EN & \cellcolor{navy}\color{white}\bfseries m.p. & \cellcolor{navy}\color{white}\bfseries b.p. & \cellcolor{navy}\color{white}\bfseries $\rho$\\
+\rowcolor{gray!9}\textbf{N} & 7 & 14.01 & 70 & 171 & 1402 & 2856 & 4577 & 3.0 & 63 & 77.2 & 0.879\\
+\textbf{P} & 15 & 30.97 & 110 & 212 & 1012 & 1903 & 2910 & 2.1 & 317 & 554 & 1.823\\
+\rowcolor{gray!9}\textbf{As} & 33 & 74.92 & 121 & 222 & 947 & 1798 & 2736 & 2.0 & 1089 & 888 & 5.778\\
+\textbf{Sb} & 51 & 121.75 & 141 & 76 & 834 & 1595 & 2443 & 1.9 & 904 & 1860 & 6.697\\
+\rowcolor{gray!9}\textbf{Bi} & 83 & 208.98 & 148 & 103 & 703 & 1610 & 2466 & 1.9 & 544 & 1837 & 9.808\\
+\end{tabularx}}
+\vspace{0.3mm}
+\noteunit{$A$ = atomic mass (g\,mol$^{-1}$); IE in kJ\,mol$^{-1}$; $r$ = covalent radius (pm); N m.p./b.p. are for \ch{N2}; P = white phosphorus; Sb/Bi ionic radii are for E$^{3+}$; density at 298 K. Mc ($Z=115$) is synthetic, half-life short.}
+
+\vspace{1.4mm}
+
+% ======================================================================
+%  PAGE 1
+% ======================================================================
+\begin{multicols}{2}
+
+\begin{note}{OCCURRENCE \& MINERALS}{cGreen}
+\textbf{Molecular nitrogen} = \val{78\%} by volume of the atmosphere.
+
+\sub{Nitrogen}
+\begin{itemize}
+\item In the crust as \kw{sodium nitrate} \ch{NaNO3} (\kw{Chile saltpetre}) and \kw{potassium nitrate} (\kw{Indian saltpetre}); in plants/animals as \kw{proteins}.
+\item \textbf{Phosphorus}: \kw{apatite} family \ch{Ca9(PO4)6*CaX2} (X = F, Cl, OH), e.g.\ \kw{fluorapatite} \ch{Ca9(PO4)6*CaF2}; main component of \kw{phosphate rock}. In bones, living cells; \kw{phosphoproteins} in milk and eggs.
+\item \textbf{As, Sb, Bi}: mainly \kw{sulphide} minerals.
+\item \textbf{Mc} ($Z=115$): synthetic, short half-life --- chemistry not established.
+\end{itemize}
+\end{note}
+
+\begin{note}{ELECTRONIC CONFIGURATION}{cGreen}
+{\fontsize{6.7}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\cellcolor{navy}\color{white}\bfseries Element & \cellcolor{navy}\color{white}\bfseries Valence configuration (core in brackets)\\
+\rowcolor{gray!9}\textbf{N} & [He] 2s\textsuperscript{2} 2p\textsuperscript{3}\\
+\textbf{P} & [Ne] 3s\textsuperscript{2} 3p\textsuperscript{3}\\
+\rowcolor{gray!9}\textbf{As} & [Ar] 3d\textsuperscript{10} 4s\textsuperscript{2} 4p\textsuperscript{3}\\
+\textbf{Sb} & [Kr] 4d\textsuperscript{10} 5s\textsuperscript{2} 5p\textsuperscript{3}\\
+\rowcolor{gray!9}\textbf{Bi} & [Xe] 4f\textsuperscript{14} 5d\textsuperscript{10} 6s\textsuperscript{2} 6p\textsuperscript{3}\\
+\end{tabularx}}
+
+\vspace{0.8mm}
+\begin{itemize}
+\item General \ch{ns^2np^3}; the p subshell is \kw{half-filled} $\Rightarrow$ \kw{extra stable}.
+\item N has no d orbitals $\Rightarrow$ \kw{maximum covalence 4}. Heavier members expand covalence (\ch{PF6^-}).
+\item This, plus small size and high EN, is the root of N's anomalous chemistry.
+\end{itemize}
+\end{note}
+
+
+\begin{note}{ELEMENTAL FORMS}{cBlue}
+\begin{itemize}
+\item \ch{N2} --- \kw{gas}; diatomic, \ch{N#N}; b.p. \val{77.2 K}.
+\item \ch{P4} --- solid tetrahedra; white P b.p. \val{554 K}.
+\item As --- solid, grey $\alpha$-form; sublimes at \val{888 K}.
+\item Sb --- solid, b.p. \val{1860 K}; Bi --- solid, \kw{metallic} bonds, b.p. \val{1837 K}.
+\item Only \ch{N2} is a gas: its molecules are held by weak van der Waals forces.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+\begin{note}{ATOMIC \& IONIC RADII}{cBlue}
+Radii/pm: N \val{70} $\rightarrow$ P \val{110} $\rightarrow$ As \val{121} $\rightarrow$ Sb \val{141} $\rightarrow$ Bi \val{148}.
+
+\begin{itemize}
+\item Big jump \kw{N$\to$P}; then only small increases.
+\item Reason (NCERT): \nq{“presence of completely filled d and/or f orbitals in heavier members”} --- poor screening.
+\item Ionic \ch{E^{3-}}: 171, 212, 222 pm (N, P, As); Sb and Bi give \ch{E^{3+}} = 76, 103 pm.
+\end{itemize}
+\end{note}
+
+\begin{note}{IONISATION ENTHALPY}{cBlue}
+$\Delta_iH_1$ decreases down the group as size increases.
+
+\begin{itemize}
+\item Because of the \kw{extra-stable half-filled p} configuration and smaller size, group 15 IE is \kw{much greater} than group 14 in the same period.
+\item Always $\Delta_iH_1<\Delta_iH_2<\Delta_iH_3$; N has by far the highest values.
+\item Slight rise Sn$\to$Bi in IE$_2$/IE$_3$: poor d/f shielding.
+\end{itemize}
+\end{note}
+
+\begin{note}{ELECTRONEGATIVITY}{cBlue}
+N \val{3.0} $\rightarrow$ P \val{2.1} $\rightarrow$ As \val{2.0} $\rightarrow$ Sb \val{1.9} $\rightarrow$ Bi \val{1.9}.
+
+\nq{“The electronegativity value, in general, decreases down the group with increasing atomic size. However, amongst the heavier elements, the difference is not that much pronounced.”}
+
+$\Rightarrow$ N is the most non-metallic; Bi is the most metallic.
+\end{note}
+
+\begin{note}{PHYSICAL PROPERTIES}{cBlue}
+\begin{itemize}
+\item All elements are \kw{polyatomic}; \ch{N2} is a \kw{diatomic gas}, all others are \kw{solids}.
+\item Metallic character increases down: N, P non-metals; As, Sb metalloids; Bi a metal.
+\item b.p. increases down the group; m.p. \kw{increases up to As} (1089 K) then \kw{decreases} to Bi (544 K).
+\item \kw{All except nitrogen show allotropy}.
+\end{itemize}
+\end{note}
+
+
+\begin{note}{ALLOTROPY}{cBlue}
+\begin{itemize}
+\item \kw{Except nitrogen}, every group-15 element shows allotropy.
+\item \kw{P}: white, red, black (page 4); As, Sb, Bi: several solid forms.
+\item Different bonding $\Rightarrow$ different m.p., density, reactivity.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  PAGE 2 : CHEMICAL PROPERTIES
+% ======================================================================
+\newpage
+\sechead{02}{CHEMICAL PROPERTIES}{hydrides \textperiodcentered\ oxides \textperiodcentered\ halides \textperiodcentered\ metals \textperiodcentered\ nitrogen anomaly}
+\begin{multicols}{2}
+
+\begin{note}{OXIDATION STATES \& INERT PAIR}{cOrange}
+Common states: \textbf{--3, +3, +5}; nitrogen also +1, +2, +4 with oxygen.
+\begin{itemize}
+\item \kw{--3} stability decreases down; Bi hardly forms --3 compounds.
+\item \kw{+5} stability \kw{decreases} down; the only well-characterised Bi(V) compound is \ch{BiF5}.
+\item \kw{+3} stability \kw{increases} down (\kw{inert pair effect}).
+\item N has no d orbitals $\Rightarrow$ no +5 halide. P shows +1 and +4 in some oxoacids.
+\item N intermediates \kw{disproportionate} in acid: \rx{3HNO2 -> HNO3 + H2O + 2NO}
+\item P intermediates disproportionate into +5 and --3 in acid and alkali.
+\end{itemize}
+\end{note}
+
+\begin{note}{HYDRIDES, EH3}{cOrange}
+Stability \kw{decreases} NH$_3$ $\to$ BiH$_3$ (bond enthalpy falls); \kw{reducing character increases}; basicity \kw{NH$_3$ $>$ PH$_3$ $>$ AsH$_3$ $>$ SbH$_3$ $>$ BiH$_3$}.
+
+\vspace{0.4mm}
+{\fontsize{6.2}{7.2}\selectfont
+\begin{tabularx}{\linewidth}{@{}l*{5}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries Hydride & \cellcolor{navy}\color{white}\bfseries NH$_3$ & \cellcolor{navy}\color{white}\bfseries PH$_3$ & \cellcolor{navy}\color{white}\bfseries AsH$_3$ & \cellcolor{navy}\color{white}\bfseries SbH$_3$ & \cellcolor{navy}\color{white}\bfseries BiH$_3$\\
+\rowcolor{gray!9}m.p./K & 195.2 & 139.5 & 156.7 & 185 & --\\
+b.p./K & 238.5 & 185.5 & 210.6 & 254.6 & 290\\
+\rowcolor{gray!9}E--H/pm & 101.7 & 141.9 & 151.9 & 170.7 & --\\
+HEH/$^\circ$ & 107.8 & 93.6 & 91.8 & 91.3 & --\\
+\rowcolor{gray!9}$\Delta_fH$/kJ\,mol$^{-1}$ & $-46.1$ & 13.4 & 66.4 & 145.1 & 278\\
+$\Delta_{\text{diss}}H$(E--H) & 389 & 322 & 297 & 255 & --\\
+\end{tabularx}}
+\noteunit{NH$_3$ alone is H-bonded $\Rightarrow$ abnormally high m.p./b.p.; BiH$_3$ is the strongest reducing agent.}
+\end{note}
+
+\begin{note}{OXIDES}{cOrange}
+Two series: \ch{E2O3} and \ch{E2O5}.
+\begin{itemize}
+\item Higher oxidation state oxide is \kw{more acidic}; acidic character \kw{decreases} down the group.
+\item \ch{N2O3}, \ch{P2O3}: \kw{purely acidic}. \ch{As2O3}, \ch{Sb2O3}: \kw{amphoteric}. \ch{Bi2O3}: \kw{predominantly basic}.
+\item Nitrogen also forms \ch{N2O}, \ch{NO}, \ch{NO2}, \ch{N2O4}, \ch{N2O5} (see p.\ 3).
+\end{itemize}
+\end{note}
+
+\begin{note}{HALIDES}{cOrange}
+Two series: \ch{EX3} and \ch{EX5}.
+\begin{itemize}
+\item N forms \kw{no pentahalide} (no d orbitals); only \ch{NF3} is a stable N trihalide.
+\item \kw{Pentahalides are more covalent} than trihalides: +5 has greater polarising power.
+\item Trihalides are covalent except \ch{BiF3}.
+\end{itemize}
+\end{note}
+
+\begin{note}{NITROGEN vs PHOSPHORUS}{cPurple}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.235\linewidth}XX@{}}
+\cellcolor{navy}\color{white}\bfseries Property & \cellcolor{navy}\color{white}\bfseries Nitrogen & \cellcolor{navy}\color{white}\bfseries Phosphorus\\
+\rowcolor{gray!9}Covalence & 4 (no d orbitals) & 5/6 (d available)\\
+Multiple bonds & strong p$\pi$--p$\pi$ & no p$\pi$--p$\pi$ (diffuse)\\
+\rowcolor{gray!9}Element & \ch{N2}, triple bond & \ch{P4}, single bonds\\
+Catenation & weaker (N--N repulsion) & stronger (P--P)\\
+\rowcolor{gray!9}Hydride & \ch{NH3}: H-bonded, basic & \ch{PH3}: no H-bond, weak base\\
+Oxide & \ch{N2O5} strongly acidic & \ch{P4O10} strongly acidic\\
+\rowcolor{gray!9}Halides & only \ch{NF3} stable & \ch{PCl3}, \ch{PCl5}\\
+\end{tabularx}}
+\end{note}
+
+\begin{note}{SHAPES \& HYBRIDISATION}{cPurple}
+{\fontsize{6.6}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Species & \cellcolor{navy}\color{white}\bfseries Shape \textperiodcentered\ hybridisation\\
+\rowcolor{gray!9}\ch{NH3}, \ch{PH3} & trigonal pyramidal \textperiodcentered\ $sp^3$\\
+\ch{NH4^+} & tetrahedral \textperiodcentered\ $sp^3$\\
+\rowcolor{gray!9}\ch{PCl3} & trigonal pyramidal \textperiodcentered\ $sp^3$\\
+\ch{PCl5} & trigonal bipyramidal \textperiodcentered\ $sp^3d$\\
+\rowcolor{gray!9}\ch{PF6^-} & octahedral \textperiodcentered\ $sp^3d^2$\\
+\ch{N2O}, \ch{NO} & linear\\
+\rowcolor{gray!9}\ch{NO2} & bent\\
+\ch{N2O4} & planar \textperiodcentered\ N--N bond\\
+\end{tabularx}}
+\end{note}
+
+
+\begin{note}{HYDRIDE BOND ANGLES: WHY THEY COLLAPSE}{cOrange}
+\begin{center}
+\begin{tikzpicture}[x=7.0mm,y=1.1mm,baseline=(current bounding box.center)]
+\draw[ax] (-0.3,0)--(3.4,0);
+\draw[tl,ptA] (0,11)--(1,2.9)--(2,2.1)--(3,1.9);
+\foreach \x/\y in {0/11,1/2.9,2/2.1,3/1.9} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb} \node[font=\tiny,text=ink] at (\x,-1.4) {\l};
+\node[font=\tiny,text=ptB,above=0.4mm] at (0,11) {107.8};
+\node[font=\tiny,text=muted] at (1.5,-3.6) {H--E--H angle / $^\circ$};
+\end{tikzpicture}
+\end{center}
+\vspace{-1.0mm}
+\begin{itemize}
+\item \ch{NH3}: \val{107.8$^\circ$} --- close to tetrahedral \val{109.5$^\circ$} ($sp^3$, one lone pair).
+\item \ch{PH3}, \ch{AsH3}, \ch{SbH3}: \val{93.6}, \val{91.8}, \val{91.3}$^\circ$ --- almost \val{90$^\circ$}.
+\item Why: heavy E uses mostly \kw{p orbitals} for E--H bonds (little $s$ mixing) $\Rightarrow$ pure p angles.
+\item Same reason: basicity and stability fall; \ch{PH3} is only feebly basic.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+\begin{note}{REACTIVITY TOWARDS METALS}{cOrange}
+All form binary compounds in the \kw{--3} state:
+\begin{itemize}
+\item \ch{Ca3N2} calcium nitride; \ch{Ca3P2} calcium phosphide.
+\item \ch{Na3As} sodium arsenide; \ch{Zn3Sb2} zinc antimonide; \ch{Mg3Bi2} magnesium bismuthide.
+\end{itemize}
+\end{note}
+
+\begin{note}{ANOMALOUS NITROGEN}{cPurple}
+N differs because of \kw{small size}, \kw{high EN}, \kw{high IE} and \kw{no d orbitals}.
+
+\begin{itemize}
+\item Forms strong \kw{p$\pi$--p$\pi$} multiple bonds with itself and with small, electronegative atoms (C, O).
+\item Hence \ch{N2} has a \kw{triple bond}, bond enthalpy \val{941.4 kJ\,mol$^{-1}$} --- very inert.
+\item The single \ch{N-N} bond is \kw{weaker} than \ch{P-P} (interelectronic repulsion at short length) $\Rightarrow$ \kw{catenation weaker in N}.
+\item Cannot form \kw{d$\pi$--p$\pi$} bonds (e.g.\ $R_3P=O$); P and As can, and can also form d$\pi$--d$\pi$ bonds with transition metals.
+\item Max covalence 4; heavier members expand (\ch{PF6^-}).
+\end{itemize}
+\end{note}
+
+\begin{note}{REACTION BANK --- GROUP 15}{cRed}
+\rx{N2 + 3H2 <=> 2NH3} \noteunit{(773 K, catalyst; Haber)}
+\rx{N2 + O2 ->[2000 K] 2NO}
+\rx{6Li + N2 ->[heat] 2Li3N}
+\rx{3Mg + N2 ->[heat] Mg3N2}
+\rx{NH4Cl + NaNO2 -> N2 + 2H2O + NaCl}
+\rx{(NH4)2Cr2O7 ->[\Delta] N2 + 4H2O + Cr2O3}
+\rx{2NH4Cl + Ca(OH)2 -> 2NH3 + 2H2O + CaCl2}
+\rx{NH3 + H2O <=> NH4^+ + OH^-}
+\rx{Cu^{2+} + 4NH3 <=> [Cu(NH3)4]^{2+}}
+\rx{AgCl + 2NH3 -> [Ag(NH3)2]Cl}
+\rx{P4 + 5O2 -> P4O10}
+\rx{P4 + 3NaOH + 3H2O -> PH3 + 3NaH2PO2}
+\end{note}
+
+\begin{note}{NCERT QUOTES \& EXCEPTIONS}{cGreen}
+\begin{itemize}
+\item \nq{“The s orbital in these elements is completely filled and p orbitals are half-filled, making their electronic configuration extra stable.”}
+\item \nq{“The single N--N bond is weaker than the single P--P bond because of high interelectronic repulsion of the non-bonding electrons, owing to the small bond length.”}
+\item \nq{“The stability of +5 oxidation state decreases and that of +3 state increases (due to inert pair effect) down the group.”}
+\item Only \ch{BiF5} is a well-characterised Bi(V) compound.
+\item All trihalides are covalent except \ch{BiF3}; only \ch{NF3} is a stable N trihalide.
+\end{itemize}
+\end{note}
+
+
+\end{multicols}
+
+% ======================================================================
+%  PAGE 3 : NITROGEN COMPOUNDS
+% ======================================================================
+\newpage
+\sechead{03}{COMPOUNDS OF NITROGEN}{dinitrogen \textperiodcentered\ ammonia \textperiodcentered\ oxides \textperiodcentered\ nitric acid}
+\begin{multicols}{2}
+
+\begin{note}{DINITROGEN, N2}{cTeal}
+\textbf{Prep.} Commercial: \kw{liquefaction + fractional distillation of air} --- \ch{N2} (b.p. 77.2 K) distils before \ch{O2} (90 K).
+
+Lab: \ch{NH4Cl + NaNO2 -> N2 + 2H2O + NaCl}\\
+\hspace*{8mm}\ch{(NH4)2Cr2O7 ->[\Delta] N2 + 4H2O + Cr2O3}\\
+Very pure: \ch{Ba(N3)2 -> Ba + 3N2} (or \ch{2NaN3 -> 2Na + 3N2}).
+
+\begin{itemize}
+\item Colourless, odourless, tasteless, \kw{non-toxic}; low solubility (23.2 cm$^3$ per litre water at 273 K, 1 bar).
+\item \kw{Inert at room T} (high \ch{N#N} bond enthalpy); reactive at high T.
+\item At high T combines with metals (ionic nitrides) and non-metals (covalent nitrides).
+\end{itemize}
+\rx{N2 + 3H2 <=> 2NH3} \noteunit{(773 K)}
+\rx{N2 + O2 ->[2000 K] 2NO}
+\rx{6Li + N2 ->[heat] 2Li3N}
+\rx{3Mg + N2 ->[heat] Mg3N2}
+\textbf{Uses:} manufacture of \kw{ammonia} and nitrogen chemicals (calcium cyanamide); \kw{inert atmosphere} (iron/steel); liquid \ch{N2} as \kw{refrigerant}, in \kw{cryosurgery}.
+\end{note}
+
+\begin{note}{AMMONIA, NH3}{cTeal}
+\textbf{Prep.} Small scale: \ch{2NH4Cl + Ca(OH)2 -> 2NH3 + 2H2O + CaCl2}\\
+\hspace*{8mm}\ch{(NH4)2SO4 + 2NaOH -> 2NH3 + 2H2O + Na2SO4}\\
+Large scale (\kw{Haber}): \ch{N2 + 3H2 <=> 2NH3}, $\Delta_fH=-46.1$ kJ\,mol$^{-1}$; \val{200 atm}, \val{700 K}, \kw{Fe$_2$O$_3$ + K$_2$O/Al$_2$O$_3$}.
+
+\begin{itemize}
+\item Colourless, pungent; f.p. 198.4 K, b.p. 239.7 K; \kw{H-bonded} in solid/liquid $\Rightarrow$ high m.p./b.p.
+\item \kw{Trigonal pyramidal} (3 bond pairs + 1 lone pair); highly soluble.
+\item Weak base: \ch{NH3 + H2O <=> NH4^+ + OH^-}; gives ammonium salts.
+\item \kw{Lewis base}: lone pair on N; precipitates metal hydroxides; deep-blue \ch{[Cu(NH3)4]^{2+}}, colourless \ch{[Ag(NH3)2]Cl}.
+\end{itemize}
+\rx{NH3 + HCl -> NH4Cl}
+\rx{2NH3 + H2SO4 -> (NH4)2SO4}
+\rx{ZnSO4 + 2NH4OH -> Zn(OH)2 + (NH4)2SO4}
+\rx{FeCl3 + 3NH4OH -> Fe(OH)3 + 3NH4Cl}
+\textbf{Uses:} \kw{fertilisers} (ammonium nitrate, urea, ammonium phosphate, ammonium sulphate), \kw{nitric acid}, refrigerant.
+\end{note}
+
+\columnbreak
+
+\begin{note}{NITRIC ACID, HNO3}{cTeal}
+\textbf{Prep.} Lab: \ch{NaNO3 + H2SO4 -> NaHSO4 + HNO3} (glass retort).\\
+Large scale (\kw{Ostwald}):
+\rx{4NH3 + 5O2 -> 4NO + 6H2O} \noteunit{(Pt/Rh, 500 K, 9 bar)}
+\rx{2NO + O2 -> 2NO2}
+\rx{3NO2 + H2O -> 2HNO3 + NO}
+NO is recycled. Distil to $\sim$68\%; dehydrate with conc.\ \ch{H2SO4} to $\sim$98\%.
+
+\begin{itemize}
+\item Colourless liquid, f.p. 231.4 K, b.p. 355.6 K; lab grade 68\%, sp.\ gr.\ 1.504.
+\item Planar molecule in the gas phase; \kw{strong acid}.
+\item \kw{Strong oxidising agent}: attacks most metals except Au, Pt.
+\rx{3Cu + 8HNO3 -> 3Cu(NO3)2 + 2NO + 4H2O} \noteunit{(dilute)}
+\rx{Cu + 4HNO3 -> Cu(NO3)2 + 2NO2 + 2H2O} \noteunit{(conc.)}
+\rx{4Zn + 10HNO3 -> 4Zn(NO3)2 + 5H2O + N2O} \noteunit{(dilute)}
+\rx{Zn + 4HNO3 -> Zn(NO3)2 + 2H2O + 2NO2} \noteunit{(conc.)}
+\item Cr, Al are \kw{passivated} by conc.\ \ch{HNO3} (oxide film).
+\item Oxidises non-metals and their compounds:
+\rx{I2 + 10HNO3 -> 2HIO3 + 10NO2 + 4H2O}
+\rx{C + 4HNO3 -> CO2 + 2H2O + 4NO2}
+\rx{S8 + 48HNO3 -> 8H2SO4 + 48NO2 + 16H2O}
+\rx{P4 + 20HNO3 -> 4H3PO4 + 20NO2 + 4H2O}
+\end{itemize}
+\end{note}
+
+\begin{note}{BROWN RING TEST}{cRed}
+Add dilute \ch{FeSO4} to the nitrate solution, then carefully pour conc.\ \ch{H2SO4} down the side. A \kw{brown ring} at the interface shows \ch{NO3^-}.
+
+\rx{NO3^- + 3Fe^{2+} + 4H^+ -> NO + 3Fe^{3+} + 2H2O}
+\rx{[Fe(H2O)6]^{2+} + NO -> [Fe(H2O)5(NO)]^{2+} + H2O}
+
+\textbf{Uses of \ch{HNO3}:} ammonium nitrate fertiliser; explosives (nitroglycerin, TNT); pickling stainless steel; etching metals; rocket-fuel oxidiser.
+\end{note}
+
+\end{multicols}
+
+\vspace{1.2mm}
+{\fontsize{6.9}{8.0}\selectfont\bfseries\color{navy}OXIDES OF NITROGEN \textperiodcentered{} oxidation state, nature and preparation}
+\vspace{0.5mm}
+
+{\fontsize{6.35}{7.45}\selectfont
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\dimexpr\linewidth-1.6mm\relax}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\centering\arraybackslash}p{0.085\linewidth}>{\centering\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Name & \cellcolor{navy}\color{white}\bfseries Formula & \cellcolor{navy}\color{white}\bfseries O.S. & \cellcolor{navy}\color{white}\bfseries Nature / appearance & \cellcolor{navy}\color{white}\bfseries Preparation\\
+\rowcolor{gray!9}Dinitrogen oxide & \ch{N2O} & +1 & colourless, neutral & \ch{NH4NO3 ->[\Delta] N2O + 2H2O}\\
+Nitrogen monoxide & \ch{NO} & +2 & colourless, neutral & \ch{2NaNO2 + 2FeSO4 + 3H2SO4 -> Fe2(SO4)3 + 2NaHSO4 + 2H2O + 2NO}\\
+\rowcolor{gray!9}Dinitrogen trioxide & \ch{N2O3} & +3 & blue solid, acidic & \ch{2NO + N2O4 ->[250 K] 2N2O3}\\
+Nitrogen dioxide & \ch{NO2} & +4 & brown gas, acidic & \ch{2Pb(NO3)2 ->[673 K] 4NO2 + 2PbO + O2}\\
+\rowcolor{gray!9}Dinitrogen tetroxide & \ch{N2O4} & +4 & colourless, acidic & \ch{2NO2 <=>[cool][heat] N2O4}\\
+Dinitrogen pentoxide & \ch{N2O5} & +5 & colourless solid, acidic & \ch{4HNO3 + P4O10 -> 4HPO3 + 2N2O5}\\
+\end{tabularx}}
+\noteunit{\ch{NO2} has an odd number of valence electrons $\Rightarrow$ dimerises to the even-electron \ch{N2O4}. Higher oxide = more acidic.}
+
+\vspace{1.4mm}
+\begin{plainbox}{cPurple}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cPurple}OXIDATION MAP OF NITROGEN}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}read left to right: reduced $\to$ oxidised}
+
+\vspace{0.5mm}
+{\fontsize{6.6}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}*{7}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries --3 & \cellcolor{navy}\color{white}\bfseries 0 & \cellcolor{navy}\color{white}\bfseries +1 & \cellcolor{navy}\color{white}\bfseries +2 & \cellcolor{navy}\color{white}\bfseries +3 & \cellcolor{navy}\color{white}\bfseries +4 & \cellcolor{navy}\color{white}\bfseries +5\\
+\rowcolor{gray!9}\ch{NH3}, \ch{NH4^+}, nitrides & \ch{N2} & \ch{N2O} & \ch{NO} & \ch{N2O3}, \ch{HNO2}, \ch{NO2^-} & \ch{NO2}, \ch{N2O4} & \ch{N2O5}, \ch{HNO3}, \ch{NO3^-}\\
+\end{tabularx}}
+
+\vspace{0.6mm}
+\textbf{Key uses:} \ch{N2} --- ammonia, inert atmosphere, refrigerant, cryosurgery. \ch{NH3} --- fertilisers, \ch{HNO3}, refrigerant. \ch{HNO3} --- ammonium nitrate, explosives, pickling, rocket oxidiser.
+\end{plainbox}
+\vspace{1.2mm}
+\begin{plainbox}{cRed}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cRed}NCERT PROBLEMS ON NITROGEN COMPOUNDS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}intext questions + examples, answered}
+
+\vspace{0.5mm}
+{\fontsize{6.75}{7.95}\selectfont
+\begin{multicols}{2}
+\begin{itemize}
+\item[\textbf{7.4}] Haber yield: high pressure ($\sim$200 atm), $\sim$700 K, Fe$_2$O$_3$ + K$_2$O/Al$_2$O$_3$.
+\item[\textbf{7.5}] \ch{Cu^{2+}} + 4\ch{NH3} $\to$ deep-blue \ch{[Cu(NH3)4]^{2+}}.
+\item[\textbf{7.6}] Covalence of N in \ch{N2O5}: \textbf{4} (no d orbitals).
+\item[\textbf{7.7}] \ch{PH4^+} angle $>$ \ch{PH3}: tetrahedral \val{109.5$^\circ$} vs \val{93.6$^\circ$}; no lone-pair repulsion.
+\item[\textbf{7.8}] White P + conc.\ NaOH (inert \ch{CO2}): \ch{P4 + 3NaOH + 3H2O -> PH3 + 3NaH2PO2}.
+\item[\textbf{7.9}] \ch{PCl5} on heating: \ch{PCl5 -> PCl3 + Cl2}.
+\item[\textbf{7.10}] \ch{PCl5} + water: \ch{PCl5 + H2O -> POCl3 + 2HCl}; then \ch{H3PO4}.
+\item[\textbf{7.11}] Basicity of \ch{H3PO4}: \textbf{3} (three P--OH).
+\item[\textbf{7.12}] \ch{H3PO3} on heating: \ch{4H3PO3 -> 3H3PO4 + PH3}.
+\item[Ex.\ 7.3] \ch{2NaN3 -> 2Na + 3N2}.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cTeal}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cTeal}N2 vs NH3 vs HNO3}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}one line each}
+
+\vspace{0.5mm}
+{\fontsize{6.6}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}XXX@{}}
+\cellcolor{navy}\color{white}\bfseries Property & \cellcolor{navy}\color{white}\bfseries Dinitrogen $\mathrm{N_2}$ & \cellcolor{navy}\color{white}\bfseries Ammonia $\mathrm{NH_3}$ & \cellcolor{navy}\color{white}\bfseries Nitric acid $\mathrm{HNO_3}$\\
+\rowcolor{gray!9}Bonding / shape & \ch{N#N}, linear & trigonal pyramidal & planar in gas\\
+Nature & inert, non-toxic & weak base, Lewis base & strong acid, strong oxidiser\\
+\rowcolor{gray!9}Key reaction & \ch{N2 + 3H2 <=> 2NH3} & \ch{NH3 + H2O <=> NH4^+ + OH^-} & \ch{3NO2 + H2O -> 2HNO3 + NO}\\
+Main use & inert atmosphere, refrigerant & fertilisers, \ch{HNO3} & fertilisers, explosives\\
+\end{tabularx}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cPurple}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cPurple}INDUSTRIAL ROUTES IN ONE LINE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}conditions are examinable}
+
+\vspace{0.5mm}
+{\fontsize{6.9}{8.2}\selectfont
+\begin{multicols}{2}
+\textbf{Haber--Bosch (ammonia)}\\[0.3mm]
+\ch{N2 + 3H2 ->[Fe2O3 + K2O/Al2O3][700 K, 200 atm] 2NH3}\\[1.2mm]
+\textbf{Ostwald (nitric acid)}\\[0.3mm]
+\ch{NH3 ->[Pt/Rh][500 K, 9 bar] NO ->[O2] NO2 ->[H2O] HNO3}\\
+{\fontsize{6.4}{7.6}\selectfont\color{muted}the NO formed is recycled; HNO$_3$ is distilled to 68\% and dehydrated with conc.\ \ch{H2SO4}.}
+\end{multicols}}
+\end{plainbox}
+
+%  PAGE 4 : PHOSPHORUS COMPOUNDS
+% ======================================================================
+\newpage
+\sechead{04}{COMPOUNDS OF PHOSPHORUS}{allotropes \textperiodcentered\ phosphine \textperiodcentered\ halides \textperiodcentered\ oxoacids}
+\begin{multicols}{2}
+
+\begin{note}{ALLOTROPES OF PHOSPHORUS}{cPurple}
+{\fontsize{6.35}{7.5}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}XXX@{}}
+\cellcolor{navy}\color{white}\bfseries Form & \cellcolor{navy}\color{white}\bfseries White & \cellcolor{navy}\color{white}\bfseries Red & \cellcolor{navy}\color{white}\bfseries Black\\
+\rowcolor{gray!9}Form & discrete \ch{P4}, tetrahedral, \val{60$^\circ$} & polymeric chains of \ch{P4} & $\alpha$ and $\beta$ forms\\
+Colour & translucent white, waxy & iron-grey lustre & opaque\\
+\rowcolor{gray!9}Poison & \kw{poisonous} & non-poisonous & --\\
+Solubility & soluble in \ch{CS2} & insoluble in \ch{CS2} & --\\
+\rowcolor{gray!9}Glow & glows in dark & does not glow & --\\
+Reactivity & \kw{most reactive} & much less reactive & does not oxidise\\
+\rowcolor{gray!9}Prep. & -- & white P, 573 K, inert atm. & $\alpha$: 803 K sealed tube; $\beta$: white P, 473 K, high $p$\\
+\end{tabularx}}
+
+\vspace{0.4mm}
+White P is reactive because of \kw{angular strain} in the \ch{P4} tetrahedron (60$^\circ$ angles):
+\rx{P4 + 5O2 -> P4O10}
+\rx{P4 + 3NaOH + 3H2O -> PH3 + 3NaH2PO2}
+\end{note}
+
+\begin{note}{PHOSPHINE, PH3}{cTeal}
+\textbf{Prep.} \ch{Ca3P2 + 6H2O -> 3Ca(OH)2 + 2PH3}\\
+\hspace*{8mm}\ch{Ca3P2 + 6HCl -> 3CaCl2 + 2PH3}\\
+Lab: \ch{P4 + 3NaOH + 3H2O -> PH3 + 3NaH2PO2} (inert \ch{CO2}).\\
+Purify via \ch{PH4I}: \ch{PH4I + KOH -> KI + H2O + PH3}.
+
+\begin{itemize}
+\item Colourless gas, \kw{rotten-fish smell}, \kw{highly poisonous}.
+\item Explodes with traces of oxidisers (\ch{HNO3}, \ch{Cl2}, \ch{Br2}).
+\item Slightly soluble; solution decomposes in light to red P + \ch{H2}.
+\item \kw{Weakly basic}: \ch{PH3 + HBr -> PH4Br}; gives phosphides with \ch{CuSO4}/\ch{HgCl2}.
+\end{itemize}
+\textbf{Uses:} \kw{Holme's signals} (with calcium carbide, burnt at sea), \kw{smoke screens}.
+\end{note}
+
+\begin{note}{PHOSPHORUS TRICHLORIDE, PCl3}{cTeal}
+\textbf{Prep.} \ch{P4 + 6Cl2 -> 4PCl3}; also \ch{P4 + 8SOCl2 -> 4PCl3 + 4SO2 + 2S2Cl2}.
+
+\begin{itemize}
+\item Colourless oily liquid; \kw{hydrolyses} in moisture:
+\rx{PCl3 + 3H2O -> H3PO3 + 3HCl}
+\item Reacts with --OH compounds:
+\rx{3CH3COOH + PCl3 -> 3CH3COCl + H3PO3}
+\rx{3C2H5OH + PCl3 -> 3C2H5Cl + H3PO3}
+\item Pyramidal, $sp^3$ at P.
+\end{itemize}
+\end{note}
+
+\begin{note}{PHOSPHORUS PENTACHLORIDE, PCl5}{cTeal}
+\textbf{Prep.} \ch{P4 + 10Cl2 -> 4PCl5}; also \ch{P4 + 10SO2Cl2 -> 4PCl5 + 10SO2}.
+
+\begin{itemize}
+\item Yellowish-white powder; \kw{hydrolyses} in moist air:
+\rx{PCl5 + H2O -> POCl3 + 2HCl}
+\rx{POCl3 + 3H2O -> H3PO4 + 3HCl}
+\item Sublimes on heating; decomposes on stronger heating: \ch{PCl5 ->[\Delta] PCl3 + Cl2}.
+\item Converts --OH to --Cl: \ch{C2H5OH + PCl5 -> C2H5Cl + POCl3 + HCl}.
+\item Finely divided metals: \ch{2Ag + PCl5 -> 2AgCl + PCl3}.
+\item Gas/liquid: \kw{trigonal bipyramidal}; the two \kw{axial P--Cl} bonds are longer than the three equatorial bonds (more repulsion).
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+\begin{note}{OXOACIDS OF PHOSPHORUS}{cPurple}
+{\fontsize{6.15}{7.15}\selectfont
+\setlength{\tabcolsep}{0.3mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}>{\centering\arraybackslash}p{0.055\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Name & \cellcolor{navy}\color{white}\bfseries Formula & \cellcolor{navy}\color{white}\bfseries O.S. & \cellcolor{navy}\color{white}\bfseries Bonds / basicity\\
+\rowcolor{gray!9}Hypophosphorous & \ch{H3PO2} & +1 & 1 P--OH, 2 P--H, 1 P=O; \kw{monobasic}\\
+Orthophosphorous & \ch{H3PO3} & +3 & 2 P--OH, 1 P--H, 1 P=O; \kw{dibasic}\\
+\rowcolor{gray!9}Pyrophosphorous & \ch{H4P2O5} & +3 & 2 P--OH, 2 P--H, 2 P=O\\
+Hypophosphoric & \ch{H4P2O6} & +4 & 4 P--OH, 2 P=O, 1 P--P\\
+\rowcolor{gray!9}Orthophosphoric & \ch{H3PO4} & +5 & 3 P--OH, 1 P=O; \kw{tribasic}\\
+Pyrophosphoric & \ch{H4P2O7} & +5 & 4 P--OH, 2 P=O, 1 P--O--P\\
+\rowcolor{gray!9}Metaphosphoric & \ch{(HPO3)_n} & +5 & polymeric; P--O--P chains\\
+\end{tabularx}}
+
+\vspace{0.5mm}
+\begin{itemize}
+\item P is \kw{tetrahedrally} surrounded in every oxoacid; all contain at least one \ch{P=O} and one \ch{P-OH}.
+\item Acids with P in +3 contain either \ch{P-P} or \ch{P-H}, never both.
+\item \kw{Basicity = number of P--OH} (P--H hydrogens are not ionisable).
+\item \kw{P--H bonds make the acid a strong reducing agent}: \ch{H3PO2} reduces \ch{AgNO3} to Ag.
+\rx{4AgNO3 + 2H2O + H3PO2 -> 4Ag + 4HNO3 + H3PO4}
+\item \ch{H3PO3} on heating disproportionates: \ch{4H3PO3 ->[\Delta] 3H3PO4 + PH3}.
+\end{itemize}
+\end{note}
+
+\begin{note}{FERTILISERS (NCERT uses)}{cGreen}
+\begin{itemize}
+\item \kw{Nitrogenous}: ammonium nitrate \ch{NH4NO3}, urea \ch{NH2CONH2}, ammonium phosphate, ammonium sulphate \ch{(NH4)2SO4}.
+\item \kw{Phosphatic}: made from phosphate rock (\kw{apatite}).
+\item \kw{NPK} fertilisers supply N, P and K.
+\end{itemize}
+\end{note}
+
+\begin{note}{KEY NUMBERS}{cRed}
+\begin{itemize}
+\item \ch{N#N} bond enthalpy \val{941.4 kJ\,mol$^{-1}$}; \ch{N2} b.p. \val{77.2 K}.
+\item Haber: \val{200 atm}, \val{700 K}, \val{$\Delta_fH=-46.1$} kJ\,mol$^{-1}$.
+\item White P: \ch{P4}, angles \val{60$^\circ$}; red P from white at \val{573 K}.
+\item HNO$_3$ lab grade \val{68\%}, sp.\ gr.\ \val{1.504}; f.p. 231.4 K, b.p. 355.6 K.
+\end{itemize}
+\end{note}
+
+\begin{note}{PCl3 vs PCl5}{cTeal}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}XX@{}}
+\cellcolor{navy}\color{white}\bfseries Property & \cellcolor{navy}\color{white}\bfseries PCl3 & \cellcolor{navy}\color{white}\bfseries PCl5\\
+\rowcolor{gray!9}Shape & pyramidal & trigonal bipyramidal\\
+Hybridisation & $sp^3$ & $sp^3d$\\
+\rowcolor{gray!9}Bonds & 3 equal P--Cl & 3 equatorial + 2 longer axial\\
+Hydrolysis & \ch{PCl3 + 3H2O -> H3PO3 + 3HCl} & \ch{PCl5 + H2O -> POCl3 + 2HCl}\\
+\rowcolor{gray!9}With --OH & gives RCl + \ch{H3PO3} & gives RCl + \ch{POCl3}\\
+\end{tabularx}}
+\end{note}
+
+
+\begin{note}{OXIDES OF PHOSPHORUS}{cPurple}
+\begin{itemize}
+\item Limited \ch{O2}: \ch{P4 + 3O2 -> P4O6} (phosphorus trioxide).
+\item Excess \ch{O2}: \ch{P4 + 5O2 -> P4O10} (phosphorus pentoxide).
+\item \ch{P4O6} = dimer of \ch{P2O3}; \ch{P4O10} = dimer of \ch{P2O5}. Both acidic.
+\item \ch{P4O10} is a \kw{powerful dehydrating agent}:
+\ch{4HNO3 + P4O10 -> 4HPO3 + 2N2O5}
+\ch{P4O10 + 6H2O -> 4H3PO4}
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}PHOSPHORUS AT A GLANCE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}cover the right side and answer aloud}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.05}\selectfont
+\begin{multicols}{3}
+\begin{itemize}
+\item White P: \ch{P4}, 60$^\circ$, poisonous, \ch{CS2}-soluble, most reactive.
+\item Red P: white P at 573 K, polymeric, non-poisonous.
+\item Black P: $\alpha$ 803 K sealed; $\beta$ 473 K/high $p$.
+\item \ch{PH3}: rotten fish, poisonous, weak base, Holme's signal.
+\item \ch{PCl3}: pyramidal; \ch{PCl5}: trigonal bipyramidal.
+\item \ch{H3PO2} monobasic; \ch{H3PO3} dibasic; \ch{H3PO4} tribasic.
+\item Basicity = number of P--OH groups.
+\item P--H bonds $\Rightarrow$ reducing; \ch{H3PO2} reduces \ch{AgNO3}.
+\item \ch{H3PO3} on heating $\to$ \ch{H3PO4} + \ch{PH3}.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}STRUCTURES YOU MUST BE ABLE TO DRAW}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}shape only --- no numbers needed}
+
+\vspace{0.5mm}
+{\fontsize{6.75}{7.95}\selectfont
+\begin{multicols}{3}
+\begin{itemize}
+\item \ch{P4}: tetrahedron, \val{60$^\circ$} P--P--P.
+\item \ch{P4O6}: \ch{P4} cage with an O on every edge.
+\item \ch{P4O10}: \ch{P4O6} + one terminal \ch{P=O} on each P.
+\item \ch{PCl5}: trigonal bipyramid; 2 long axial bonds.
+\item \ch{PCl3}, \ch{NH3}, \ch{PH3}: trigonal pyramidal.
+\item \ch{H3PO4}: P at the centre of a tetrahedron.
+\item \ch{N2O}: linear N--N--O; \ch{NO2}: bent.
+\item \ch{N2O4}: planar, weak N--N bond.
+\item \ch{HNO3}: planar; \ch{NO3^-}: trigonal planar.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cPurple}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cPurple}OXIDATION MAP OF PHOSPHORUS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}the state decides the compound type}
+
+\vspace{0.5mm}
+{\fontsize{6.6}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries --3 & \cellcolor{navy}\color{white}\bfseries 0 & \cellcolor{navy}\color{white}\bfseries +1 & \cellcolor{navy}\color{white}\bfseries +3 & \cellcolor{navy}\color{white}\bfseries +4 & \cellcolor{navy}\color{white}\bfseries +5\\
+\rowcolor{gray!9}\ch{PH3}, \ch{Ca3P2}, phosphides & \ch{P4} & \ch{H3PO2} & \ch{H3PO3}, \ch{PCl3}, \ch{P4O6} & \ch{H4P2O6} & \ch{H3PO4}, \ch{PCl5}, \ch{P4O10}, \ch{POCl3}\\
+\end{tabularx}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cTeal}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cTeal}PREPARATION \& USES AT A GLANCE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}NCERT lines only}
+
+\vspace{0.5mm}
+{\fontsize{6.5}{7.7}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.135\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Species & \cellcolor{navy}\color{white}\bfseries Preparation & \cellcolor{navy}\color{white}\bfseries Use / remark\\
+\rowcolor{gray!9}\ch{PH3} & \ch{Ca3P2 + 6H2O}; or \ch{P4 + 3NaOH + 3H2O} & Holme's signal, smoke screens\\
+\ch{PCl3} & \ch{P4 + 6Cl2}; \ch{P4 + 8SOCl2} & converts --OH to --Cl\\
+\rowcolor{gray!9}\ch{PCl5} & \ch{P4 + 10Cl2}; \ch{P4 + 10SO2Cl2} & chlorinating agent\\
+\ch{H3PO4} & \ch{P4O10 + 6H2O}; rock phosphate + \ch{H2SO4} & fertilisers, food acidulant\\
+\rowcolor{gray!9}\ch{P4O10} & \ch{P4 + 5O2} & dehydrating agent\\
+\end{tabularx}}
+\end{plainbox}
+
+% ======================================================================
+
+
+
+
+
+
+
+
+
+
+% ======================================================================
+%  PAGE 5 : STRUCTURES YOU MUST BE ABLE TO DRAW
+% ======================================================================
+\newpage
+\sechead{05}{STRUCTURES YOU MUST BE ABLE TO DRAW}{white/red/black P \textperiodcentered\ P4O6 \textperiodcentered\ P4O10 \textperiodcentered\ PCl3 \textperiodcentered\ PCl5 \textperiodcentered\ H3PO4}
+
+\vspace{1.2mm}
+\begin{plainbox}{cPurple}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cPurple}DRAW THE PHOSPHORUS CAGE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}one tetrahedron explains white P, P4O6 and P4O10}
+
+\vspace{0.8mm}
+{\centering
+\begin{tabular}{@{}*{4}{p{0.23\linewidth}}@{}}
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.97mm,y=0.97mm]
+\draw[stb] (0.00,7.60) -- (-6.40,-4.40);
+\draw[stb] (0.00,7.60) -- (6.40,-4.40);
+\draw[stb] (0.00,7.60) -- (0.00,-0.60);
+\draw[stb] (-6.40,-4.40) -- (6.40,-4.40);
+\draw[stb] (-6.40,-4.40) -- (0.00,-0.60);
+\draw[stb] (6.40,-4.40) -- (0.00,-0.60);
+\node[pa] at (0.00,7.60) {P};
+\node[pa] at (-6.40,-4.40) {P};
+\node[pa] at (6.40,-4.40) {P};
+\node[pa] at (0.00,-0.60) {P};
+\node[font=\fontsize{4.4}{5}\selectfont,text=cOrange] at (3.6,3.0) {$60^\circ$};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}WHITE PHOSPHORUS}\par
+{\fontsize{5.55}{6.4}\selectfont Discrete \ch{P4} tetrahedron; six P--P bonds; 60$^\circ$ angles.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.89mm,y=0.89mm]
+\draw[stb] (-8.40,0.00) -- (-5.60,2.60);
+\draw[stb] (-5.60,2.60) -- (-2.80,0.00);
+\draw[stb] (-2.80,0.00) -- (0.00,2.60);
+\draw[stb] (0.00,2.60) -- (2.80,0.00);
+\draw[stb] (2.80,0.00) -- (5.60,2.60);
+\draw[stb] (5.60,2.60) -- (8.40,0.00);
+\node[pa] at (-8.40,0.00) {P};
+\node[pa] at (-5.60,2.60) {P};
+\node[pa] at (-2.80,0.00) {P};
+\node[pa] at (0.00,2.60) {P};
+\node[pa] at (2.80,0.00) {P};
+\node[pa] at (5.60,2.60) {P};
+\node[pa] at (8.40,0.00) {P};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-2.3) {polymeric P$_4$ units linked --- amorphous};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}RED PHOSPHORUS}\par
+{\fontsize{5.55}{6.4}\selectfont Polymeric chains of \ch{P4} units; amorphous, iron-grey, less reactive.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.92mm,y=0.92mm]
+\draw[stb] (-7.50,2.60) -- (-5.60,4.00);
+\draw[stb] (-5.60,4.00) -- (-3.70,2.60);
+\draw[stb] (-3.70,2.60) -- (-1.80,4.00);
+\draw[stb] (-1.80,4.00) -- (0.10,2.60);
+\draw[stb] (0.10,2.60) -- (2.00,4.00);
+\draw[stb] (2.00,4.00) -- (3.90,2.60);
+\draw[stb] (3.90,2.60) -- (5.80,4.00);
+\draw[stb] (-7.50,2.60) -- (-7.50,1.10);
+\draw[stb] (-3.70,2.60) -- (-3.70,1.10);
+\draw[stb] (0.10,2.60) -- (0.10,1.10);
+\draw[stb] (3.90,2.60) -- (3.90,1.10);
+\fill[cOrange] (-7.50,2.60) circle (0.48mm);
+\fill[cOrange] (-5.60,4.00) circle (0.48mm);
+\fill[cOrange] (-3.70,2.60) circle (0.48mm);
+\fill[cOrange] (-1.80,4.00) circle (0.48mm);
+\fill[cOrange] (0.10,2.60) circle (0.48mm);
+\fill[cOrange] (2.00,4.00) circle (0.48mm);
+\fill[cOrange] (3.90,2.60) circle (0.48mm);
+\fill[cOrange] (5.80,4.00) circle (0.48mm);
+\draw[stb] (-7.50,-1.00) -- (-5.60,0.40);
+\draw[stb] (-5.60,0.40) -- (-3.70,-1.00);
+\draw[stb] (-3.70,-1.00) -- (-1.80,0.40);
+\draw[stb] (-1.80,0.40) -- (0.10,-1.00);
+\draw[stb] (0.10,-1.00) -- (2.00,0.40);
+\draw[stb] (2.00,0.40) -- (3.90,-1.00);
+\draw[stb] (3.90,-1.00) -- (5.80,0.40);
+\draw[stb] (-7.50,-1.00) -- (-7.50,-2.50);
+\draw[stb] (-3.70,-1.00) -- (-3.70,-2.50);
+\draw[stb] (0.10,-1.00) -- (0.10,-2.50);
+\draw[stb] (3.90,-1.00) -- (3.90,-2.50);
+\fill[cOrange] (-7.50,-1.00) circle (0.48mm);
+\fill[cOrange] (-5.60,0.40) circle (0.48mm);
+\fill[cOrange] (-3.70,-1.00) circle (0.48mm);
+\fill[cOrange] (-1.80,0.40) circle (0.48mm);
+\fill[cOrange] (0.10,-1.00) circle (0.48mm);
+\fill[cOrange] (2.00,0.40) circle (0.48mm);
+\fill[cOrange] (3.90,-1.00) circle (0.48mm);
+\fill[cOrange] (5.80,0.40) circle (0.48mm);
+\draw[stb] (-7.50,-4.60) -- (-5.60,-3.20);
+\draw[stb] (-5.60,-3.20) -- (-3.70,-4.60);
+\draw[stb] (-3.70,-4.60) -- (-1.80,-3.20);
+\draw[stb] (-1.80,-3.20) -- (0.10,-4.60);
+\draw[stb] (0.10,-4.60) -- (2.00,-3.20);
+\draw[stb] (2.00,-3.20) -- (3.90,-4.60);
+\draw[stb] (3.90,-4.60) -- (5.80,-3.20);
+\draw[stb] (-7.50,-4.60) -- (-7.50,-6.10);
+\draw[stb] (-3.70,-4.60) -- (-3.70,-6.10);
+\draw[stb] (0.10,-4.60) -- (0.10,-6.10);
+\draw[stb] (3.90,-4.60) -- (3.90,-6.10);
+\fill[cOrange] (-7.50,-4.60) circle (0.48mm);
+\fill[cOrange] (-5.60,-3.20) circle (0.48mm);
+\fill[cOrange] (-3.70,-4.60) circle (0.48mm);
+\fill[cOrange] (-1.80,-3.20) circle (0.48mm);
+\fill[cOrange] (0.10,-4.60) circle (0.48mm);
+\fill[cOrange] (2.00,-3.20) circle (0.48mm);
+\fill[cOrange] (3.90,-4.60) circle (0.48mm);
+\fill[cOrange] (5.80,-3.20) circle (0.48mm);
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-7.4) {puckered layers, held by van der Waals};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}BLACK PHOSPHORUS}\par
+{\fontsize{5.55}{6.4}\selectfont Puckered layers; $\alpha$ from red P at 803 K, $\beta$ from white P at 473 K/high $p$.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.92mm,y=0.92mm]
+\draw[stb] (0.00,7.90) -- (-6.60,-4.60);
+\node[oa] at (-3.30,1.65) {O};
+\draw[stb] (0.00,7.90) -- (6.60,-4.60);
+\node[oa] at (3.30,1.65) {O};
+\draw[stb] (0.00,7.90) -- (0.00,-0.60);
+\node[oa] at (0.00,3.65) {O};
+\draw[stb] (-6.60,-4.60) -- (6.60,-4.60);
+\node[oa] at (0.00,-4.60) {O};
+\draw[stb] (-6.60,-4.60) -- (0.00,-0.60);
+\node[oa] at (-3.30,-2.60) {O};
+\draw[stb] (6.60,-4.60) -- (0.00,-0.60);
+\node[oa] at (3.30,-2.60) {O};
+\node[pa] at (0.00,7.90) {P};
+\node[pa] at (-6.60,-4.60) {P};
+\node[pa] at (6.60,-4.60) {P};
+\node[pa] at (0.00,-0.60) {P};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}PHOSPHORUS TRIOXIDE}\par
+{\fontsize{5.55}{6.4}\selectfont \ch{P4O6}: the \ch{P4} cage with one O on every P--P edge.\par}
+\end{minipage}\par\vspace{2.6mm}
+\\
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.89mm,y=0.89mm]
+\draw[stb] (0.00,7.90) -- (-6.60,-4.60);
+\node[oa] at (-3.30,1.65) {O};
+\draw[stb] (0.00,7.90) -- (6.60,-4.60);
+\node[oa] at (3.30,1.65) {O};
+\draw[stb] (0.00,7.90) -- (0.00,-0.60);
+\node[oa] at (0.00,3.65) {O};
+\draw[stb] (-6.60,-4.60) -- (6.60,-4.60);
+\node[oa] at (0.00,-4.60) {O};
+\draw[stb] (-6.60,-4.60) -- (0.00,-0.60);
+\node[oa] at (-3.30,-2.60) {O};
+\draw[stb] (6.60,-4.60) -- (0.00,-0.60);
+\node[oa] at (3.30,-2.60) {O};
+\node[pa] at (0.00,7.90) {P};
+\node[pa] at (-6.60,-4.60) {P};
+\node[pa] at (6.60,-4.60) {P};
+\node[pa] at (0.00,-0.60) {P};
+\draw[stb] (0.00,7.90) -- (0.00,10.90);
+\node[oa] at (0.00,11.80) {O};
+\draw[stb] (-6.60,-4.60) -- (-9.06,-6.32);
+\node[oa] at (-9.80,-6.83) {O};
+\draw[stb] (6.60,-4.60) -- (9.06,-6.32);
+\node[oa] at (9.80,-6.83) {O};
+\draw[stb] (0.00,-0.60) -- (0.00,-3.60);
+\node[oa] at (0.00,-4.50) {O};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}PHOSPHORUS PENTOXIDE}\par
+{\fontsize{5.55}{6.4}\selectfont \ch{P4O10}: \ch{P4O6} plus one terminal P=O on each P.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.03mm,y=1.03mm]
+\draw[stb] (0.00,1.40) -- (-5.80,-3.60);
+\draw[stb] (0.00,1.40) -- (5.80,-3.60);
+\draw[stb] (0.00,1.40) -- (0.00,-6.20);
+\node[pa] at (0.00,1.40) {P};
+\node[cla] at (-6.60,-4.10) {Cl};
+\node[cla] at (6.60,-4.10) {Cl};
+\node[cla] at (0.00,-7.00) {Cl};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,4.4) {lone pair};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}PHOSPHORUS TRICHLORIDE}\par
+{\fontsize{5.55}{6.4}\selectfont \ch{PCl3}: pyramidal, $sp^3$, one lone pair on P.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.92mm,y=0.92mm]
+\draw[stb] (0.00,0.00) -- (0.00,7.20);
+\draw[stb] (0.00,0.00) -- (0.00,-7.20);
+\draw[stb] (0.00,0.00) -- (-6.60,-2.20);
+\draw[stb] (0.00,0.00) -- (6.60,-2.20);
+\draw[stb] (0.00,0.00) -- (0.00,-4.40);
+\node[pa] at (0.00,0.00) {P};
+\node[cla] at (0.00,8.20) {Cl};
+\node[cla] at (0.00,-8.20) {Cl};
+\node[cla] at (-7.50,-2.60) {Cl};
+\node[cla] at (7.50,-2.60) {Cl};
+\node[cla] at (0.00,-5.40) {Cl};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}PHOSPHORUS PENTACHLORIDE}\par
+{\fontsize{5.55}{6.4}\selectfont \ch{PCl5}: trigonal bipyramidal, $sp^3d$; axial bonds longer than equatorial.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=0.97mm,y=0.97mm]
+\draw[stb] (-0.42,0.00) -- (-0.42,6.40);
+\draw[stb] (0.42,0.00) -- (0.42,6.40);
+\draw[stb] (0.00,0.00) -- (-6.00,-2.40);
+\draw[stb] (0.00,0.00) -- (6.00,-2.40);
+\draw[stb] (0.00,0.00) -- (0.00,-6.00);
+\node[pa] at (0.00,0.00) {P};
+\node[oa] at (0.00,7.30) {O};
+\node[oa] at (-6.90,-2.70) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (-9.00,-4.30) {H};
+\node[oa] at (6.90,-2.70) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (9.00,-4.30) {H};
+\node[oa] at (0.00,-6.90) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (0.00,-8.90) {H};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}ORTHOPHOSPHORIC ACID}\par
+{\fontsize{5.55}{6.4}\selectfont \ch{H3PO4}: tetrahedral P with one P=O and three P--OH.\par}
+\end{minipage}\par\vspace{2.6mm}
+\\
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.08mm,y=1.08mm]
+\draw[stb] (0.00,1.20) -- (-5.60,-3.40);
+\draw[stb] (0.00,1.20) -- (5.60,-3.40);
+\draw[stb] (0.00,1.20) -- (0.00,-5.20);
+\node[pa] at (0.00,1.20) {P};
+\node[ha] at (-6.40,-3.90) {H};
+\node[ha] at (6.40,-3.90) {H};
+\node[ha] at (0.00,-6.00) {H};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,4.2) {lone pair; pyramidal};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}PHOSPHINE}\par
+{\fontsize{5.55}{6.4}\selectfont Pyramidal; one lone pair; weak base, P--H bonds reduce.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.08mm,y=1.08mm]
+\draw[stb] (-5.00,0.00) -- (0.00,0.00);
+\draw[stb] (-5.00,0.50) -- (0.00,0.50);
+\draw[stb] (-5.00,-0.50) -- (0.00,-0.50);
+\draw[stb] (0.00,0.00) -- (4.60,0.00);
+\node[oa] at (-6.00,0.00) {N};
+\node[oa] at (0.00,0.00) {N};
+\node[oa] at (5.60,0.00) {O};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-2.6) {linear, $sp$; N=N=O resonance};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}DINITROGEN OXIDE}\par
+{\fontsize{5.55}{6.4}\selectfont Linear N=N=O; `laughing gas', propellant.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.08mm,y=1.08mm]
+\draw[stb] (0.23,-0.35) -- (-4.77,-3.55);
+\draw[stb] (-0.23,0.35) -- (-5.23,-2.85);
+\draw[stb] (0.00,0.00) -- (5.00,-3.20);
+\node[oa] at (0.00,0.00) {N};
+\node[oa] at (-5.80,-3.70) {O};
+\node[oa] at (5.80,-3.70) {O};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-5.4) {bent, 134$^\circ$; one odd electron};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}NITROGEN DIOXIDE}\par
+{\fontsize{5.55}{6.4}\selectfont Bent, 134$^\circ$; one odd electron; brown, dimerises to \ch{N2O4}.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.08mm,y=1.08mm]
+\draw[stb] (-0.42,0.00) -- (-0.42,5.60);
+\draw[stb] (0.42,0.00) -- (0.42,5.60);
+\draw[stb] (0.21,-0.36) -- (-4.69,-3.16);
+\draw[stb] (-0.21,0.36) -- (-5.11,-2.44);
+\draw[stb] (0.21,0.36) -- (5.11,-2.44);
+\draw[stb] (-0.21,-0.36) -- (4.69,-3.16);
+\node[oa] at (0.00,5.60) {O};
+\node[oa] at (-4.90,-2.80) {O};
+\node[oa] at (4.90,-2.80) {O};
+\node[oa] at (0.00,0.00) {N};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-5.2) {trigonal planar, 120$^\circ$; resonance};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}NITRATE ION}\par
+{\fontsize{5.55}{6.4}\selectfont Trigonal planar, 120$^\circ$; resonance; \ch{NO3^-}.\par}
+\end{minipage}\par\vspace{2.6mm}
+\\
+\end{tabular}\par}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}SHAPE, HYBRIDISATION, EXAMPLE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}the table the examiner builds from the drawing}
+
+\vspace{0.8mm}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}X>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\hline
+{\bfseries\color{navy}Species} & {\bfseries\color{navy}Shape} & {\bfseries\color{navy}Hybridisation} & {\bfseries\color{navy}Exam point}\\
+\hline
+\rowcolor{gray!8}\ch{P4} & tetrahedron & $sp^3$ & 60$^\circ$ angle $\Rightarrow$ strained, most reactive form\\
+\ch{P4O6} & P$_4$ cage + 6 bridging O & $sp^3$ & 12 P--O bonds; no terminal P=O\\
+\rowcolor{gray!8}\ch{P4O10} & P$_4$ cage + 4 terminal O & $sp^3$ & 6 bridging + 4 terminal P=O; drying agent\\
+\ch{PCl3} & trigonal pyramidal & $sp^3$ & lone pair on P; hydrolyses to \ch{H3PO3}\\
+\rowcolor{gray!8}\ch{PCl5} & trigonal bipyramidal & $sp^3d$ & 3 equatorial + 2 axial; axial longer\\
+\ch{PH3} & trigonal pyramidal & $sp^3$ & almost 90$^\circ$; weak base, P--H reducing\\
+\rowcolor{gray!8}\ch{H3PO4} & tetrahedral at P & $sp^3$ & 1 P=O + 3 P--OH; tribasic\\
+\ch{H3PO3} & pseudo-tetrahedral & $sp^3$ & 1 P--H + 2 P--OH; dibasic\\
+\end{tabularx}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cRed}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cRed}DRAWING TRAPS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}white P is a molecule; red and black are not}
+
+\vspace{0.6mm}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{multicols}{2}
+\begin{itemize}
+\item White P = discrete \ch{P4}; red P = \kw{polymeric chains}; black P = \kw{layers}. Never draw red or black P as \ch{P4}.
+\item \ch{P4O6} has \kw{no terminal P=O}; \ch{P4O10} has \kw{four}. Count them before labelling.
+\item In \ch{PCl5}, the \kw{two axial bonds are longer} than the three equatorial bonds; in the solid it is \ch{[PCl4]+[PCl6]-}.
+\item \ch{H3PO4}: one P=O and \kw{three P--OH}. The P=O oxygen is not ionisable; the three OH hydrogens are.
+\item \ch{H3PO3} is \kw{dibasic} (one P--H), \ch{H3PO2} is \kw{monobasic} (two P--H); P--H bonds are not acidic.
+\item Do not confuse \ch{P4O6}/\\ch{P4O10} (P oxidation state +3/+5) with \ch{P4} (0).
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cTeal}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cTeal}BONDS AND ANGLES IN THE CAGE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}qualitative is enough for JEE Main}
+
+\vspace{0.6mm}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{multicols}{3}
+\begin{itemize}
+\item \ch{P4}: \val{6} P--P bonds, \val{4} P atoms, angle \val{60}$^\circ$.
+\item \ch{P4O6}: \val{12} P--O bonds, \val{6} bridging O, \val{0} terminal O.
+\item \ch{P4O10}: \val{6} bridging + \val{4} terminal P=O; \val{16} P--O bonds in all.
+\item \ch{PCl5}: \val{5} P--Cl; axial \val{2}, equatorial \val{3}.
+\item \ch{PH3}: angle \val{93.6}$^\circ$; \ch{NH3} \val{107}$^\circ$ --- less repulsion in \ch{PH3}.
+\item Oxoacids: P is always \kw{tetrahedral}; count P--OH for basicity.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}WHITE $\to$ RED $\to$ BLACK}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}the three conversions in the syllabus}
+
+\vspace{0.6mm}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{multicols}{3}
+\textbf{White \ch{P4}} $\xrightarrow{573\ \text{K, inert}}$ \textbf{red P} (polymeric, less reactive).
+
+\columnbreak
+
+\textbf{Red P} $\xrightarrow{803\ \text{K, sealed}}$ \textbf{$\alpha$-black P} (layered, opaque).
+
+\columnbreak
+
+\textbf{White P} $\xrightarrow{473\ \text{K, high }p}$ \textbf{$\beta$-black P} (layered).
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGreen}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cGreen}SELF-CHECK --- PHOSPHORUS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}answers in bold}
+
+\vspace{0.6mm}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=5mm,itemsep=0.35mm]
+\item Shape and angle of \ch{P4}? \textbf{Tetrahedral; 60$^\circ$.}
+\item Difference between \ch{P4O6} and \ch{P4O10}? \textbf{6 bridging O only vs 6 bridging + 4 terminal P=O.}
+\item Shape of \ch{PCl5}? \textbf{Trigonal bipyramidal; axial bonds longer.}
+\item Shape of \ch{PCl3}? \textbf{Trigonal pyramidal.}
+\item Basicity of \ch{H3PO4}? \textbf{3, from three P--OH.}
+\item Which oxide is the drying agent? \textbf{\ch{P4O10}.}
+\item Why is white P more reactive than red P? \textbf{60$^\circ$ strain in the \ch{P4} tetrahedron.}
+\item Why is \ch{PH3} a weaker base than \ch{NH3}? \textbf{Lone pair on the larger, more diffuse P atom.}
+\end{enumerate}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}SPECIES $\to$ SHAPE $\to$ ONE POINT}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}revise the row, not the paragraph}
+
+\vspace{0.6mm}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Species} & {\bfseries\color{navy}Shape} & {\bfseries\color{navy}Point}\\
+\hline
+\rowcolor{gray!8}\ch{P4} & tetrahedral & 60$^\circ$ strain $\Rightarrow$ most reactive\\
+\ch{P4O6} & P$_4$ cage + 6 O & 12 P--O bonds; no terminal P=O\\
+\rowcolor{gray!8}\ch{P4O10} & P$_4$ cage + 4 O & 6 bridging + 4 terminal P=O; drying agent\\
+\ch{PCl3} & pyramidal & lone pair; hydrolyses to \ch{H3PO3}\\
+\rowcolor{gray!8}\ch{PCl5} & trigonal bipyramidal & axial longer; ionic solid\\
+\ch{H3PO4} & tetrahedral & 3 P--OH $\Rightarrow$ tribasic\\
+\rowcolor{gray!8}\ch{PH3} & pyramidal & weak base; P--H reduces\\
+\ch{H3PO2} & pseudo-tetrahedral & 1 P--OH $\Rightarrow$ monobasic\\
+\end{tabularx}}
+\end{plainbox}
+
+
+%  PAGE 6 : DEFINITIONS, SELF-CHECK, INDEX
+% ======================================================================
+\newpage
+\sechead{06}{DEFINITIONS, SELF-CHECK \& INDEX}{one-liners \textperiodcentered\ recall \textperiodcentered\ JEE traps \textperiodcentered\ every compound named}
+
+\begin{multicols}{2}
+
+\begin{note}{DEFINITIONS IN ONE LINE}{cBlue}
+\begin{itemize}
+\item \kw{Inert pair effect} --- reluctance of the \ch{ns^2} pair to bond, stabilising the lower (+3) state down the group.
+\item \kw{Catenation} --- self-linking of atoms into chains or rings.
+\item \kw{p$\pi$--p$\pi$ bond} --- side-on overlap of two p orbitals (N$_2$, C=O, C$\equiv$N).
+\item \kw{d$\pi$--p$\pi$ bond} --- donation from a filled p orbital into a vacant d orbital (e.g.\ $R_3P=O$).
+\item \kw{Disproportionation} --- one oxidation state giving a higher and a lower state simultaneously.
+\item \kw{Basicity of an oxoacid} --- number of ionisable \ch{P-OH} / \ch{O-H} hydrogens.
+\item \kw{Lewis base} --- electron-pair donor (e.g.\ \ch{NH3}, \ch{PH3}).
+\item \kw{Passivation} --- protective oxide film that stops further attack (conc.\ \ch{HNO3} on Al, Cr).
+\item \kw{Holme's signal} --- phosphine-based distress signal burnt at sea.
+\end{itemize}
+\end{note}
+
+\begin{note}{SELF-CHECK (answers in bold)}{cRed}
+\begin{enumerate}
+\item Why is group 15 IE higher than group 14? \textbf{Half-filled, extra-stable \ch{np^3}.}
+\item Why no \ch{NCl5}? \textbf{N has no d orbitals; covalence max 4.}
+\item Why is \ch{BiH3} the strongest reducing hydride? \textbf{Weakest E--H bond.}
+\item Why is \ch{NH3} basic but \ch{PH3} only weakly so? \textbf{N lone pair more available; \ch{NH3} H-bonded.}
+\item Why does \ch{NO2} dimerise? \textbf{Odd valence electrons; \ch{N2O4} is even.}
+\item Why is white P more reactive than red P? \textbf{Angular strain in the \ch{P4} tetrahedron (60$^\circ$).}
+\item Which P oxoacid is monobasic? \textbf{\ch{H3PO2}.}
+\item Why is \ch{H3PO2} a reducing agent? \textbf{Two P--H bonds.}
+\item Why is \ch{H3PO3} dibasic, not tribasic? \textbf{Only two P--OH; the P--H H is not ionisable.}
+\item Why is conc.\ \ch{HNO3} stored in Al? \textbf{Passivation by an oxide film.}
+\end{enumerate}
+\end{note}
+
+\columnbreak
+
+\begin{note}{JEE-STYLE CHECK}{cRed}
+\begin{enumerate}
+\item Oxidation states of N in \ch{N2O}, \ch{NO}, \ch{NO2}, \ch{N2O5}: \textbf{+1, +2, +4, +5}.
+\item Most acidic group-15 oxide: \textbf{\ch{N2O5}} (\ch{P2O5} also strongly acidic).
+\item Only stable N trihalide: \textbf{\ch{NF3}}.
+\item Strongest reducing hydride: \textbf{\ch{BiH3}}.
+\item Shape of \ch{PCl5}: \textbf{trigonal bipyramidal}, axial bonds longer.
+\item Hybridisation in \ch{PF6^-}: \textbf{$sp^3d^2$}, octahedral.
+\item Basicity of \ch{H3PO4} / \ch{H3PO3} / \ch{H3PO2}: \textbf{3 / 2 / 1}.
+\item White P is soluble in: \textbf{\ch{CS2}} (red P is not).
+\item \ch{NO2} is: \textbf{brown, acidic, paramagnetic}.
+\item Brown ring test detects: \textbf{\ch{NO3^-}}.
+\end{enumerate}
+\end{note}
+
+\begin{note}{TRAPS \& ONE-LINERS}{cOrange}
+\begin{itemize}
+\item \ch{N2O} and \ch{NO} are \kw{neutral}; \ch{N2O3}, \ch{NO2}, \ch{N2O4}, \ch{N2O5} are \kw{acidic}.
+\item \ch{NH3} is \kw{trigonal pyramidal}, not planar; \ch{NH4^+} is tetrahedral.
+\item White P is \kw{poisonous} and \kw{CS2-soluble}; red P is neither.
+\item \ch{PCl3} hydrolyses to \ch{H3PO3}; \ch{PCl5} to \ch{POCl3} then \ch{H3PO4}.
+\item \ch{H3PO2} has \kw{two P-H} bonds $\Rightarrow$ strong reducer.
+\item Dilute \ch{HNO3} gives \ch{NO} with Cu; conc.\ gives \ch{NO2}.
+\item Al, Cr, Fe are \kw{passivated} by conc.\ \ch{HNO3}.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  COMPOUND & ION INDEX
+% ======================================================================
+{\fontsize{6.7}{7.8}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.2mm,before skip=0mm]
+{\fontsize{7.7}{9}\selectfont\bfseries\color{cGrey}COMPOUND \& ION INDEX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}everything named in these notes, with its one-line role}
+
+\vspace{0.7mm}
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.185\linewidth}X>{\raggedright\arraybackslash}p{0.185\linewidth}X@{}}
+\cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role & \cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role\\
+\ch{N2} & dinitrogen; inert, 78\% of air & \ch{NH3} & ammonia; weak base, fertiliser\\
+\ch{NH4^+} & ammonium ion & \ch{NH4Cl} & ammonium chloride; prep of \ch{N2}/\ch{NH3}\\
+\ch{NaNO3} & Chile saltpetre & \ch{KNO3} & Indian saltpetre\\
+\ch{N2O} & dinitrogen oxide; neutral & \ch{NO} & nitric oxide; neutral\\
+\ch{N2O3} & dinitrogen trioxide; blue, acidic & \ch{NO2} & nitrogen dioxide; brown, acidic\\
+\ch{N2O4} & dinitrogen tetroxide; dimer & \ch{N2O5} & dinitrogen pentoxide; acidic\\
+\ch{HNO2} & nitrous acid & \ch{HNO3} & nitric acid; strong oxidiser\\
+\ch{NaNO2} & sodium nitrite; prep of \ch{N2} & \ch{NH4NO3} & ammonium nitrate; fertiliser\\
+\ch{P4} & white phosphorus; tetrahedral & \ch{P4O10} & phosphorus pentoxide\\
+\ch{PH3} & phosphine; rotten fish, poisonous & \ch{PH4I} & phosphonium iodide\\
+\ch{PCl3} & phosphorus trichloride & \ch{PCl5} & phosphorus pentachloride\\
+\ch{POCl3} & phosphoryl chloride & \ch{H3PO2} & hypophosphorous acid; monobasic\\
+\ch{H3PO3} & orthophosphorous acid; dibasic & \ch{H3PO4} & orthophosphoric acid; tribasic\\
+\ch{H4P2O6} & hypophosphoric acid; P--P bond & \ch{H4P2O7} & pyrophosphoric acid\\
+\ch{(HPO3)_n} & metaphosphoric acid; polymeric & \ch{Ca3P2} & calcium phosphide\\
+\ch{Ca3N2} & calcium nitride & \ch{Na3As} & sodium arsenide\\
+\ch{Zn3Sb2} & zinc antimonide & \ch{Mg3Bi2} & magnesium bismuthide\\
+\ch{BiF5} & only well-characterised Bi(V) compound & \ch{PF6^-} & hexafluorophosphate; $sp^3d^2$\\
+\ch{[Cu(NH3)4]^{2+}} & deep-blue complex & \ch{[Ag(NH3)2]Cl} & diamminesilver(I) chloride\\
+\end{tabularx}
+\end{tcolorbox}}
+
+
+
+\vspace{1.2mm}
+\begin{plainbox}{cTeal}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cTeal}COLOURS, SMELLS \& LAB TESTS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}one-line observations asked directly in JEE Main}
+
+\vspace{0.5mm}
+{\fontsize{6.75}{7.95}\selectfont
+\begin{multicols}{2}
+\begin{itemize}
+\item \ch{N2O3}: \kw{blue} solid; \ch{NO2}: \kw{brown} gas; \ch{N2O}, \ch{NO}, \ch{N2O4}, \ch{N2O5}: colourless.
+\item \ch{NH3}: pungent smell; turns moist red litmus blue.
+\item \ch{PH3}: \kw{rotten fish} smell; burns to \ch{P4O10} + \ch{H2O}.
+\item White P: waxy, \kw{glows in the dark}, gives fumes of \ch{P4O10} in air.
+\item \kw{Brown ring}: dilute \ch{FeSO4} + conc.\ \ch{H2SO4} at the interface $\Rightarrow$ \ch{NO3^-}.
+\item \kw{Brown fumes} on adding Cu to dilute \ch{HNO3}: \ch{NO} oxidised to \ch{NO2} in air.
+\item \ch{HNO3} turns yellow on standing (decomposes to \ch{NO2}).
+\item \ch{NH4^+} + \ch{NaOH} $\Rightarrow$ \ch{NH3} gas (pungent), test for ammonium salts.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}RAPID-FIRE RECALL}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}cover the right side and answer aloud}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.05}\selectfont
+\begin{multicols}{3}
+\begin{itemize}
+\item \ch{N2}: 78\% of air; \ch{N#N} 941.4 kJ\,mol$^{-1}$.
+\item \ch{NH3}: pyramidal, H-bonded, weak base.
+\item \ch{HNO3}: 68\% lab grade, strong oxidiser.
+\item \ch{N2O}, \ch{NO}: neutral; other N oxides acidic.
+\item \ch{NO2}: brown, paramagnetic, dimerises.
+\item Brown ring test: \ch{NO3^-}.
+\item White P: \ch{P4}, 60$^\circ$, \ch{CS2}-soluble.
+\item Red P: white P at 573 K.
+\item \ch{PH3}: rotten fish, weak base.
+\item \ch{PCl3}: pyramidal; \ch{PCl5}: trigonal bipyramidal.
+\item \ch{H3PO2}/\ch{H3PO3}/\ch{H3PO4}: 1/2/3 basic.
+\item P--H bonds $\Rightarrow$ reducing.
+\item Only \ch{BiF5} is a well-characterised Bi(V) compound.
+\item Only \ch{NF3} is a stable N trihalide.
+\item Haber: 200 atm, 700 K, Fe$_2$O$_3$.
+\item Ostwald: Pt/Rh, 500 K, 9 bar.
+\item Al, Cr, Fe passivated by conc.\ \ch{HNO3}.
+\item Catenation: N weaker than P.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\end{document}

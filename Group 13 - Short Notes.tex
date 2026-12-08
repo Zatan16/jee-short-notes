@@ -1,0 +1,815 @@
+% ======================================================================
+%  GROUP 13 - THE BORON FAMILY   |   JEE Main short notes from NCERT
+%  Source of truth: NCERT Chemistry Class XI, Part 2, Unit 11 (2020-21)
+%  Compile:  lualatex "Group 13 - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+
+\usepackage[a4paper,left=9mm,right=9mm,top=13mm,bottom=9mm,headsep=2.5mm,footskip=4mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Scale=0.90]
+\setsansfont{Noto Sans}[Scale=0.90]
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{array,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% ---------------------------------------------------------------- palette
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{navy}{HTML}{12304A}
+\definecolor{cGreen}{HTML}{2E7D4F}
+\definecolor{cBlue}{HTML}{1F5FA8}
+\definecolor{cOrange}{HTML}{C2410C}
+\definecolor{cPurple}{HTML}{6D28A8}
+\definecolor{cTeal}{HTML}{0F766E}
+\definecolor{cRed}{HTML}{B3261E}
+\definecolor{cGrey}{HTML}{4B5563}
+\definecolor{ncgreen}{HTML}{256B45}
+\definecolor{valblue}{HTML}{0B4A8F}
+\definecolor{ptA}{HTML}{1F5FA8}
+\definecolor{ptB}{HTML}{B3261E}
+\definecolor{rxncol}{HTML}{8A3B12}
+
+% ---------------------------------------------------------------- text
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55mm}
+\RaggedRight
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{leftmargin=2.6mm,itemsep=0.35mm,topsep=0.5mm,parsep=0mm,partopsep=0mm,label=\textcolor{muted}{\scriptsize$\blacktriangleright$}}
+\setlist[enumerate]{leftmargin=3.2mm,itemsep=0.3mm,topsep=0.4mm,parsep=0mm,partopsep=0mm}
+
+\newcommand{\ch}[1]{\ensuremath{\ce{#1}}}
+\newcommand{\rx}[1]{\par\vspace{0.15mm}\noindent{\color{rxncol}\ch{#1}}\par}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\val}[1]{{\bfseries\color{valblue}#1}}
+\newcommand{\nq}[1]{{\itshape\color{ncgreen}#1}}
+\newcommand{\noteunit}[1]{{\fontsize{6.2}{7}\selectfont\color{muted}#1}}
+\newcommand{\sub}[1]{\par\vspace{0.7mm}{\fontsize{7.3}{8.6}\selectfont\bfseries\color{ink}#1}\par}
+\newcommand{\sechead}[3]{%
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0.7mm,boxrule=0pt,
+  left=2.2mm,right=2.2mm,top=0.7mm,bottom=0.8mm,before skip=0mm,after skip=1.8mm]
+{\color{white}\bfseries\fontsize{8.4}{9.6}\selectfont #1\enspace\textperiodcentered\enspace #2}\hfill
+{\color{white!70}\fontsize{6.3}{7}\selectfont #3}
+\end{tcolorbox}}
+
+% ---------------------------------------------------------------- boxes
+\newtcolorbox{note}[2]{enhanced,
+  colback=white,colframe=#2,boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.7mm,right=1.4mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont,
+  title={#1},fonttitle=\bfseries\fontsize{7.7}{9}\selectfont,
+  colbacktitle=#2,coltitle=white,
+  toptitle=0.45mm,bottomtitle=0.6mm,titlerule=0pt}
+
+\newtcolorbox{plainbox}[1]{enhanced,
+  colback=#1!4,colframe=#1,boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.8mm,right=1.6mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont}
+
+% ---------------------------------------------------------------- header
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{7}{8}\selectfont\bfseries\color{navy}GROUP 13 \textperiodcentered\ THE BORON FAMILY}
+\fancyhead[R]{\fontsize{7}{8}\selectfont\color{muted}JEE Main revision \textperiodcentered\ NCERT Class XI, Unit 11}
+\fancyfoot[C]{\fontsize{6.6}{7}\selectfont\color{muted}\thepage\ / \pageref{LastPage}}
+
+\tikzset{
+  ax/.style={draw=gray!55,line width=0.25pt},
+  tl/.style={line width=0.9pt,line cap=round,line join=round},
+}
+
+\begin{document}
+
+% ======================================================================
+%  TITLE
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0mm,boxrule=0pt,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm]
+{\color{white}\fontsize{20}{22}\selectfont\bfseries Group 13}\hspace{2.5mm}%
+{\color{white!85}\fontsize{12}{14}\selectfont The Boron Family}\hfill
+{\color{white!75}\fontsize{6.6}{8}\selectfont\bfseries SHORT NOTES \textperiodcentered\ JEE MAIN\\[0.3mm]
+NCERT Unit 11 \S11.1--11.4 \textperiodcentered\ everything here is examinable}
+\end{tcolorbox}
+\vspace{-0.4mm}
+{\fontsize{6.6}{7.6}\selectfont\color{muted}\textbf{B} \textperiodcentered\ \textbf{Al} \textperiodcentered\ \textbf{Ga} \textperiodcentered\ \textbf{In} \textperiodcentered\ \textbf{Tl}\quad$\vert$\quad
+configuration \ch{ns^2np^1} \quad$\vert$\quad group oxidation state \textbf{+3}\quad$\vert$\quad
+\textit{graphs show shape only --- never to scale; numbers are in the table}}
+
+\vspace{1.2mm}
+
+% ======================================================================
+%  p-BLOCK FRAME
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}THE p-BLOCK, IN ONE BOX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}chapter frame \textperiodcentered\ JEE “general introduction”}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.1}\selectfont
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Six groups, 13--18; the last electron enters an \ch{np} orbital. Valence configuration \ch{ns^2np^{1-6}} (He: \ch{1s^2}).
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Maximum oxidation state} = number of valence electrons = group number $-$ 10; other states differ by 2 (\kw{inert pair}).\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} Non-metals and metalloids occur \emph{only} in the p-block; metallic character increases down a group.
+&
+\textcolor{cGrey}{$\blacktriangleright$} First member anomaly: small size, no d orbitals $\Rightarrow$ maximum covalence 4, strong p$\pi$--p$\pi$ bonds; B forms no \ch{B^{3+}}.\\
+\end{tabularx}}
+\end{plainbox}
+
+% ======================================================================
+%  TREND STRIP
+% ======================================================================
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}TRENDS AT A GLANCE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}points labelled with the element; red dot = the anomaly to quote in an answer}
+
+\vspace{0.6mm}
+\begin{center}
+% ---- row 1 ------------------------------------------------------------
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,8.0)--(2,7.2)--(3,10.7)--(4,11);
+\foreach \x/\y in {0/2,1/8.0,3/10.7,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (2,7.2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=ptB,below=0.4mm] at (2,7.2) {135};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {r (atomic)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {Ga $<$ Al};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,6.4)--(2,7.6)--(3,9.7)--(4,11);
+\foreach \x/\y in {0/2,1/6.4,2/7.6,3/9.7,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {r (M$^{3+}$)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {B has no M$^{+}$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,2.7)--(2,2.9)--(3,2)--(4,3.2);
+\foreach \x/\y in {0/11,1/2.7,2/2.9,3/2,4/3.2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (1,2.7) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_1$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {dip at Al};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,2)--(2,4.3)--(3,2.1)--(4,4.2);
+\foreach \x/\y in {0/11,1/2,2/4.3,3/2.1,4/4.2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_2$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {same zig-zag};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,2)--(2,4.1)--(3,2.1)--(4,3.9);
+\foreach \x/\y in {0/11,1/2,2/4.1,3/2.1,4/3.9} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_3$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {same zig-zag};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,2)--(2,3.8)--(3,5.6)--(4,7.4);
+\foreach \x/\y in {0/11,1/2,2/3.8,3/5.6,4/7.4} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (1,2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {EN};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {dips at Al, then $\uparrow$};
+\end{tikzpicture}
+
+\vspace{1.0mm}
+% ---- row 2 ------------------------------------------------------------
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,2.4)--(2,5.3)--(3,6.6)--(4,11);
+\foreach \x/\y in {0/2,1/2.4,2/5.3,3/6.6,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {$\rho$ (density)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {always $\uparrow$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,4.6)--(2,2)--(3,2.4)--(4,2.8);
+\foreach \x/\y in {0/11,1/4.6,3/2.4,4/2.8} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (2,2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=ptB,below=0.5mm] at (2,2) {303 K};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {m.p.};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {Ga: liquid in summer};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,6.8)--(2,6.5)--(3,4.9)--(4,2);
+\foreach \x/\y in {0/11,1/6.8,2/6.5,3/4.9,4/2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {b.p.};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {falls throughout};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (1,2)--(2,5.8)--(3,6.4)--(4,11);
+\foreach \x/\y in {1/2,2/5.8,3/6.4,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (4,11) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {E$^\circ$(M$^{3+}$/M)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {Tl$^{3+}$ = oxidant};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (1,11)--(2,3.0)--(3,5.6)--(4,4.8);
+\foreach \x/\y in {1/11,2/3.0,3/5.6,4/4.8} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/B,1/Al,2/Ga,3/In,4/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {E$^\circ$(M$^{+}$/M)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {Ga: acid / alkali};
+\end{tikzpicture}
+\end{center}
+\end{plainbox}
+
+% ======================================================================
+%  DATA TABLE
+% ======================================================================
+\vspace{1.0mm}
+{\fontsize{6.9}{8.0}\selectfont\bfseries\color{navy}TABLE 11.2 (NCERT, condensed) \textperiodcentered{} atomic \& physical data}
+\vspace{0.6mm}
+
+{\fontsize{6.35}{7.35}\selectfont
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\dimexpr\linewidth-1.6mm\relax}{@{}>{\raggedright\arraybackslash}p{0.085\linewidth}*{12}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries Element & \cellcolor{navy}\color{white}\bfseries r/pm & \cellcolor{navy}\color{white}\bfseries r(M$^{3+}$) & \cellcolor{navy}\color{white}\bfseries r(M$^{+}$) & \cellcolor{navy}\color{white}\bfseries IE$_1$ & \cellcolor{navy}\color{white}\bfseries IE$_2$ & \cellcolor{navy}\color{white}\bfseries IE$_3$ & \cellcolor{navy}\color{white}\bfseries EN & \cellcolor{navy}\color{white}\bfseries $\rho$/g\,cm$^{-3}$ & \cellcolor{navy}\color{white}\bfseries m.p./K & \cellcolor{navy}\color{white}\bfseries b.p./K & \cellcolor{navy}\color{white}\bfseries E$^\circ$(M$^{3+}$/M) & \cellcolor{navy}\color{white}\bfseries E$^\circ$(M$^{+}$/M)\\
+\rowcolor{gray!9}\textbf{B} & 88 & 27 & -- & 801 & 2427 & 3659 & 2.0 & 2.35 & 2453 & 3923 & -- & --\\
+\textbf{Al} & 143 & 53.5 & -- & 577 & 1816 & 2744 & 1.5 & 2.70 & 933 & 2740 & $-1.66$ & $+0.55$\\
+\rowcolor{gray!9}\textbf{Ga} & 135 & 62.0 & 120 & 579 & 1979 & 2962 & 1.6 & 5.90 & 303 & 2676 & $-0.56$ & $-0.79^{\dagger}$\\
+\textbf{In} & 167 & 80.0 & 140 & 558 & 1820 & 2704 & 1.7 & 7.31 & 430 & 2353 & $-0.34$ & $-0.18$\\
+\rowcolor{gray!9}\textbf{Tl} & 170 & 88.5 & 150 & 589 & 1971 & 2877 & 1.8 & 11.85 & 576 & 1730 & $+1.26$ & $-0.34$\\
+\end{tabularx}}
+\vspace{0.3mm}
+\noteunit{IE in kJ\,mol$^{-1}$, E$^\circ$ in V. $^{\dagger}$Ga$^{+}$/Ga: $-0.79$ V (acid), $-1.39$ V (alkali). $r$ = metallic radius; ionic radii at CN 6.}
+
+\vspace{1.4mm}
+
+% ======================================================================
+%  PAGE 1 : OCCURRENCE, CONFIGURATION, TRENDS
+% ======================================================================
+\begin{multicols}{2}
+
+\begin{note}{OCCURRENCE \& MINERALS}{cGreen}
+\textbf{B} is a typical non-metal; \textbf{Al} is a metal but chemically similar to B; \textbf{Ga, In, Tl} are almost exclusively metallic.
+
+\sub{Boron}
+\begin{itemize}
+\item Fairly rare: \nq{“less than 0.0001\% by mass”} of the earth's crust.
+\item Minerals: orthoboric acid \ch{H3BO3}, borax \ch{Na2B4O7*10H2O}, kernite \ch{Na2B4O7*4H2O}.
+\item In India: borax at \kw{Puga Valley (Ladakh)} and \kw{Sambhar Lake (Rajasthan)}.
+\item Isotopes: \ch{^{10}B} (19\%) and \ch{^{11}B} (81\%); \ch{^{10}B} absorbs neutrons.
+\end{itemize}
+
+\sub{Aluminium}
+\begin{itemize}
+\item Most abundant \kw{metal}; third most abundant element (8.3\% by mass) after O (45.5\%) and Si (27.7\%).
+\item Ores: \kw{bauxite} \ch{Al2O3*2H2O}, \kw{cryolite} \ch{Na3AlF6}; in India as mica (MP, Karnataka, Odisha, J\&K).
+\end{itemize}
+\sub{The rest}
+Ga, In, Tl are scarce. Nh ($Z=113$) is synthetic, $t_{1/2}\approx20$ s --- chemistry not established.
+\end{note}
+
+\begin{note}{ELECTRONIC CONFIGURATION}{cGreen}
+{\fontsize{6.7}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\cellcolor{navy}\color{white}\bfseries Element & \cellcolor{navy}\color{white}\bfseries Outer configuration (core in brackets)\\
+\rowcolor{gray!9}\textbf{B} & [He] 2s\textsuperscript{2} 2p\textsuperscript{1}\\
+\textbf{Al} & [Ne] 3s\textsuperscript{2} 3p\textsuperscript{1}\\
+\rowcolor{gray!9}\textbf{Ga} & [Ar] 3d\textsuperscript{10} 4s\textsuperscript{2} 4p\textsuperscript{1}\\
+\textbf{In} & [Kr] 4d\textsuperscript{10} 5s\textsuperscript{2} 5p\textsuperscript{1}\\
+\rowcolor{gray!9}\textbf{Tl} & [Xe] 4f\textsuperscript{14} 5d\textsuperscript{10} 6s\textsuperscript{2} 6p\textsuperscript{1}\\
+\end{tabularx}}
+
+\vspace{0.8mm}
+\begin{itemize}
+\item General: \ch{ns^2np^1}. Core differs: B, Al = noble gas; Ga, In = noble gas + \ch{d^{10}}; Tl = + \ch{4f^{14}} + \ch{5d^{10}}.
+\item \nq{“In p-block elements the last electron enters the outermost p orbital.”}
+\item B is a 2nd-period element: only 2s, 2p available (4 orbitals) $\Rightarrow$ \kw{maximum covalence 4}. Al onwards have vacant 3d $\Rightarrow$ covalence up to \kw{6} (\ch{[AlF6]^3-} exists, \ch{[BF6]^3-} does not).
+\item This d-orbital availability + bigger size is the root of most B-vs-Al differences.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+\begin{note}{ATOMIC RADIUS}{cBlue}
+Radii/pm: B \val{88} $\rightarrow$ Al \val{143} $\rightarrow$ Ga \val{135} $\rightarrow$ In \val{167} $\rightarrow$ Tl \val{170}.
+
+\begin{itemize}
+\item Down a group one shell is added, so radius should increase --- \kw{but Ga $<$ Al}.
+\item Reason (NCERT): \nq{“the presence of additional 10 d-electrons offer only poor screening effect for the outer electrons from the increased nuclear charge in gallium.”} Hence \ch{Z_{eff}} rises and the shell contracts.
+\item Ionic radii: \ch{M^{3+}} = 27, 53.5, 62, 80, 88.5 pm (B$\to$Tl) --- monotonic increase; \ch{M^+} = 120 (Ga), 140 (In), 150 (Tl); B and Al form no stable \ch{M^+}.
+\item Size order that decides chemistry: \kw{B} $\ll$ \kw{Al} $<$ \kw{Ga} $<$ \kw{In} $<$ \kw{Tl}.
+\end{itemize}
+\end{note}
+
+\begin{note}{IONISATION ENTHALPY}{cBlue}
+$\Delta_iH_1$ falls B$\to$Al (size increases), then \kw{rises} Al$\to$Ga and In$\to$Tl: d/f electrons screen poorly, so nuclear charge wins.
+
+\begin{itemize}
+\item Always $\Delta_iH_1<\Delta_iH_2<\Delta_iH_3$; the \kw{sum} of the first three is very high for every member.
+\item B: sum is highest (small size) $\Rightarrow$ no \ch{B^{3+}}, only covalent compounds. Al: sum drops sharply $\Rightarrow$ \ch{Al^{3+}} forms; Al is highly electropositive.
+\item Same zig-zag at every stage (see graphs): B high, Al low, Ga up, In down, Tl up.
+\end{itemize}
+\end{note}
+
+\begin{note}{ELECTRONEGATIVITY}{cBlue}
+B \val{2.0} $\rightarrow$ Al \val{1.5} $\rightarrow$ Ga \val{1.6} $\rightarrow$ In \val{1.7} $\rightarrow$ Tl \val{1.8}.
+
+\nq{“Down the group, electronegativity first decreases from B to Al and then increases marginally \dots because of the discrepancies in atomic size of the elements.”}
+$\Rightarrow$ B is the most non-metallic; Tl the most metallic ($\approx$ basic \ch{Tl2O3}).
+\end{note}
+
+\begin{note}{PHYSICAL PROPERTIES}{cBlue}
+\begin{itemize}
+\item \kw{Boron}: non-metal; extremely hard, black solid; many allotropes; \kw{very strong crystalline lattice} $\Rightarrow$ unusually high m.p. (2453 K).
+\item \kw{Rest}: soft metals, low m.p., high electrical conductivity.
+\item \kw{Gallium}: m.p. \val{303 K} --- \nq{“could exist in liquid state during summer”}; b.p. \val{2676 K} --- used in high-temperature thermometers.
+\item Density increases down the group: 2.35 $\to$ 11.85 g cm$^{-3}$.
+\item \ch{E^\circ}: Al ($-1.66$ V) is the most electropositive; \ch{Tl^{3+}} ($+1.26$ V) is a strong oxidant.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\newpage
+\newpage
+
+\sechead{02}{CHEMICAL PROPERTIES}{inert pair \textperiodcentered\ Lewis acids \textperiodcentered\ hydrolysis \textperiodcentered\ air \textperiodcentered\ acids/alkali \textperiodcentered\ halogens}
+
+\begin{multicols}{2}
+
+\begin{note}{OXIDATION STATES \& THE INERT PAIR}{cOrange}
+Group oxidation state = \val{+3} (all three valence electrons used). Ga, In, Tl also show \val{+1}.
+
+\begin{itemize}
+\item Down the group: stability of \textbf{+3} $\downarrow$, of \textbf{+1} $\uparrow$ \; $\Rightarrow$ \; \kw{Al $<$ Ga $<$ In $<$ Tl} (for +1 stability).
+\item \nq{“In thallium +1 oxidation state is predominant, whereas the +3 oxidation state is highly oxidising in character.”}
+\item \textbf{+1} compounds are \kw{more ionic} than the \textbf{+3} compounds.
+\item Cause: poor shielding by intervening d/f electrons $\Rightarrow$ high \ch{Z_{eff}} holds the \ch{ns^2} pair tightly (\kw{inert pair effect}) $\Rightarrow$ only the p electron takes part in bonding.
+\end{itemize}
+
+\sub{The E$^\circ$ argument (NCERT 11.1)}
+\ch{E^\circ(Al^{3+}/Al) = -1.66 V} $\Rightarrow$ Al readily forms \ch{Al^{3+}(aq)}: Al is \kw{more electropositive} than Tl.\\
+\ch{E^\circ(Tl^{3+}/Tl) = +1.26 V} $\Rightarrow$ \ch{Tl^{3+}} is \kw{unstable in solution} and a powerful \kw{oxidising agent}; \ch{Tl^+} is the stable ion.
+
+\sub{Boron is different}
+\ch{\Sigma IE_{1-3}} is very high (small size) $\Rightarrow$ \kw{no \ch{B^{3+}}}; boron forms \kw{covalent} compounds only.
+\end{note}
+
+\begin{note}{ELECTRON-DEFICIENT LEWIS ACIDS}{cOrange}
+In the +3 state M has only \kw{6 electrons} around it (e.g. \ch{BF3}) $\Rightarrow$ accepts a lone pair $\Rightarrow$ \kw{Lewis acid}. Acidity \kw{decreases as size increases} down the group.
+
+\sub{Adducts}
+\rx{BCl3 + NH3 -> BCl3*NH3}
+B: \ch{sp^2} planar $\rightarrow$ \ch{sp^3} tetrahedral. \ch{BF3} behaves the same:
+\rx{BF3 + NH3 -> F3B*NH3}
+
+\sub{AlCl$_3$ dimerises}
+\ch{AlCl3} is electron deficient, so two molecules share electrons through \kw{two 3c--4e halogen bridges}:
+\rx{2AlCl3 -> Al2Cl6}
+Each Al completes its octet; \kw{terminal Al--Cl $<$ bridged Al--Cl} (bridged bond is longer/weaker).
+
+\sub{White fumes}
+Anhydrous \ch{AlCl3} \nq{“is partially hydrolysed with atmospheric moisture to liberate HCl gas”} $\Rightarrow$ white fumes (NCERT 11.2). \kw{Anhydrous AlCl$_3$ = covalent; moist = ionic}.
+\end{note}
+
+\begin{note}{HYDROLYSIS OF TRIHALIDES}{cOrange}
+All trivalent halides are \kw{covalent} and are \kw{hydrolysed by water} (BCl$_3$, AlCl$_3$, \dots).
+
+\begin{itemize}
+\item Hydrolysis gives the tetrahedral \ch{[M(OH)4]^-} ion; M is \ch{sp^3}.
+\item In \kw{acidified} aqueous solution aluminium gives octahedral \ch{[Al(H2O)6]^3+}; here the 3d orbitals of Al are used, so Al is \ch{sp^3d^2}.
+\item B cannot expand beyond 4 (no d orbitals), but \ch{[BF4]^-} (\ch{sp^3}) is fine.
+\end{itemize}
+
+\rx{AlCl3 + H2O -> [Al(H2O)6]^3+}
+\rx{MCl3 + H2O -> [M(OH)4]^-}
+
+\sub{Why BCl$_3$ fumes but CCl$_4$ does not}
+C has no d orbitals and no low-lying empty orbital: \ch{CCl4} is kinetically inert to water (NCERT 11.4).
+\end{note}
+
+\begin{note}{REACTIVITY TOWARDS AIR}{cOrange}
+\begin{itemize}
+\item \kw{Boron}: unreactive in the crystalline form.
+\item \kw{Aluminium}: forms a \nq{“very thin oxide layer on the surface which protects the metal from further attack”}.
+\item Amorphous B and Al, on heating:
+\end{itemize}
+\rx{2E + 3O2 ->[\Delta] 2E2O3}
+\rx{2E + N2 ->[\Delta] 2EN}
+\sub{Nature of oxides}
+\ch{B2O3} \kw{acidic} $\cdot$ \ch{Al2O3}, \ch{Ga2O3} \kw{amphoteric} $\cdot$ \ch{In2O3}, \ch{Tl2O3} \kw{basic}.
+
+Acidic \ch{B2O3} + basic metal oxide $\rightarrow$ metal borate:
+\rx{B2O3 + M2O -> 2MBO2}
+Borate ion = \ch{BO2^-}.
+\end{note}
+
+\begin{note}{REACTIVITY TOWARDS ACIDS \& ALKALIES}{cOrange}
+\begin{itemize}
+\item \kw{Boron}: \nq{“does not react with acids and alkalies even at moderate temperature”}.
+\item \kw{Aluminium}: dissolves in mineral acids \emph{and} aqueous alkali $\Rightarrow$ \kw{amphoteric}.
+\end{itemize}
+\rx{2Al + 6HCl -> 2Al^{3+} + 6Cl^- + 3H2}
+\rx{2Al + 2NaOH + 6H2O -> 2Na[Al(OH)4] + 3H2}
+\ch{Na[Al(OH)4]} = sodium tetrahydroxoaluminate(III).
+
+\kw{Conc. \ch{HNO3}} renders Al \kw{passive} (protective oxide) $\Rightarrow$ Al containers can store it. NaOH + Al is used to open blocked drains.
+\end{note}
+
+\begin{note}{REACTIVITY TOWARDS HALOGENS}{cOrange}
+\rx{2E + 3X2 -> 2EX3}
+(X = F, Cl, Br, I). \kw{TlI$_3$ does not exist}: \ch{Tl^{3+}} is too oxidising and oxidises \ch{I^-}.
+
+\begin{itemize}
+\item Trihalides are covalent $\rightarrow$ hydrolysed; \ch{AlCl3} dimerises.
+\item \ch{BF3}: colourless gas, planar \ch{sp^2}, empty 2p orbital, \kw{strong Lewis acid}, catalyst.
+\item B--F bond: \val{130 pm} in \ch{BF3} but \val{143 pm} in \ch{BF4^-} --- p$\pi$--p$\pi$ back bonding shortens the bond in \ch{BF3} (NCERT 11.14).
+\end{itemize}
+\end{note}
+
+\begin{note}{WHY BORON IS ANOMALOUS}{cRed}
+Small size + high IE + \kw{no d orbitals}:
+\begin{itemize}
+\item \kw{Maximum covalence 4} $\Rightarrow$ \ch{[BF4]^-} exists but \ch{[BF6]^3-} does not (NCERT 11.3).
+\item Cannot form \ch{B^{3+}}; all compounds covalent.
+\item \ch{BCl3} is \kw{monomeric} and a \kw{stronger} Lewis acid than \ch{AlCl3} (which dimerises).
+\item \ch{B2O3} is acidic, while \ch{Al2O3} is amphoteric.
+\end{itemize}
+\end{note}
+
+\begin{note}{SHAPES \& HYBRIDISATION}{cOrange}
+{\fontsize{6.75}{8.0}\selectfont
+\begin{tabularx}{\linewidth}{@{}lX>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\cellcolor{cOrange}\color{white}\bfseries Species & \cellcolor{cOrange}\color{white}\bfseries Shape & \cellcolor{cOrange}\color{white}\bfseries Hybridisation\\
+\rowcolor{gray!9}\ch{BF3} & trigonal planar (120$^\circ$) & \ch{sp^2} (empty 2p)\\
+\ch{BF4^-} & tetrahedral & \ch{sp^3}\\
+\rowcolor{gray!9}\ch{BCl3*NH3} & tetrahedral at B & \ch{sp^2 -> sp^3}\\
+\ch{BH4^-} & tetrahedral & \ch{sp^3}\\
+\rowcolor{gray!9}\ch{B2H6} & 2 B + 4 terminal H coplanar; 2 bridging H above/below & \ch{sp^3} (each B)\\
+\ch{B(OH)3} & planar \ch{BO3} units, H-bonded layers & \ch{sp^2}\\
+\rowcolor{gray!9}\ch{AlCl3} & trigonal planar (monomer) & \ch{sp^2}\\
+\ch{Al2Cl6} & two edge-sharing tetrahedra & \ch{sp^3} (each Al)\\
+\rowcolor{gray!9}\ch{[Al(OH)4]^-} & tetrahedral & \ch{sp^3}\\
+\ch{[Al(H2O)6]^3+}, \ch{[AlF6]^3-} & octahedral & \ch{sp^3d^2}\\
+\end{tabularx}}
+\end{note}
+
+\begin{note}{REACTION BANK --- GROUP 13}{cOrange}
+\sub{Air / nitrogen}
+\rx{2E + 3O2 ->[\Delta] 2E2O3}
+\rx{2E + N2 ->[\Delta] 2EN}
+\sub{Acid / alkali (Al only)}
+\rx{2Al + 6HCl -> 2Al^{3+} + 6Cl^- + 3H2}
+\rx{2Al + 2NaOH + 6H2O -> 2Na[Al(OH)4] + 3H2}
+\sub{Halogens}
+\rx{2E + 3X2 -> 2EX3}
+\sub{Oxides}
+\rx{B2O3 + M2O -> 2MBO2}
+\sub{Hydrolysis \& adducts}
+\rx{MCl3 + H2O -> [M(OH)4]^-}
+\rx{AlCl3 + H2O -> [Al(H2O)6]^3+}
+\rx{AlCl3 + NH3 -> Cl3Al*NH3}
+\rx{BF3 + NH3 -> F3B*NH3}
+\sub{Dimerisation}
+\rx{2AlCl3 <=> Al2Cl6}
+\end{note}
+
+\begin{note}{TRAPS \& ONE-LINERS}{cRed}
+\begin{enumerate}[label=\textbf{\color{cRed}\arabic*.},leftmargin=4.2mm]
+\item \ch{BCl3} hydrolyses, \ch{CCl4} does not --- C has no d orbitals (NCERT 11.4).
+\item \ch{BCl3}: three polar B--Cl bonds, yet \kw{zero dipole moment} (planar, symmetric).
+\item B--F is shorter in \ch{BF3} (130 pm) than in \ch{BF4^-} (143 pm) --- p$\pi$--p$\pi$ back bonding.
+\item Boric acid is \kw{not protonic}; it accepts \ch{OH^-} (Lewis acid).
+\item \ch{TlI3} does not exist: \ch{Tl^{3+}} oxidises \ch{I^-}.
+\item Ga: \kw{lowest m.p.} (303 K) but \kw{high b.p.} (2676 K).
+\item \textbf{+1} compounds are more ionic, \textbf{+3} more covalent; in Tl, \ch{Tl^+} dominates.
+\item Conc. \ch{HNO3} passivates Al; do not keep acidic food in Al utensils.
+\item \ch{^{10}B} absorbs neutrons $\Rightarrow$ control rods, radiation shields.
+\item Borax is written with 10 \ch{H2O} but the true formula has 8 \ch{H2O}.
+\item Borax bead test: \ch{CoO} gives a \kw{blue} bead of \ch{Co(BO2)2}.
+\item Anhydrous \ch{AlCl3} is covalent and dimeric; hydrated \ch{AlCl3} is ionic.
+\end{enumerate}
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+\sechead{03}{IMPORTANT COMPOUNDS OF BORON}{borax \textperiodcentered\ boric acid \textperiodcentered\ diborane \textperiodcentered\ borazine \textperiodcentered\ BF$_3$}
+
+\begin{multicols}{2}
+
+\begin{note}{BORAX}{cPurple}
+\ch{Na2B4O7*10H2O} --- white crystalline solid, the most important boron compound; its anion is \kw{tetranuclear}.
+
+\sub{True constitution (JEE favourite)}
+\ch{Na2[B4O5(OH)4]*8H2O}: the anion \ch{[B4O5(OH)4]^2-} contains \kw{2 BO$_4$ tetrahedra + 2 BO$_3$ triangles}. Of the 10 H$_2$O in the old formula, \kw{2 are built into the anion} as OH groups $\Rightarrow$ only \kw{8 H$_2$O} are water of crystallisation.
+
+\sub{Alkaline solution}
+\rx{Na2B4O7 + 7H2O -> 2NaOH + 4H3BO3}
+
+\sub{On heating}
+\rx{Na2B4O7*10H2O ->[\Delta] Na2B4O7 ->[\Delta] 2NaBO2 + B2O3}
+It first \kw{swells} (water lost), then melts to a transparent liquid; on cooling it gives a glassy \kw{borax bead}.
+
+\sub{Borax bead test}
+Transition-metal metaborates are coloured, so borax identifies them:
+\rx{CoO + B2O3 -> Co(BO2)2}
+\kw{blue} bead with cobalt oxide.
+
+\sub{Uses}
+Flux for soldering; glazed earthenware; heat-resistant glass (Pyrex), glass wool, fibreglass; medicinal soaps.
+\end{note}
+
+\begin{note}{ORTHOBORIC ACID, \ch{H3BO3}}{cPurple}
+White crystalline solid, \kw{soapy touch}; sparingly soluble in cold water, \kw{highly soluble in hot water}.
+
+\sub{Preparation}
+\rx{Na2B4O7 + 2HCl + 5H2O -> 2NaCl + 4B(OH)3}
+Also formed by hydrolysis of boron halides and hydrides.
+
+\sub{It is a weak acid --- but not a protonic acid}
+\rx{B(OH)3 + 2H2O <=> [B(OH)4]^- + H3O^+}
+\nq{"It is not a protonic acid but acts as a Lewis acid by accepting electrons from a hydroxyl ion."} So \ch{H3BO3} accepts \ch{OH^-}; \kw{monobasic}.
+
+\sub{Structure}
+Planar \ch{BO3} units are joined by \kw{intermolecular hydrogen bonds} into layers (hence the soapy feel; layers slide).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+\foreach \y in {0,0.95,1.9} {
+  \draw[gray!35,line width=0.3pt] (-2.3,\y)--(2.3,\y);
+  \foreach \x in {-1.7,-0.85,0,0.85,1.7} {
+    \draw[cPurple,line width=0.45pt] (\x,\y)--++(0.15,0.28)--++(0.15,-0.28)--cycle;
+  }
+}
+\foreach \x in {-1.7,-0.85,0,0.85,1.7} {
+  \draw[dashed,gray] (\x,0.28)--(\x,0.95);
+  \draw[dashed,gray] (\x,1.23)--(\x,1.9);
+}
+\node[font=\fontsize{5.5}{6}\selectfont,text=muted,right] at (2.35,0.95) {H-bonds};
+\end{tikzpicture}
+\end{center}
+{\fontsize{6.1}{7}\selectfont\color{muted}Schematic: planar \ch{BO3} sheets stacked by hydrogen bonds.}
+
+
+\sub{On heating}
+\rx{H3BO3 ->[370\,K] HBO2 ->[\Delta] B2O3}
+metaboric acid $\rightarrow$ boric oxide (boric anhydride).
+
+\sub{Uses}
+Mild \kw{antiseptic}; with borax for heat-resistant glass.
+\end{note}
+
+\begin{note}{BORAZINE, \ch{B3N3H6}}{cPurple}
+Six-membered ring with \kw{alternating B and N} atoms; each B carries H and each N carries H (B--H, N--H). Planar, aromatic, isoelectronic with benzene $\Rightarrow$ \nq{"inorganic benzene"}.
+
+Formed by heating the diborane--ammonia adduct:
+\rx{3[BH2(NH3)2]^+[BH4]^- ->[heat] 2B3N3H6 + 12H2}
+\end{note}
+
+\begin{note}{BORAX vs BORIC ACID}{cPurple}
+{\fontsize{6.7}{7.9}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}XX@{}}
+\cellcolor{cPurple}\color{white}\bfseries Property & \cellcolor{cPurple}\color{white}\bfseries Borax & \cellcolor{cPurple}\color{white}\bfseries Boric acid\\
+\rowcolor{gray!9}\bfseries Formula & \ch{Na2B4O7*10H2O} & \ch{H3BO3} = \ch{B(OH)3}\\
+\bfseries Units & \ch{[B4O5(OH)4]^2-}: 2 \ch{BO4} + 2 \ch{BO3} & planar \ch{BO3} layers, H-bonded\\
+\rowcolor{gray!9}\bfseries In water & \kw{alkaline} (gives NaOH) & \kw{weak acid} (gives \ch{H3O^+})\\
+\bfseries On heating & \ch{Na2B4O7 -> 2NaBO2 + B2O3} & \ch{HBO2 -> B2O3}\\
+\rowcolor{gray!9}\bfseries Signature & borax bead test (blue with CoO) & soapy touch; antiseptic\\
+\end{tabularx}}
+\end{note}
+
+\begin{note}{USES OF BORON \& ITS COMPOUNDS}{cGreen}
+\begin{itemize}
+\item Boron is extremely hard, refractory, of high m.p., low density and very low electrical conductivity.
+\item \kw{Boron fibres}: bullet-proof vests and light composite material for aircraft.
+\item \ch{^{10}B} absorbs neutrons $\Rightarrow$ metal borides used in nuclear industry as \kw{protective shields and control rods}.
+\item Borax and boric acid: manufacture of \kw{heat-resistant glasses} (Pyrex), glass wool and fibreglass.
+\item Borax: \kw{flux for soldering} metals, glazed coating on earthenware, constituent of medicinal soaps.
+\item Boric acid: mild \kw{antiseptic}.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+\begin{note}{DIBORANE, \ch{B2H6}}{cPurple}
+Simplest boron hydride; \kw{colourless, highly toxic gas}, b.p. 180 K.
+
+\sub{Preparation}
+\rx{4BF3 + 3LiAlH4 -> 2B2H6 + 3LiF + 3AlF3}
+(in diethyl ether)\\[0.3mm]
+\rx{2NaBH4 + I2 -> B2H6 + 2NaI + H2}
+\rx{2BF3 + 6NaH ->[450 K] B2H6 + 6NaF}
+(industrial scale)
+
+\sub{Properties}
+\begin{itemize}
+\item Catches fire \kw{spontaneously} in air:
+\rx{B2H6 + 3O2 -> B2O3 + 3H2O}
+\ch{\Delta_cH^\circ = -1976 kJ mol^{-1}} --- an enormous amount of energy.
+\item Readily hydrolysed:
+\rx{B2H6 + 6H2O -> 2B(OH)3 + 6H2}
+\item Cleaved by Lewis bases:
+\rx{B2H6 + 2NMe3 -> 2BH3*NMe3}
+\rx{B2H6 + 2CO -> 2BH3*CO}
+\end{itemize}
+
+\sub{With ammonia: borazine}
+\rx{3B2H6 + 6NH3 -> 3[BH2(NH3)2]^+[BH4]^-}
+\rx{->[heat] 2B3N3H6 + 12H2}
+\ch{B3N3H6} = \kw{borazine}, ring of alternating BH and NH groups --- \nq{"inorganic benzene"}.
+
+\sub{Structure --- 3c--2e bonds}
+\begin{center}
+\begin{tikzpicture}[scale=0.92,every node/.style={inner sep=0.5mm}]
+\node[font=\fontsize{8.5}{10}\selectfont\bfseries] (B1) at (-0.95,0) {B};
+\node[font=\fontsize{8.5}{10}\selectfont\bfseries] (B2) at (0.95,0) {B};
+\node[font=\fontsize{7.5}{8.5}\selectfont] (H1) at (-1.95,0.8) {H};
+\node[font=\fontsize{7.5}{8.5}\selectfont] (H2) at (-1.95,-0.8) {H};
+\node[font=\fontsize{7.5}{8.5}\selectfont] (H3) at (1.95,0.8) {H};
+\node[font=\fontsize{7.5}{8.5}\selectfont] (H4) at (1.95,-0.8) {H};
+\node[font=\fontsize{7.5}{8.5}\selectfont] (H5) at (0,0.95) {H};
+\node[font=\fontsize{7.5}{8.5}\selectfont] (H6) at (0,-0.95) {H};
+\draw[line width=0.6pt] (B1)--(H1); \draw[line width=0.6pt] (B1)--(H2);
+\draw[line width=0.6pt] (B2)--(H3); \draw[line width=0.6pt] (B2)--(H4);
+\draw[line width=0.6pt,dashed,cPurple] (B1)--(H5)--(B2);
+\draw[line width=0.6pt,dashed,cPurple] (B1)--(H6)--(B2);
+\node[font=\fontsize{6}{7}\selectfont,text=cPurple] at (0,0.42) {3c--2e};
+\node[font=\fontsize{6}{7}\selectfont,text=muted] at (-1.62,-0.02) {2c--2e};
+\end{tikzpicture}
+\end{center}
+The four terminal H and the two B atoms are \kw{coplanar}; the two bridging H lie \kw{above and below} this plane. Terminal B--H = normal \kw{2-centre--2-electron} bonds; each bridge is a \kw{3-centre--2-electron} (\nq{"banana"}) bond. Each B is \ch{sp^3}.
+
+\sub{Borohydrides}
+\ch{[BH4]^-} is tetrahedral. \rx{2MH + B2H6 -> 2M[BH4]} (M = Li, Na). \ch{LiBH4}, \ch{NaBH4} are \kw{reducing agents} in organic synthesis.
+\end{note}
+
+\begin{note}{BORON TRIFLUORIDE, \ch{BF3}}{cPurple}
+Colourless gas; \kw{trigonal planar}, \ch{sp^2}, with an \kw{empty 2p} orbital on B $\Rightarrow$ strong \kw{Lewis acid} and a useful \kw{catalyst}.
+
+\rx{BF3 + NH3 -> F3B*NH3}
+B goes \ch{sp^2 -> sp^3} (planar $\rightarrow$ tetrahedral).
+
+B--F bond length: \val{130 pm} in \ch{BF3}, \val{143 pm} in \ch{BF4^-}. The shortening is due to p$\pi$--p$\pi$ \kw{back bonding} from F to the empty 2p of B; in \ch{BF4^-} the bond is a plain single bond.
+\end{note}
+
+
+
+\end{multicols}
+
+\newpage
+
+\sechead{04}{USES, ALUMS, NUMBERS \& INDEX}{syllabus extras \textperiodcentered\ preparation \textperiodcentered\ self-check \textperiodcentered\ every compound and ion named in these notes}
+
+\begin{multicols}{2}
+
+\begin{note}{USES OF ALUMINIUM}{cTeal}
+Bright \kw{silvery-white} metal, high tensile strength, high electrical and thermal conductivity. On a weight-to-weight basis its conductivity is \kw{twice that of copper}.
+
+\begin{itemize}
+\item Alloys with Cu, Mn, Mg, Si, Zn.
+\item Given shapes of pipes, tubes, rods, wires, plates, foils.
+\item Uses: \kw{packing}, utensil making, construction, \kw{aeroplane and transport industry}, transmission cables.
+\item The thin \ch{Al2O3} film protects it, but strong acids/alkali (food, cleaners) attack it --- hence the advice not to keep food in Al utensils overnight.
+\end{itemize}
+\end{note}
+
+\begin{note}{ALUMNS (JEE syllabus; beyond NCERT ch. 11)}{cGrey}
+\kw{Alums} are double sulphates:
+{\centering M\textsubscript{2}SO\textsubscript{4} + M$'$\textsubscript{2}(SO\textsubscript{4})\textsubscript{3} + 24H\textsubscript{2}O $\rightarrow$ M\textsubscript{2}SO\textsubscript{4}\textperiodcentered M$'$\textsubscript{2}(SO\textsubscript{4})\textsubscript{3}\textperiodcentered 24H\textsubscript{2}O\par}
+Equivalently MM$'$(SO\textsubscript{4})\textsubscript{2}\textperiodcentered 12H\textsubscript{2}O, with \ch{M^+} = \ch{Na^+}, \ch{K^+}, \ch{NH4^+} and M$'$ = \ch{Al^{3+}}, \ch{Cr^{3+}}, \ch{Fe^{3+}}.
+
+\sub{Potash alum}
+K\textsubscript{2}SO\textsubscript{4}\textperiodcentered Al\textsubscript{2}(SO\textsubscript{4})\textsubscript{3}\textperiodcentered 24H\textsubscript{2}O = KAl(SO\textsubscript{4})\textsubscript{2}\textperiodcentered 12H\textsubscript{2}O. All alums are \kw{isomorphous} (same crystal shape).
+
+\sub{Uses}
+\kw{Mordant} in dyeing, purification of water, styptic and antiseptic.
+\end{note}
+
+\begin{note}{PREPARATION OF B AND Al (syllabus)}{cGrey}
+\sub{Boron}
+\rx{B2O3 + 3Mg ->[\Delta] 2B + 3MgO}
+(amorphous, impure)\\[0.3mm]
+\rx{2BCl3 + 3H2 ->[\Delta] 2B + 6HCl}
+(pure)
+
+\sub{Aluminium --- Hall--H\'eroult}
+Electrolysis of \ch{Al2O3} (from bauxite) dissolved in molten \kw{cryolite} \ch{Na3AlF6} + \ch{CaF2}. Cryolite \kw{lowers the melting point} of alumina and increases conductivity.
+\end{note}
+
+\columnbreak
+
+\begin{note}{NUMBERS TO REMEMBER}{cRed}
+{\fontsize{6.85}{8.3}\selectfont
+\begin{itemize}
+\item B in crust: \val{$<$0.0001\%}; Al: \val{8.3\%} (3rd most abundant element).
+\item \ch{^{10}B} \val{19\%}, \ch{^{11}B} \val{81\%}; \ch{^{10}B} absorbs neutrons.
+\item Ga: m.p. \val{303 K}, b.p. \val{2676 K}; B: m.p. \val{2453 K}.
+\item $r$(Ga) = 135 pm $<$ $r$(Al) = 143 pm.
+\item \ch{\Delta_cH^\circ(B2H6) = -1976 kJ mol^{-1}}; b.p. of \ch{B2H6} = \val{180 K}.
+\item \ch{E^\circ(Al^{3+}/Al) = -1.66 V}; \ch{E^\circ(Tl^{3+}/Tl) = +1.26 V}.
+\item Borax: 10 \ch{H2O} written, \val{8 H2O} real.
+\item \ch{BF3} 130 pm; \ch{BF4^-} 143 pm.
+\end{itemize}}
+\end{note}
+
+\begin{note}{DEFINITIONS IN ONE LINE}{cTeal}
+{\fontsize{6.85}{8.3}\selectfont
+\begin{description}[leftmargin=0pt,style=nextline,itemsep=0.4mm,parsep=0mm,topsep=0.2mm]
+\item[\textbf{Inert pair effect}] reluctance of the \ch{ns^2} pair to take part in bonding, down a group.
+\item[\textbf{Electron deficient}] fewer than 8 electrons around the central atom (\ch{BF3}, \ch{BCl3}, \ch{AlCl3}).
+\item[\textbf{Lewis acid}] accepts a pair of electrons.
+\item[\textbf{Amphoteric oxide}] reacts with both acids and alkalies (\ch{Al2O3}, \ch{Ga2O3}).
+\item[\textbf{Passivation}] a protective oxide film stops further attack.
+\item[\textbf{Borax bead}] glassy \ch{NaBO2}/\ch{B2O3} bead; coloured with transition-metal oxides.
+\end{description}}
+\end{note}
+
+\begin{note}{SELF-CHECK (answers in bold)}{cTeal}
+{\fontsize{6.85}{8.3}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.45mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cTeal}\arabic*.}]
+\item Why is Ga smaller than Al? \textbf{d$^{10}$ electrons screen poorly.}
+\item Why does B form no \ch{B^{3+}}? \textbf{very high $\Sigma$IE$_{1-3}$.}
+\item \ch{Tl^+} or \ch{Tl^{3+}} --- which is stable? \textbf{\ch{Tl^+}; \ch{Tl^{3+}} is a strong oxidant.}
+\item Why is \ch{BF3} a Lewis acid? \textbf{only 6 e$^-$ on B + empty 2p.}
+\item Why does \ch{BCl3} not dimerise? \textbf{B cannot exceed covalence 4.}
+\item Why is boric acid monobasic? \textbf{it accepts one \ch{OH^-}.}
+\item Why is borax solution alkaline? \textbf{hydrolyses to NaOH + \ch{H3BO3}.}
+\item Why is \ch{B2O3} acidic but \ch{Al2O3} amphoteric? \textbf{metallic character increases down the group.}
+\item Why no \ch{TlI3}? \textbf{\ch{Tl^{3+}} oxidises \ch{I^-}.}
+\item Why is diborane electron deficient? \textbf{12 valence e$^-$ for 7 bonds $\Rightarrow$ two 3c--2e bonds.}
+\end{enumerate}}
+\end{note}
+
+\begin{note}{JEE-STYLE CHECK}{cRed}
+{\fontsize{6.85}{8.3}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.4mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cRed}\arabic*.}]
+\item Non-amphoteric oxide: \ch{In2O3} \textbf{(basic)}.
+\item Order of stability of +1 state: \textbf{Al $<$ Ga $<$ In $<$ Tl}.
+\item Borax bead with CoO: \textbf{blue}.
+\item Hybridisation of B in \ch{B2H6}: \textbf{\ch{sp^3}}.
+\item Number of 3c--2e bonds in \ch{B2H6}: \textbf{2}.
+\item Heating \ch{H3BO3} at 370 K gives: \textbf{\ch{HBO2}}.
+\item Highest melting point in the group: \textbf{B}.
+\item $E^\circ(\mathrm{Tl}^{3+}/\mathrm{Tl}) > 0$ means: \textbf{\ch{Tl^{3+}} is unstable/oxidising}.
+\end{enumerate}}
+\end{note}
+
+\end{multicols}
+
+\vspace{0.5mm}
+
+% ======================================================================
+%  COMPOUND & ION INDEX
+% ======================================================================
+{\fontsize{6.7}{7.8}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.2mm,before skip=0mm]
+{\fontsize{7.7}{9}\selectfont\bfseries\color{cGrey}COMPOUND \& ION INDEX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}everything named in these notes, with its one-line role}
+
+\vspace{0.7mm}
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.155\linewidth}X>{\raggedright\arraybackslash}p{0.155\linewidth}X@{}}
+\cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role & \cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role\\
+\ch{H3BO3} & orthoboric acid; weak Lewis acid & \ch{Al2O3} & alumina; amphoteric\\
+\ch{Na2B4O7*10H2O} & borax & \ch{Al2O3*2H2O} & bauxite\\
+\ch{Na2[B4O5(OH)4]*8H2O} & true borax formula & \ch{Na3AlF6} & cryolite (ore; flux)\\
+\ch{[B4O5(OH)4]^2-} & tetranuclear borate anion & \ch{AlCl3}, \ch{Al2Cl6} & aluminium chloride; dimer\\
+\ch{NaBO2} & sodium metaborate & \ch{[Al(OH)4]^-} & tetrahydroxoaluminate(III)\\
+\ch{B2O3} & boron trioxide; acidic & \ch{Na[Al(OH)4]} & sodium tetrahydroxoaluminate(III)\\
+\ch{HBO2} & metaboric acid & \ch{[Al(H2O)6]^3+} & hexaaquaaluminium(III)\\
+\ch{B2H6} & diborane & \ch{[AlF6]^3-} & hexafluoroaluminate(III)\\
+\ch{B3N3H6} & borazine ("inorganic benzene") & \ch{AlN} & aluminium nitride\\
+\ch{[BH4]^-} & tetrahydridoborate (borohydride) & \ch{Ga2O3} & amphoteric oxide\\
+\ch{LiBH4}, \ch{NaBH4} & borohydrides; reducing agents & \ch{In2O3}, \ch{Tl2O3} & basic oxides\\
+\ch{[BH2(NH3)2]^+} & diborane--ammonia cation & \ch{Co(BO2)2} & cobalt metaborate; blue bead\\
+\ch{BF3} & boron trifluoride; strong Lewis acid & \ch{KAl(SO4)2*12H2O} & potash alum\\
+\ch{BCl3}, \ch{BCl3*NH3} & boron trichloride; adduct & \ch{BO2^-} & borate (metaborate) ion\\
+\ch{BH3*NMe3}, \ch{BH3*CO} & borane adducts & \ch{M^{3+}}, \ch{M^+} & group ions; \ch{TlI3} does not exist\\
+\end{tabularx}
+\end{tcolorbox}}
+
+\end{document}

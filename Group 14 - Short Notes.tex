@@ -1,0 +1,1479 @@
+% ======================================================================
+%  GROUP 14 - THE CARBON FAMILY   |   JEE Main short notes from NCERT
+%  Source of truth: NCERT Chemistry Class XI, Part 2, Unit 11 (2020-21)
+%  Compile:  lualatex "Group 14 - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+
+\usepackage[a4paper,left=9mm,right=9mm,top=13mm,bottom=9mm,headsep=2.5mm,footskip=4mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Scale=0.90]
+\setsansfont{Noto Sans}[Scale=0.90]
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{array,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% ---------------------------------------------------------------- palette
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{navy}{HTML}{12304A}
+\definecolor{cGreen}{HTML}{2E7D4F}
+\definecolor{cBlue}{HTML}{1F5FA8}
+\definecolor{cOrange}{HTML}{C2410C}
+\definecolor{cPurple}{HTML}{6D28A8}
+\definecolor{cTeal}{HTML}{0F766E}
+\definecolor{cRed}{HTML}{B3261E}
+\definecolor{cGrey}{HTML}{4B5563}
+\definecolor{ncgreen}{HTML}{256B45}
+\definecolor{valblue}{HTML}{0B4A8F}
+\definecolor{ptA}{HTML}{1F5FA8}
+\definecolor{ptB}{HTML}{B3261E}
+\definecolor{rxncol}{HTML}{8A3B12}
+
+% ---------------------------------------------------------------- text
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55mm}
+\RaggedRight
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{leftmargin=2.6mm,itemsep=0.35mm,topsep=0.5mm,parsep=0mm,partopsep=0mm,label=\textcolor{muted}{\scriptsize$\blacktriangleright$}}
+\setlist[enumerate]{leftmargin=3.2mm,itemsep=0.3mm,topsep=0.4mm,parsep=0mm,partopsep=0mm}
+
+\newcommand{\ch}[1]{\ensuremath{\ce{#1}}}
+\newcommand{\rx}[1]{\par\vspace{0.15mm}\noindent{\color{rxncol}\ch{#1}}\par}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\val}[1]{{\bfseries\color{valblue}#1}}
+\newcommand{\nq}[1]{{\itshape\color{ncgreen}#1}}
+\newcommand{\noteunit}[1]{{\fontsize{6.2}{7}\selectfont\color{muted}#1}}
+\newcommand{\sub}[1]{\par\vspace{0.7mm}{\fontsize{7.3}{8.6}\selectfont\bfseries\color{ink}#1}\par}
+\newcommand{\sechead}[3]{%
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0.7mm,boxrule=0pt,
+  left=2.2mm,right=2.2mm,top=0.7mm,bottom=0.8mm,before skip=0mm,after skip=1.8mm]
+{\color{white}\bfseries\fontsize{8.4}{9.6}\selectfont #1\enspace\textperiodcentered\enspace #2}\hfill
+{\color{white!70}\fontsize{6.3}{7}\selectfont #3}
+\end{tcolorbox}}
+
+% ---------------------------------------------------------------- boxes
+\newtcolorbox{note}[2]{enhanced,
+  colback=white,colframe=#2,boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.7mm,right=1.4mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont,
+  title={#1},fonttitle=\bfseries\fontsize{7.7}{9}\selectfont,
+  colbacktitle=#2,coltitle=white,
+  toptitle=0.45mm,bottomtitle=0.6mm,titlerule=0pt}
+
+\newtcolorbox{plainbox}[1]{enhanced,
+  colback=#1!4,colframe=#1,boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.8mm,right=1.6mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont}
+
+% ---------------------------------------------------------------- header
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{7}{8}\selectfont\bfseries\color{navy}GROUP 14 \textperiodcentered\ THE CARBON FAMILY}
+\fancyhead[R]{\fontsize{7}{8}\selectfont\color{muted}JEE Main revision \textperiodcentered\ NCERT Class XI, Unit 11}
+\fancyfoot[C]{\fontsize{6.6}{7}\selectfont\color{muted}\thepage\ / \pageref{LastPage}}
+
+\tikzset{
+  ax/.style={draw=gray!55,line width=0.25pt},
+  tl/.style={line width=0.9pt,line cap=round,line join=round},
+}
+
+
+\tikzset{
+  stb/.style={line width=0.42pt,draw=ink!85},
+  ca/.style={circle,draw=cPurple,fill=cPurple!10,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.3}{5}\selectfont},
+  oa/.style={circle,draw=cRed,fill=cRed!10,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.3}{5}\selectfont},
+  ha/.style={circle,draw=muted,fill=white,inner sep=0pt,minimum size=2.5mm,font=\fontsize{3.9}{4.6}\selectfont},
+  pa/.style={circle,draw=cOrange,fill=cOrange!12,inner sep=0pt,minimum size=3.1mm,font=\fontsize{4.3}{5}\selectfont},
+  sa/.style={circle,draw=yellow!55!black,fill=yellow!30,inner sep=0pt,minimum size=3.2mm,font=\fontsize{4.3}{5}\selectfont},
+  cla/.style={circle,draw=cGreen,fill=cGreen!10,inner sep=0pt,minimum size=3.2mm,font=\fontsize{4.0}{4.8}\selectfont},
+  sia/.style={circle,draw=navy,fill=navy!8,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.0}{4.8}\selectfont},
+}
+
+\begin{document}
+
+% ======================================================================
+%  TITLE
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0mm,boxrule=0pt,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm]
+{\color{white}\fontsize{20}{22}\selectfont\bfseries Group 14}\hspace{2.5mm}%
+{\color{white!85}\fontsize{12}{14}\selectfont The Carbon Family}\hfill
+{\color{white!75}\fontsize{6.6}{8}\selectfont\bfseries SHORT NOTES \textperiodcentered\ JEE MAIN\\[0.3mm]
+NCERT Unit 11 \S11.5--11.8 \textperiodcentered\ everything here is examinable}
+\end{tcolorbox}
+\vspace{-0.4mm}
+{\fontsize{6.6}{7.6}\selectfont\color{muted}\textbf{C} \textperiodcentered\ \textbf{Si} \textperiodcentered\ \textbf{Ge} \textperiodcentered\ \textbf{Sn} \textperiodcentered\ \textbf{Pb}\quad$\vert$\quad
+configuration \ch{ns^2np^2} \quad$\vert$\quad group oxidation state \textbf{+4} (and +2)\quad$\vert$\quad
+\textit{graphs show shape only --- never to scale; numbers are in the table}}
+
+\vspace{1.2mm}
+
+% ======================================================================
+%  p-BLOCK FRAME
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}THE p-BLOCK, IN ONE BOX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}chapter frame \textperiodcentered\ JEE “general introduction”}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.1}\selectfont
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Six groups, 13--18; the last electron enters an \ch{np} orbital. Valence configuration \ch{ns^2np^{1-6}} (He: \ch{1s^2}).
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Maximum oxidation state} = number of valence electrons = group number $-$ 10; other states differ by 2 (\kw{inert pair}).\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} Non-metals and metalloids occur \emph{only} in the p-block; metallic character increases down a group.
+&
+\textcolor{cGrey}{$\blacktriangleright$} First member anomaly: small size, no d orbitals $\Rightarrow$ maximum covalence 4, strong p$\pi$--p$\pi$ bonds; C forms no \ch{C^{4+}}.\\
+\end{tabularx}}
+\end{plainbox}
+
+% ======================================================================
+%  TREND STRIP
+% ======================================================================
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}TRENDS AT A GLANCE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}points labelled with the element; red dot = the anomaly to quote in an answer}
+
+\vspace{0.6mm}
+\begin{center}
+% ---- row 1 ------------------------------------------------------------
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,7.4)--(2,7.9)--(3,10.2)--(4,11);
+\foreach \x/\y in {0/2,1/7.4,2/7.9,3/10.2,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {r (atomic)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {small rise after Si};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,3.9)--(2,3.3)--(3,2)--(4,2.2);
+\foreach \x/\y in {0/11,1/3.9,2/3.3,3/2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (4,2.2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=ptB,below=0.4mm] at (4,2.2) {715};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_1$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {dip to Sn, up at Pb};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,3.6)--(2,3.2)--(3,2)--(4,2.4);
+\foreach \x/\y in {0/11,1/3.6,2/3.2,3/2,4/2.4} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_2$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {same shape};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,3.5)--(2,3.9)--(3,2)--(4,2.7);
+\foreach \x/\y in {0/11,1/3.5,2/3.9,3/2,4/2.7} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_3$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {Ge bump, Sn dip};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,3.7)--(2,3.9)--(3,2)--(4,2.6);
+\foreach \x/\y in {0/11,1/3.7,2/3.9,3/2,4/2.6} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {IE$_4$};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {same shape};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,2)--(2,2)--(3,2)--(4,3.3);
+\foreach \x/\y in {0/11,1/2,2/2,3/2,4/3.3} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (0,11) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=ptB,below=0.4mm] at (0,11) {2.5};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {EN};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {C high, then flat};
+\end{tikzpicture}
+
+\vspace{1.0mm}
+% ---- row 2 ------------------------------------------------------------
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,3.2)--(1,2)--(2,5.0)--(3,6.9)--(4,11);
+\foreach \x/\y in {0/3.2,2/5.0,3/6.9,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (1,2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {$\rho$ (density)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {Si dip (diamond high)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,4.8)--(2,3.7)--(3,2)--(4,2.2);
+\foreach \x/\y in {0/11,1/4.8,2/3.7,3/2,4/2.2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (3,2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=ptB,below=0.4mm] at (3,2) {505};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {m.p.};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {falls to Sn, up at Pb};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (1,11)--(2,8.5)--(3,7.1)--(4,2);
+\foreach \x/\y in {1/11,2/8.5,3/7.1,4/2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {b.p.};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {falls throughout};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,11)--(1,6.5)--(2,4)--(3,4)--(4,2);
+\foreach \x/\y in {0/11,1/6.5,2/4,3/4,4/2} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (4,2) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {catenation};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {C $\gg$ Si $>$ Ge $\approx$ Sn; Pb none};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,2)--(1,3)--(2,5)--(3,8)--(4,11);
+\foreach \x/\y in {0/2,1/3,2/5,3/8,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (4,11) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {stability of +2};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {Ge $<$ Sn $<$ Pb};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (1,2)--(2,5.1)--(3,8.9)--(4,11);
+\foreach \x/\y in {1/2,2/5.1,3/8.9,4/11} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/C,1/Si,2/Ge,3/Sn,4/Pb} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {r (M$^{4+}$)};
+\node[font=\tiny,text=muted] at (1.5,-7.0) {C has no M$^{4+}$};
+\end{tikzpicture}
+\end{center}
+\end{plainbox}
+
+% ======================================================================
+%  DATA TABLE
+% ======================================================================
+\vspace{1.0mm}
+{\fontsize{6.9}{8.0}\selectfont\bfseries\color{navy}TABLE 11.3 (NCERT, condensed) \textperiodcentered{} atomic \& physical data}
+\vspace{0.6mm}
+
+{\fontsize{6.2}{7.2}\selectfont
+\setlength{\tabcolsep}{0.35mm}%
+\begin{tabularx}{\dimexpr\linewidth-1.6mm\relax}{@{}>{\raggedright\arraybackslash}p{0.075\linewidth}*{13}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries Element & \cellcolor{navy}\color{white}\bfseries Z & \cellcolor{navy}\color{white}\bfseries mass & \cellcolor{navy}\color{white}\bfseries r/pm & \cellcolor{navy}\color{white}\bfseries r(M$^{4+}$) & \cellcolor{navy}\color{white}\bfseries r(M$^{2+}$) & \cellcolor{navy}\color{white}\bfseries IE$_1$ & \cellcolor{navy}\color{white}\bfseries IE$_2$ & \cellcolor{navy}\color{white}\bfseries IE$_3$ & \cellcolor{navy}\color{white}\bfseries IE$_4$ & \cellcolor{navy}\color{white}\bfseries EN & \cellcolor{navy}\color{white}\bfseries $\rho$/g\,cm$^{-3}$ & \cellcolor{navy}\color{white}\bfseries m.p./K & \cellcolor{navy}\color{white}\bfseries b.p./K\\
+\rowcolor{gray!9}\textbf{C} & 6 & 12.01 & 77 & -- & -- & 1086 & 2352 & 4620 & 6220 & 2.5 & 3.51 & 4373 & --\\
+\textbf{Si} & 14 & 28.09 & 118 & 40 & -- & 786 & 1577 & 3228 & 4354 & 1.8 & 2.34 & 1693 & 3550\\
+\rowcolor{gray!9}\textbf{Ge} & 32 & 72.60 & 122 & 53 & 73 & 761 & 1537 & 3300 & 4409 & 1.8 & 5.32 & 1218 & 3123\\
+\textbf{Sn} & 50 & 118.71 & 140 & 69 & 118 & 708 & 1411 & 2942 & 3929 & 1.8 & 7.26 & 505 & 2896\\
+\rowcolor{gray!9}\textbf{Pb} & 82 & 207.2 & 146 & 78 & 119 & 715 & 1450 & 3081 & 4082 & 1.9 & 11.34 & 600 & 2024\\
+\end{tabularx}}
+\vspace{0.3mm}
+\noteunit{IE in kJ\,mol$^{-1}$; $r$ = covalent radius; ionic radii at CN 6. C density = diamond (graphite 2.22). Fl ($Z=114$) is synthetic, half-life short --- chemistry not established.}
+
+\vspace{1.4mm}
+
+% ======================================================================
+%  PAGE 1
+% ======================================================================
+\begin{multicols}{2}
+
+\begin{note}{OCCURRENCE \& MINERALS}{cGreen}
+\textbf{Carbon} is the \val{17th} most abundant element by mass in the crust; the most \kw{versatile} element. Free: coal, graphite, diamond. Combined: \kw{carbonates, hydrocarbons, \ch{CO2} (0.03\% of air)}.
+\begin{itemize}
+\item Natural isotopes: \ch{^{12}C}, \ch{^{13}C} (stable) and \ch{^{14}C} (radioactive, $t_{1/2}=5770$ yr, \kw{radiocarbon dating}).
+\item \textbf{Silicon}: \val{2nd} most abundant element (27.7\% by mass); as \kw{silica} and \kw{silicates}. Key in ceramics, glass, cement.
+\item \textbf{Germanium}: only in traces. \textbf{Tin}: \kw{cassiterite} \ch{SnO2}. \textbf{Lead}: \kw{galena} \ch{PbS}.
+\item Ultrapure \textbf{Si} and \textbf{Ge} $\Rightarrow$ \kw{transistors, semiconductors}.
+\end{itemize}
+\end{note}
+
+\begin{note}{ELECTRONIC CONFIGURATION}{cGreen}
+{\fontsize{6.7}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\cellcolor{navy}\color{white}\bfseries Element & \cellcolor{navy}\color{white}\bfseries Valence configuration (core in brackets)\\
+\rowcolor{gray!9}\textbf{C} & [He] 2s\textsuperscript{2} 2p\textsuperscript{2}\\
+\textbf{Si} & [Ne] 3s\textsuperscript{2} 3p\textsuperscript{2}\\
+\rowcolor{gray!9}\textbf{Ge} & [Ar] 3d\textsuperscript{10} 4s\textsuperscript{2} 4p\textsuperscript{2}\\
+\textbf{Sn} & [Kr] 4d\textsuperscript{10} 5s\textsuperscript{2} 5p\textsuperscript{2}\\
+\rowcolor{gray!9}\textbf{Pb} & [Xe] 4f\textsuperscript{14} 5d\textsuperscript{10} 6s\textsuperscript{2} 6p\textsuperscript{2}\\
+\end{tabularx}}
+
+\vspace{0.8mm}
+\begin{itemize}
+\item General: \ch{ns^2np^2}. Core: C, Si = noble gas; Ge, Sn = + \ch{d^{10}}; Pb = + \ch{4f^{14}}+\ch{5d^{10}}.
+\item C: only 2s, 2p (4 orbitals) $\Rightarrow$ \kw{covalence 4}; Si onward have d orbitals $\Rightarrow$ covalence up to 6 (\ch{[SiF6]^2-}).
+\item This d-orbital availability is the root of most C-vs-Si differences.
+\end{itemize}
+\end{note}
+
+\begin{note}{PHYSICAL PROPERTIES}{cBlue}
+\begin{itemize}
+\item All are \kw{solids}. C, Si = non-metals; Ge = metalloid; \textbf{Sn, Pb} = soft metals with low m.p.
+\item m.p./b.p. are \kw{much higher} than group 13. C (diamond) has the highest m.p. \val{4373 K}; m.p. falls to Sn \val{505 K}, then rises at Pb.
+\item C is an \kw{insulator} (diamond); graphite conducts. Si, Ge are \kw{semiconductors}.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+\begin{note}{ATOMIC RADIUS}{cBlue}
+Radii/pm: C \val{77} $\rightarrow$ Si \val{118} $\rightarrow$ Ge \val{122} $\rightarrow$ Sn \val{140} $\rightarrow$ Pb \val{146}.
+
+\begin{itemize}
+\item Big jump \kw{C$\to$Si}; then only small increases.
+\item Reason (NCERT): \nq{“presence of completely filled d and f orbitals in heavier members”} --- poor screening, so the added shells do not expand the atom much.
+\item \ch{M^{4+}} = 40, 53, 69, 78 pm (Si$\to$Pb); \ch{M^{2+}} = 73, 118, 119 pm (Ge$\to$Pb). C forms neither.
+\end{itemize}
+\end{note}
+
+\begin{note}{IONISATION ENTHALPY}{cBlue}
+$\Delta_iH_1$ of group 14 is \kw{higher} than group 13 (higher $Z_{\text{eff}}$).
+
+\begin{itemize}
+\item Falls C$\to$Si (big size jump), then a \kw{small fall} Si$\to$Ge$\to$Sn, and a \kw{slight rise} Sn$\to$Pb.
+\item Reason: poor shielding by intervening d and f electrons + size increase.
+\item Sum of 4 IEs is very high for every member $\Rightarrow$ \ch{M^{4+}} compounds are \kw{covalent}, not ionic.
+\item Always $\Delta_iH_1<\Delta_iH_2<\Delta_iH_3<\Delta_iH_4$.
+\end{itemize}
+\end{note}
+
+\begin{note}{ELECTRONEGATIVITY}{cBlue}
+C \val{2.5} $\rightarrow$ Si \val{1.8} $\rightarrow$ Ge \val{1.8} $\rightarrow$ Sn \val{1.8} $\rightarrow$ Pb \val{1.9}.
+
+\nq{“Due to small size, the elements of this group are slightly more electronegative than group 13 elements. The electronegativity values for elements from Si to Pb are almost the same.”}
+\end{note}
+
+\end{multicols}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}RAPID RECALL --- GROUP 14 BASICS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}cover the right side and answer aloud}
+
+\vspace{0.4mm}
+{\fontsize{6.85}{8.05}\selectfont
+\begin{multicols}{3}
+\begin{itemize}
+\item C: 17th most abundant, 0.03\% of crust; Si: 27.7\%.
+\item Sn from cassiterite \ch{SnO2}; Pb from galena \ch{PbS}.
+\item Covalence 4; only C lacks d orbitals.
+\item Catenation: C $\gg$ Si $>$ Ge $\approx$ Sn $>$ Pb.
+\item Diamond is an insulator; graphite and Si conduct.
+\item \ch{Pb^{4+}} is a strong oxidiser; \ch{Pb^{2+}} is stable.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+% ======================================================================
+%  PAGE 2 : CHEMICAL PROPERTIES
+% ======================================================================
+\newpage
+\sechead{02}{CHEMICAL PROPERTIES}{oxidation states \textperiodcentered\ oxygen \textperiodcentered\ water \textperiodcentered\ halogens \textperiodcentered\ catenation}
+\begin{multicols}{2}
+
+\begin{note}{OXIDATION STATES \& THE INERT PAIR}{cOrange}
+Common states: \textbf{+4} and \textbf{+2}. Carbon also shows \kw{negative} states.
+\begin{itemize}
+\item \ch{M^{4+}} compounds are covalent (4 IEs too high). They are \kw{electron precise} (8 e around C, e.g.\ \ch{CCl4}) $\Rightarrow$ not Lewis acids.
+\item \ch{M^{2+}} stability: \kw{Ge $<$ Sn $<$ Pb}. Reason: \nq{“inability of \ch{ns^2} electrons of valence shell to participate in bonding”} (\kw{inert pair}).
+\item C, Si: mostly +4. Ge: +4 stable, few +2. Sn: both (\ch{Sn^{2+}} = reducing). Pb: \ch{Pb^{2+}} stable, \ch{Pb^{4+}} = \kw{strong oxidising}.
+\item Heavier members (Si onward) use d orbitals to \kw{expand covalence} and form complexes: \ch{[SiF6]^2-}, \ch{[GeCl6]^2-}, \ch{[Sn(OH)6]^2-} ($sp^3d^2$).
+\end{itemize}
+\end{note}
+
+\begin{note}{REACTIVITY TOWARDS OXYGEN}{cOrange}
+All form oxides on heating: monoxide \ch{MO} and dioxide \ch{MO2}.
+\begin{itemize}
+\item \ch{CO} \kw{neutral}; \ch{GeO} \kw{acidic}; \ch{SnO}, \ch{PbO} \kw{amphoteric}.
+\item \ch{CO2}, \ch{SiO2}, \ch{GeO2} \kw{acidic}; \ch{SnO2}, \ch{PbO2} \kw{amphoteric}.
+\item \nq{“Oxides in higher oxidation states \dots are generally more acidic than those in lower oxidation states.”}
+\item \ch{SiO} exists only at high temperature.
+\end{itemize}
+\end{note}
+
+\begin{note}{REACTIVITY TOWARDS WATER}{cOrange}
+\begin{itemize}
+\item C, Si, Ge: \kw{unaffected} by water.
+\item Sn: decomposes steam --- \rx{Sn + 2H2O ->[\Delta] SnO2 + 2H2}
+\item Pb: unaffected (protective oxide film).
+\end{itemize}
+\end{note}
+
+\begin{note}{REACTIVITY TOWARDS HALOGENS}{cOrange}
+Halides \ch{MX2} and \ch{MX4} (X = F, Cl, Br, I).
+\begin{itemize}
+\item Except C, all react \kw{directly} with halogens. Most \ch{MX4} are \kw{covalent}, $sp^3$ \kw{tetrahedral}. Exceptions: \ch{SnF4}, \ch{PbF4} are \kw{ionic}.
+\item \ch{PbI4} \kw{does not exist}: the Pb--I bond does not release enough energy to unpair \ch{6s^2} electrons.
+\item Stability: \ch{GeX4} $>$ \ch{GeX2}; \ch{PbX2} $>$ \ch{PbX4}.
+\item Except \ch{CCl4}, tetrachlorides are \kw{easily hydrolysed} (d orbital accepts water lone pair).
+\end{itemize}
+\end{note}
+
+\begin{note}{SHAPES \& HYBRIDISATION}{cPurple}
+{\fontsize{6.65}{7.8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Species & \cellcolor{navy}\color{white}\bfseries Shape \textperiodcentered\ hybridisation\\
+\rowcolor{gray!9}\ch{CCl4} & tetrahedral \textperiodcentered\ $sp^3$\\
+\ch{CO2} & linear \textperiodcentered\ $sp$\\
+\rowcolor{gray!9}\ch{CO3^2-} & trigonal planar \textperiodcentered\ $sp^2$\\
+diamond & tetrahedral network \textperiodcentered\ $sp^3$\\
+\rowcolor{gray!9}graphite & planar hexagonal \textperiodcentered\ $sp^2$\\
+\ch{SiO4^4-} & tetrahedral \textperiodcentered\ $sp^3$\\
+\rowcolor{gray!9}\ch{SiF6^2-} & octahedral \textperiodcentered\ $sp^3d^2$\\
+\ch{C60} & soccer ball \textperiodcentered\ $sp^2$\\
+\end{tabularx}}
+\end{note}
+
+\begin{note}{OXIDES OF GROUP 14 --- NATURE}{cOrange}
+\textbf{Monoxides:} \ch{CO} \kw{neutral}; \ch{GeO} \kw{acidic}; \ch{SnO}, \ch{PbO} \kw{amphoteric}.
+
+\textbf{Dioxides:} \ch{CO2}, \ch{SiO2}, \ch{GeO2} \kw{acidic}; \ch{SnO2}, \ch{PbO2} \kw{amphoteric}.
+
+Higher oxidation state $\Rightarrow$ more acidic. \ch{SiO} exists only at high temperature.
+\end{note}
+
+\begin{note}{CARBON vs SILICON}{cPurple}
+{\fontsize{6.7}{7.9}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.255\linewidth}X X@{}}
+\cellcolor{navy}\color{white}\bfseries Property & \cellcolor{navy}\color{white}\bfseries Carbon & \cellcolor{navy}\color{white}\bfseries Silicon\\
+\rowcolor{gray!9}Covalence & 4 (no d orbitals) & 6 (d available)\\
+Multiple bonds & strong p$\pi$--p$\pi$ & none (diffuse p)\\
+\rowcolor{gray!9}Catenation & very high & low\\
+Dioxide & \ch{CO2} molecular gas & \ch{SiO2} giant network\\
+\rowcolor{gray!9}Tetrachloride & \ch{CCl4}: no hydrolysis & \ch{SiCl4}: hydrolyses\\
+Complex & no \ch{[CF6]^2-} & \ch{[SiF6]^2-} exists\\
+\end{tabularx}}
+\end{note}
+
+\columnbreak
+
+\begin{note}{HYDROLYSIS \& COMPLEXES}{cTeal}
+Hydrolysis of \ch{SiCl4}: water donates a lone pair into a vacant Si d orbital, then \ch{Si(OH)4} forms.
+\rx{SiCl4 + 4H2O -> Si(OH)4 + 4HCl}
+\begin{itemize}
+\item \ch{[SiF6]^2-} is known but \ch{[SiCl6]^2-} is not (Problem 11.6):
+  six large \ch{Cl^-} cannot fit around small \ch{Si^{4+}}, and the \ch{Si-Cl} interaction is weak.
+\item \ch{[GeCl6]^2-} and \ch{[Sn(OH)6]^2-} exist --- central atom $sp^3d^2$, \kw{octahedral}.
+\end{itemize}
+\end{note}
+
+\begin{note}{CATENATION \& MULTIPLE BONDING}{cPurple}
+\kw{Catenation} = self-linking into chains/rings. Order \kw{C $\gg$ Si $>$ Ge $\approx$ Sn}; Pb none.
+{\fontsize{6.6}{7.7}\selectfont
+\begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+\rowcolor{gray!12}\bfseries Bond & C--C & Si--Si & Ge--Ge & Sn--Sn\\
+\bfseries $\Delta H$/kJ\,mol$^{-1}$ & 348 & 297 & 260 & 240\\
+\end{tabularx}}
+\begin{itemize}
+\item C forms strong \kw{p$\pi$--p$\pi$} bonds: C=C, C$\equiv$C, C=O, C=S, C$\equiv$N.
+\item Heavier elements cannot: their p orbitals are \nq{“too large and diffuse to have effective overlapping.”}
+\item Catenation + multiple bonding $\Rightarrow$ \kw{allotropes} of carbon.
+\end{itemize}
+\end{note}
+
+\begin{note}{WHY CARBON IS ANOMALOUS}{cPurple}
+Carbon differs because of \kw{small size}, \kw{higher electronegativity}, \kw{higher ionisation enthalpy} and \kw{no d orbitals}.
+
+\begin{itemize}
+\item Only s and p available $\Rightarrow$ \kw{maximum covalence 4} (others expand via d).
+\item Forms strong p$\pi$--p$\pi$ multiple bonds and extensive catenation.
+\item Its +4 compounds are electron precise; it cannot hydrolyse like \ch{SiCl4} or form \ch{[CF6]^2-}.
+\end{itemize}
+\end{note}
+
+\begin{note}{REACTION BANK --- GROUP 14}{cRed}
+\rx{C + O2 ->[excess] CO2}
+\rx{2C + O2 ->[limited] 2CO}
+\rx{C + H2O ->[473-1273 K] CO + H2} \noteunit{(water gas)}
+\rx{2C + O2 + 4N2 ->[1273 K] 2CO + 4N2} \noteunit{(producer gas)}
+\rx{Fe2O3 + 3CO ->[\Delta] 2Fe + 3CO2}
+\rx{ZnO + CO ->[\Delta] Zn + CO2}
+\rx{CaCO3 + 2HCl -> CaCl2 + CO2 + H2O}
+\rx{CaCO3 ->[\Delta] CaO + CO2}
+\rx{CO2 + H2O <=> H2CO3}
+\rx{SiO2 + 2NaOH -> Na2SiO3 + H2O}
+\rx{SiO2 + 4HF -> SiF4 + 2H2O}
+\end{note}
+
+\begin{note}{NUMBERS TO REMEMBER}{cRed}
+\begin{itemize}
+\item Diamond C--C \val{154 pm}; graphite C--C \val{141.5 pm}, interlayer \val{340 pm}.
+\item \ch{CO2}: C--O \val{115 pm}, linear, zero dipole.
+\item \ch{C60}: \val{20} six- + \val{12} five-membered rings; C--C \val{143.5} and \val{138.3 pm}.
+\item Bond enthalpies/kJ\,mol$^{-1}$: C--C \val{348}, Si--Si \val{297}, Ge--Ge \val{260}, Sn--Sn \val{240}.
+\item m.p.: diamond \val{4373 K}; Sn (lowest) \val{505 K}. 1 carat = \val{200 mg}.
+\item $\Delta_fH^\circ$: graphite \val{0}, diamond \val{1.90}, \ch{C60} \val{38.1} kJ\,mol$^{-1}$.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\vspace{1.2mm}
+\begin{plainbox}{cRed}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cRed}ELECTRON DEFICIENT OR NOT?}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}count the electrons around the central atom}
+
+\vspace{0.4mm}
+{\fontsize{6.6}{7.75}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}XX@{}}%
+\cellcolor{navy}\color{white}\bfseries Species & \cellcolor{navy}\color{white}\bfseries Electrons on the central atom & \cellcolor{navy}\color{white}\bfseries Consequence\\
+\rowcolor{gray!9}\ch{BF3}, \ch{BCl3} & 6 (3 bonds, empty p) & \kw{electron deficient} $\Rightarrow$ Lewis acid, hydrolyses at once\\
+\ch{CCl4}, \ch{SiCl4} & 8 (4 bonds) & \kw{not} electron deficient $sp^3$; \ch{CCl4} does not hydrolyse, \ch{SiCl4} does\\
+\rowcolor{gray!9}\ch{SiF6^2-} & 12 (6 bonds, $sp^3d^2$) & possible only because Si has d orbitals; no \ch{CF6^2-}\\
+\end{tabularx}}
+\end{plainbox}
+
+% ======================================================================
+%  PAGE 3 : ALLOTROPES & COMPOUNDS
+% ======================================================================
+\newpage
+\sechead{03}{ALLOTROPES \& IMPORTANT COMPOUNDS}{diamond \textperiodcentered\ graphite \textperiodcentered\ fullerenes \textperiodcentered\ CO \textperiodcentered\ CO2 \textperiodcentered\ SiO2 \textperiodcentered\ silicones}
+\begin{multicols}{2}
+
+\begin{note}{DIAMOND}{cPurple}
+Each C is \ch{sp^3}, bonded to 4 C in a \kw{tetrahedron}; C--C \val{154 pm}; rigid \kw{3-D covalent network}.
+
+\begin{itemize}
+\item Directional covalent bonds throughout $\Rightarrow$ \kw{hardest substance}; very high m.p. (\val{4373 K}); \kw{insulator} (no free electrons).
+\item Used as an \kw{abrasive}, in dyes, and for \kw{tungsten filaments}.
+\end{itemize}
+\end{note}
+
+\begin{note}{GRAPHITE}{cPurple}
+\kw{Layered} structure: planar hexagonal rings, \ch{sp^2} C, C--C \val{141.5 pm}; layers \val{340 pm} apart held by \kw{van der Waals} forces.
+
+\begin{itemize}
+\item 3 $\sigma$ bonds + 1 delocalised $\pi$ electron per C $\Rightarrow$ conducts \kw{along the sheet}.
+\item Layers cleave easily $\Rightarrow$ \kw{soft, slippery}; dry \kw{lubricant} at high T (where oil fails).
+\item Also: \kw{electrodes}, \kw{crucibles} (inert to dilute acid/alkali), composites.
+\item \kw{Thermodynamically most stable} allotrope; $\Delta_fH^\circ$(graphite) $=0$; diamond $=1.90$, \ch{C60} $=38.1$ kJ\,mol$^{-1}$.
+\end{itemize}
+\end{note}
+
+\begin{note}{FULLERENES}{cPurple}
+Heating graphite in an \kw{electric arc} in inert gas (He/Ar) gives sooty \ch{C60} (main), \ch{C70}, traces up to \ch{C350}.
+
+\begin{itemize}
+\item Discovered 1985 by \kw{Kroto, Smalley, Curl}; Nobel Prize 1996.
+\item \ch{C60} = \kw{Buckminsterfullerene}, a \kw{soccer-ball} cage: \val{20} six-membered + \val{12} five-membered rings, \val{60} vertices.
+\item All C are \ch{sp^2}; C--C = 143.5 and 138.3 pm; delocalised $\pi$ $\Rightarrow$ \kw{aromatic}.
+\item \kw{Only pure form of carbon} --- smooth surface, no \kw{dangling bonds}.
+\end{itemize}
+\end{note}
+
+\begin{note}{USES OF CARBON}{cTeal}
+\begin{itemize}
+\item \kw{Graphite fibres} in plastics: high-strength lightweight composites (tennis rackets, fishing rods, aircraft, canoes).
+\item \kw{Activated charcoal}: adsorbs poisonous gases, water filters, AC odour control (highly porous).
+\item \kw{Carbon black}: black pigment in ink, filler in tyres.
+\item \kw{Coke}: fuel and reducing agent in metallurgy. \kw{Diamond}: jewellery (\val{1 carat = 200 mg}).
+\end{itemize}
+\end{note}
+
+\begin{note}{CARBON MONOXIDE, CO}{cTeal}
+\textbf{Prep.} limited air: \ch{2C + O2 ->[\Delta] 2CO}.\\
+Lab: \ch{HCOOH ->[373 K][conc H2SO4] H2O + CO}.\\
+Commercial: steam over hot coke $\Rightarrow$ \kw{water gas}: \ch{C + H2O -> CO + H2}.
+
+\begin{itemize}
+\item Colourless, odourless, almost water-insoluble; \kw{powerful reducing agent} (reduces all metal oxides except alkali/alkaline-earth, Al, a few transition metals).
+\rx{Fe2O3 + 3CO ->[\Delta] 2Fe + 3CO2}
+\item Structure \ch{C#O}: one $\sigma$ + two $\pi$; lone pair on C $\Rightarrow$ \kw{donor}, forms \kw{metal carbonyls}.
+\item \kw{Poison}: binds haemoglobin $\approx$\val{300$\times$} more strongly than \ch{O2} $\Rightarrow$ blocks oxygen transport.
+\end{itemize}
+\end{note}
+
+\begin{note}{CO vs CO2}{cTeal}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}XX@{}}
+\cellcolor{navy}\color{white}\bfseries Property & \cellcolor{navy}\color{white}\bfseries CO & \cellcolor{navy}\color{white}\bfseries CO2\\
+\rowcolor{gray!9}Nature & neutral & acidic\\
+Structure & :C$\equiv$O: (1$\sigma$, 2$\pi$) & O=C=O, linear, 115 pm\\
+\rowcolor{gray!9}Bonding & lone pair on C & two polar C=O, net dipole zero\\
+Toxicity & binds haemoglobin $\times$300 & not toxic; greenhouse\\
+\rowcolor{gray!9}Prep & limited air / HCOOH & excess air / \ch{CaCO3 + 2HCl}\\
+Main use & reducing agent, metal extraction & dry ice, drinks, urea, extinguisher\\
+\end{tabularx}}
+\end{note}
+
+\begin{note}{ALLOTROPES COMPARED}{cPurple}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries Property & \cellcolor{navy}\color{white}\bfseries Diamond & \cellcolor{navy}\color{white}\bfseries Graphite & \cellcolor{navy}\color{white}\bfseries Fullerene\\
+\rowcolor{gray!9}Hybridisation & $sp^3$ & $sp^2$ & $sp^2$\\
+C--C / pm & 154 & 141.5 (340 between layers) & 143.5, 138.3\\
+\rowcolor{gray!9}Structure & 3-D network & layers, van der Waals & cage (soccer ball)\\
+Conducts? & no (insulator) & yes, along the sheet & delocalised $\pi$\\
+\rowcolor{gray!9}Hardness & hardest & soft, slippery & --\\
+Key use & abrasive & lubricant, electrode & --\\
+\end{tabularx}}
+\end{note}
+
+\begin{note}{CARBON DIOXIDE, CO2}{cTeal}
+\textbf{Prep.} complete combustion: \ch{C + O2 -> CO2}, \ch{CH4 + 2O2 -> CO2 + 2H2O}.\\
+Lab: \ch{CaCO3 + 2HCl -> CaCl2 + CO2 + H2O}.\\
+Commercial: \ch{CaCO3 ->[\Delta] CaO + CO2}.
+
+\begin{itemize}
+\item Colourless, odourless, low solubility; with water forms \kw{carbonic acid} (weak \kw{dibasic}):
+\rx{H2CO3 + H2O <=> HCO3^- + H3O^+}
+\rx{HCO3^- + H2O <=> CO3^2- + H3O^+}
+\item \ch{H2CO3}/\ch{HCO3^-} buffer keeps blood pH \val{7.26--7.42}.
+\item Acidic: combines with alkalies $\to$ carbonates. \kw{Not toxic}, but a \kw{greenhouse gas} (0.03\% in air).
+\item Structure: \ch{sp}, \kw{linear}, C--O \val{115 pm}, equal bonds, \kw{zero dipole}; resonance.
+\item Uses: \kw{dry ice} refrigerant, soft drinks, \kw{fire extinguisher}, \kw{urea} manufacture.
+\end{itemize}
+\end{note}
+
+\begin{note}{SILICON DIOXIDE, SiO2}{cTeal}
+\val{95\%} of the earth's crust is silica + silicates. Crystalline forms: \kw{quartz, cristobalite, tridymite} (interconvertible).
+
+\begin{itemize}
+\item Covalent \kw{3-D network}: each Si tetrahedral to 4 O; each O bridges 2 Si; 8-membered rings.
+\item Almost \kw{unreactive} (very high Si--O bond enthalpy); attacked \emph{only} by \kw{HF} and \kw{NaOH}.
+\rx{SiO2 + 2NaOH -> Na2SiO3 + H2O}
+\rx{SiO2 + 4HF -> SiF4 + 2H2O}
+\item \kw{Quartz} = piezoelectric $\Rightarrow$ clocks, radio/TV, mobile. \kw{Silica gel} = drying agent, chromatography/catalyst support. \kw{Kieselguhr} = filtration.
+\end{itemize}
+\end{note}
+
+\begin{note}{SILICONES}{cTeal}
+Organosilicon polymers with repeating unit \ch{(R2SiO)}; R = alkyl/aryl.
+
+\begin{itemize}
+\item Made from $R_nSiCl_{4-n}$. \rx{CH3Cl + Si ->[573 K][Cu] CH3SiCl3 + (CH3)2SiCl2 + (CH3)3SiCl + (CH3)4Si}
+\item Hydrolysis of \ch{(CH3)2SiCl2} + \kw{condensation polymerisation} $\Rightarrow$ straight chain; \ch{(CH3)3SiCl} \kw{blocks the ends} and controls chain length.
+\item \kw{Water-repelling} (non-polar alkyl groups), high thermal stability, high dielectric strength, resistant to oxidation/chemicals.
+\item Uses: \kw{sealant, greases, electrical insulators, waterproofing fabrics}; \kw{biocompatible} $\Rightarrow$ surgical/cosmetic implants.
+\end{itemize}
+\end{note}
+
+\begin{note}{SILICATES \& ZEOLITES}{cTeal}
+Basic unit = \kw{\ch{SiO4^4-} tetrahedron}. Sharing 1/2/3/4 corners gives \kw{chain, ring, sheet or 3-D} structures; negative charge balanced by metal cations. Examples: \kw{feldspar, mica, asbestos, zeolites}; man-made: \kw{glass, cement}.
+
+\vspace{0.4mm}
+\kw{Zeolites}: Al replaces some Si in the 3-D \ch{SiO2} network $\Rightarrow$ \kw{aluminosilicate} with negative charge, balanced by \ch{Na^+}, \ch{K^+}, \ch{Ca^{2+}}.
+\begin{itemize}
+\item \kw{Catalyst} in petrochemical \kw{cracking} and \kw{isomerisation}; \kw{ZSM-5} converts alcohols directly to gasoline.
+\item Hydrated zeolites = \kw{ion exchangers} for softening hard water.
+\end{itemize}
+\end{note}
+
+\vspace{1.0mm}
+\begin{plainbox}{cTeal}
+{\fontsize{7.4}{8.4}\selectfont\bfseries\color{cTeal}ONE-LINE USES}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}the application each compound is famous for}
+
+\vspace{0.3mm}
+{\fontsize{6.7}{7.7}\selectfont
+\begin{multicols}{3}
+\begin{itemize}
+\item \textbf{Diamond}: abrasives, dies, cutting tools, jewellery.
+\item \textbf{Graphite}: lubricant, electrodes, crucibles.
+\item \ch{CO2}: dry ice, fire extinguishers, fizzy drinks.
+\item \ch{SiO2}: glass, quartz clocks, silica gel, chromatography.
+\item Silicones: sealants, greases, insulators, implants.
+\item Zeolites: cracking, isomerisation, water softening.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\end{multicols}
+
+% ---- strip 1: silicate corner-sharing ----
+\vspace{1.2mm}
+\begin{plainbox}{cTeal}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cTeal}COUNT THE SHARED CORNERS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}each shared corner removes one \ch{O} and one negative charge}
+
+\vspace{0.4mm}
+{\fontsize{6.7}{7.7}\selectfont
+\begin{multicols}{5}
+\textbf{0 corners}\par \ch{SiO4^4-}, discrete\\
+\footnotesize olivine\\[0.6mm]
+\textbf{1 corner}\par \ch{Si2O7^6-}, a pair\\
+\footnotesize pyrosilicate\\[0.6mm]
+\textbf{2 corners}\par \ch{(SiO3)_n^{2-}}, chain or ring\\
+\footnotesize pyroxene\\[0.6mm]
+\textbf{3 corners}\par \ch{(Si2O5)_n^{2-}}, sheet\\
+\footnotesize mica, talc\\[0.6mm]
+\textbf{4 corners}\par \ch{SiO2}, 3-D network\\
+\footnotesize quartz, feldspar
+\end{multicols}}
+\end{plainbox}
+
+% ---- strip 2: NCERT exercise answers ----
+% ---- strip 3: rapid recall ----
+
+
+% ======================================================================
+
+
+
+
+
+
+
+
+
+
+% ======================================================================
+%  PAGE 4 : STRUCTURES YOU MUST BE ABLE TO DRAW
+% ======================================================================
+\newpage
+\sechead{04}{STRUCTURES YOU MUST BE ABLE TO DRAW}{diamond \textperiodcentered\ graphite \textperiodcentered\ fullerene \textperiodcentered\ CO2 \textperiodcentered\ SiO2 \textperiodcentered\ silicones}
+
+\vspace{1.2mm}
+\begin{plainbox}{cPurple}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cPurple}DRAW THE SHAPE FIRST --- THEN LABEL THE NUMBERS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}these are the figures NCERT expects you to reproduce}
+
+\vspace{0.8mm}
+{\centering
+\begin{tabular}{@{}*{3}{p{0.31\linewidth}}@{}}
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.10mm,y=1.10mm]
+\draw[stb] (0.00,0.00) -- (0.00,7.40);
+\draw[stb] (0.00,0.00) -- (-6.20,-4.20);
+\draw[stb] (0.00,0.00) -- (6.20,-4.20);
+\draw[stb] (0.00,0.00) -- (0.00,-5.60);
+\node[ca] at (0.00,7.40) {C};
+\node[ca] at (-6.20,-4.20) {C};
+\node[ca] at (6.20,-4.20) {C};
+\node[ca] at (0.00,-5.60) {C};
+\node[ca] at (0.00,0.00) {C};
+\draw[stb] (0.00,7.40) -- (-4.20,10.80);
+\node[ca] at (-4.20,10.80) {C};
+\draw[stb] (0.00,7.40) -- (4.20,10.80);
+\node[ca] at (4.20,10.80) {C};
+\draw[stb] (-6.20,-4.20) -- (-9.60,-11.60);
+\node[ca] at (-9.60,-11.60) {C};
+\draw[stb] (6.20,-4.20) -- (9.60,-11.60);
+\node[ca] at (9.60,-11.60) {C};
+\node[font=\fontsize{4.4}{5}\selectfont,text=cPurple] at (2.7,3.9) {$109.5^\circ$};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (0,-8.9) {154 pm};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}DIAMOND}\par
+{\fontsize{5.55}{6.4}\selectfont Every C is $sp^3$; 4 C--C bonds point to a tetrahedron; the network repeats in 3-D.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.00mm,y=1.00mm]
+\draw[stb] (-2.45,0.00) -- (-3.72,2.21);
+\fill[cTeal] (-2.45,0.00) circle (0.42mm);
+\draw[stb] (-3.72,2.21) -- (-6.27,2.21);
+\fill[cTeal] (-3.72,2.21) circle (0.42mm);
+\draw[stb] (-6.27,2.21) -- (-7.55,0.00);
+\fill[cTeal] (-6.27,2.21) circle (0.42mm);
+\draw[stb] (-7.55,0.00) -- (-6.28,-2.21);
+\fill[cTeal] (-7.55,0.00) circle (0.42mm);
+\draw[stb] (-6.28,-2.21) -- (-3.72,-2.21);
+\fill[cTeal] (-6.28,-2.21) circle (0.42mm);
+\draw[stb] (-3.72,-2.21) -- (-2.45,0.00);
+\fill[cTeal] (-3.72,-2.21) circle (0.42mm);
+\draw[stb] (-2.45,4.42) -- (-3.72,6.63);
+\fill[cTeal] (-2.45,4.42) circle (0.42mm);
+\draw[stb] (-3.72,6.63) -- (-6.27,6.63);
+\fill[cTeal] (-3.72,6.63) circle (0.42mm);
+\draw[stb] (-6.27,6.63) -- (-7.55,4.42);
+\fill[cTeal] (-6.27,6.63) circle (0.42mm);
+\draw[stb] (-7.55,4.42) -- (-6.28,2.21);
+\fill[cTeal] (-7.55,4.42) circle (0.42mm);
+\draw[stb] (-6.28,2.21) -- (-3.72,2.21);
+\fill[cTeal] (-6.28,2.21) circle (0.42mm);
+\draw[stb] (-3.72,2.21) -- (-2.45,4.42);
+\fill[cTeal] (-3.72,2.21) circle (0.42mm);
+\draw[stb] (1.37,2.21) -- (0.10,4.42);
+\fill[cTeal] (1.37,2.21) circle (0.42mm);
+\draw[stb] (0.10,4.42) -- (-2.45,4.42);
+\fill[cTeal] (0.10,4.42) circle (0.42mm);
+\draw[stb] (-2.45,4.42) -- (-3.73,2.21);
+\fill[cTeal] (-2.45,4.42) circle (0.42mm);
+\draw[stb] (-3.73,2.21) -- (-2.45,0.00);
+\fill[cTeal] (-3.73,2.21) circle (0.42mm);
+\draw[stb] (-2.45,0.00) -- (0.10,0.00);
+\fill[cTeal] (-2.45,0.00) circle (0.42mm);
+\draw[stb] (0.10,0.00) -- (1.37,2.21);
+\fill[cTeal] (0.10,0.00) circle (0.42mm);
+\draw[stb] (1.37,6.63) -- (0.10,8.83);
+\fill[cTeal] (1.37,6.63) circle (0.42mm);
+\draw[stb] (0.10,8.83) -- (-2.45,8.83);
+\fill[cTeal] (0.10,8.83) circle (0.42mm);
+\draw[stb] (-2.45,8.83) -- (-3.73,6.63);
+\fill[cTeal] (-2.45,8.83) circle (0.42mm);
+\draw[stb] (-3.73,6.63) -- (-2.45,4.42);
+\fill[cTeal] (-3.73,6.63) circle (0.42mm);
+\draw[stb] (-2.45,4.42) -- (0.10,4.42);
+\fill[cTeal] (-2.45,4.42) circle (0.42mm);
+\draw[stb] (0.10,4.42) -- (1.37,6.63);
+\fill[cTeal] (0.10,4.42) circle (0.42mm);
+\draw[stb] (5.20,0.00) -- (3.92,2.21);
+\fill[cTeal] (5.20,0.00) circle (0.42mm);
+\draw[stb] (3.92,2.21) -- (1.38,2.21);
+\fill[cTeal] (3.92,2.21) circle (0.42mm);
+\draw[stb] (1.38,2.21) -- (0.10,0.00);
+\fill[cTeal] (1.38,2.21) circle (0.42mm);
+\draw[stb] (0.10,0.00) -- (1.37,-2.21);
+\fill[cTeal] (0.10,0.00) circle (0.42mm);
+\draw[stb] (1.37,-2.21) -- (3.92,-2.21);
+\fill[cTeal] (1.37,-2.21) circle (0.42mm);
+\draw[stb] (3.92,-2.21) -- (5.20,0.00);
+\fill[cTeal] (3.92,-2.21) circle (0.42mm);
+\draw[stb] (5.20,4.42) -- (3.92,6.63);
+\fill[cTeal] (5.20,4.42) circle (0.42mm);
+\draw[stb] (3.92,6.63) -- (1.38,6.63);
+\fill[cTeal] (3.92,6.63) circle (0.42mm);
+\draw[stb] (1.38,6.63) -- (0.10,4.42);
+\fill[cTeal] (1.38,6.63) circle (0.42mm);
+\draw[stb] (0.10,4.42) -- (1.37,2.21);
+\fill[cTeal] (0.10,4.42) circle (0.42mm);
+\draw[stb] (1.37,2.21) -- (3.92,2.21);
+\fill[cTeal] (1.37,2.21) circle (0.42mm);
+\draw[stb] (3.92,2.21) -- (5.20,4.42);
+\fill[cTeal] (3.92,2.21) circle (0.42mm);
+\draw[<->,>=stealth,muted,line width=0.35pt] (6.2,-0.90) -- (6.2,-7.30);
+\draw[stb] (-2.45,-8.20) -- (-3.72,-5.99);
+\fill[cTeal] (-2.45,-8.20) circle (0.42mm);
+\draw[stb] (-3.72,-5.99) -- (-6.27,-5.99);
+\fill[cTeal] (-3.72,-5.99) circle (0.42mm);
+\draw[stb] (-6.27,-5.99) -- (-7.55,-8.20);
+\fill[cTeal] (-6.27,-5.99) circle (0.42mm);
+\draw[stb] (-7.55,-8.20) -- (-6.28,-10.41);
+\fill[cTeal] (-7.55,-8.20) circle (0.42mm);
+\draw[stb] (-6.28,-10.41) -- (-3.72,-10.41);
+\fill[cTeal] (-6.28,-10.41) circle (0.42mm);
+\draw[stb] (-3.72,-10.41) -- (-2.45,-8.20);
+\fill[cTeal] (-3.72,-10.41) circle (0.42mm);
+\draw[stb] (-2.45,-3.78) -- (-3.72,-1.57);
+\fill[cTeal] (-2.45,-3.78) circle (0.42mm);
+\draw[stb] (-3.72,-1.57) -- (-6.27,-1.57);
+\fill[cTeal] (-3.72,-1.57) circle (0.42mm);
+\draw[stb] (-6.27,-1.57) -- (-7.55,-3.78);
+\fill[cTeal] (-6.27,-1.57) circle (0.42mm);
+\draw[stb] (-7.55,-3.78) -- (-6.28,-5.99);
+\fill[cTeal] (-7.55,-3.78) circle (0.42mm);
+\draw[stb] (-6.28,-5.99) -- (-3.72,-5.99);
+\fill[cTeal] (-6.28,-5.99) circle (0.42mm);
+\draw[stb] (-3.72,-5.99) -- (-2.45,-3.78);
+\fill[cTeal] (-3.72,-5.99) circle (0.42mm);
+\draw[stb] (1.37,-5.99) -- (0.10,-3.78);
+\fill[cTeal] (1.37,-5.99) circle (0.42mm);
+\draw[stb] (0.10,-3.78) -- (-2.45,-3.78);
+\fill[cTeal] (0.10,-3.78) circle (0.42mm);
+\draw[stb] (-2.45,-3.78) -- (-3.73,-5.99);
+\fill[cTeal] (-2.45,-3.78) circle (0.42mm);
+\draw[stb] (-3.73,-5.99) -- (-2.45,-8.20);
+\fill[cTeal] (-3.73,-5.99) circle (0.42mm);
+\draw[stb] (-2.45,-8.20) -- (0.10,-8.20);
+\fill[cTeal] (-2.45,-8.20) circle (0.42mm);
+\draw[stb] (0.10,-8.20) -- (1.37,-5.99);
+\fill[cTeal] (0.10,-8.20) circle (0.42mm);
+\draw[stb] (1.37,-1.57) -- (0.10,0.63);
+\fill[cTeal] (1.37,-1.57) circle (0.42mm);
+\draw[stb] (0.10,0.63) -- (-2.45,0.63);
+\fill[cTeal] (0.10,0.63) circle (0.42mm);
+\draw[stb] (-2.45,0.63) -- (-3.73,-1.57);
+\fill[cTeal] (-2.45,0.63) circle (0.42mm);
+\draw[stb] (-3.73,-1.57) -- (-2.45,-3.78);
+\fill[cTeal] (-3.73,-1.57) circle (0.42mm);
+\draw[stb] (-2.45,-3.78) -- (0.10,-3.78);
+\fill[cTeal] (-2.45,-3.78) circle (0.42mm);
+\draw[stb] (0.10,-3.78) -- (1.37,-1.57);
+\fill[cTeal] (0.10,-3.78) circle (0.42mm);
+\draw[stb] (5.20,-8.20) -- (3.92,-5.99);
+\fill[cTeal] (5.20,-8.20) circle (0.42mm);
+\draw[stb] (3.92,-5.99) -- (1.38,-5.99);
+\fill[cTeal] (3.92,-5.99) circle (0.42mm);
+\draw[stb] (1.38,-5.99) -- (0.10,-8.20);
+\fill[cTeal] (1.38,-5.99) circle (0.42mm);
+\draw[stb] (0.10,-8.20) -- (1.37,-10.41);
+\fill[cTeal] (0.10,-8.20) circle (0.42mm);
+\draw[stb] (1.37,-10.41) -- (3.92,-10.41);
+\fill[cTeal] (1.37,-10.41) circle (0.42mm);
+\draw[stb] (3.92,-10.41) -- (5.20,-8.20);
+\fill[cTeal] (3.92,-10.41) circle (0.42mm);
+\draw[stb] (5.20,-3.78) -- (3.92,-1.57);
+\fill[cTeal] (5.20,-3.78) circle (0.42mm);
+\draw[stb] (3.92,-1.57) -- (1.38,-1.57);
+\fill[cTeal] (3.92,-1.57) circle (0.42mm);
+\draw[stb] (1.38,-1.57) -- (0.10,-3.78);
+\fill[cTeal] (1.38,-1.57) circle (0.42mm);
+\draw[stb] (0.10,-3.78) -- (1.37,-5.99);
+\fill[cTeal] (0.10,-3.78) circle (0.42mm);
+\draw[stb] (1.37,-5.99) -- (3.92,-5.99);
+\fill[cTeal] (1.37,-5.99) circle (0.42mm);
+\draw[stb] (3.92,-5.99) -- (5.20,-3.78);
+\fill[cTeal] (3.92,-5.99) circle (0.42mm);
+\draw[<->,>=stealth,muted,line width=0.35pt] (6.2,-9.10) -- (6.2,-15.50);
+\draw[stb] (-2.45,-16.40) -- (-3.72,-14.19);
+\fill[cTeal] (-2.45,-16.40) circle (0.42mm);
+\draw[stb] (-3.72,-14.19) -- (-6.27,-14.19);
+\fill[cTeal] (-3.72,-14.19) circle (0.42mm);
+\draw[stb] (-6.27,-14.19) -- (-7.55,-16.40);
+\fill[cTeal] (-6.27,-14.19) circle (0.42mm);
+\draw[stb] (-7.55,-16.40) -- (-6.28,-18.61);
+\fill[cTeal] (-7.55,-16.40) circle (0.42mm);
+\draw[stb] (-6.28,-18.61) -- (-3.72,-18.61);
+\fill[cTeal] (-6.28,-18.61) circle (0.42mm);
+\draw[stb] (-3.72,-18.61) -- (-2.45,-16.40);
+\fill[cTeal] (-3.72,-18.61) circle (0.42mm);
+\draw[stb] (-2.45,-11.98) -- (-3.72,-9.77);
+\fill[cTeal] (-2.45,-11.98) circle (0.42mm);
+\draw[stb] (-3.72,-9.77) -- (-6.27,-9.77);
+\fill[cTeal] (-3.72,-9.77) circle (0.42mm);
+\draw[stb] (-6.27,-9.77) -- (-7.55,-11.98);
+\fill[cTeal] (-6.27,-9.77) circle (0.42mm);
+\draw[stb] (-7.55,-11.98) -- (-6.28,-14.19);
+\fill[cTeal] (-7.55,-11.98) circle (0.42mm);
+\draw[stb] (-6.28,-14.19) -- (-3.72,-14.19);
+\fill[cTeal] (-6.28,-14.19) circle (0.42mm);
+\draw[stb] (-3.72,-14.19) -- (-2.45,-11.98);
+\fill[cTeal] (-3.72,-14.19) circle (0.42mm);
+\draw[stb] (1.37,-14.19) -- (0.10,-11.98);
+\fill[cTeal] (1.37,-14.19) circle (0.42mm);
+\draw[stb] (0.10,-11.98) -- (-2.45,-11.98);
+\fill[cTeal] (0.10,-11.98) circle (0.42mm);
+\draw[stb] (-2.45,-11.98) -- (-3.73,-14.19);
+\fill[cTeal] (-2.45,-11.98) circle (0.42mm);
+\draw[stb] (-3.73,-14.19) -- (-2.45,-16.40);
+\fill[cTeal] (-3.73,-14.19) circle (0.42mm);
+\draw[stb] (-2.45,-16.40) -- (0.10,-16.40);
+\fill[cTeal] (-2.45,-16.40) circle (0.42mm);
+\draw[stb] (0.10,-16.40) -- (1.37,-14.19);
+\fill[cTeal] (0.10,-16.40) circle (0.42mm);
+\draw[stb] (1.37,-9.77) -- (0.10,-7.57);
+\fill[cTeal] (1.37,-9.77) circle (0.42mm);
+\draw[stb] (0.10,-7.57) -- (-2.45,-7.57);
+\fill[cTeal] (0.10,-7.57) circle (0.42mm);
+\draw[stb] (-2.45,-7.57) -- (-3.73,-9.77);
+\fill[cTeal] (-2.45,-7.57) circle (0.42mm);
+\draw[stb] (-3.73,-9.77) -- (-2.45,-11.98);
+\fill[cTeal] (-3.73,-9.77) circle (0.42mm);
+\draw[stb] (-2.45,-11.98) -- (0.10,-11.98);
+\fill[cTeal] (-2.45,-11.98) circle (0.42mm);
+\draw[stb] (0.10,-11.98) -- (1.37,-9.77);
+\fill[cTeal] (0.10,-11.98) circle (0.42mm);
+\draw[stb] (5.20,-16.40) -- (3.92,-14.19);
+\fill[cTeal] (5.20,-16.40) circle (0.42mm);
+\draw[stb] (3.92,-14.19) -- (1.38,-14.19);
+\fill[cTeal] (3.92,-14.19) circle (0.42mm);
+\draw[stb] (1.38,-14.19) -- (0.10,-16.40);
+\fill[cTeal] (1.38,-14.19) circle (0.42mm);
+\draw[stb] (0.10,-16.40) -- (1.37,-18.61);
+\fill[cTeal] (0.10,-16.40) circle (0.42mm);
+\draw[stb] (1.37,-18.61) -- (3.92,-18.61);
+\fill[cTeal] (1.37,-18.61) circle (0.42mm);
+\draw[stb] (3.92,-18.61) -- (5.20,-16.40);
+\fill[cTeal] (3.92,-18.61) circle (0.42mm);
+\draw[stb] (5.20,-11.98) -- (3.92,-9.77);
+\fill[cTeal] (5.20,-11.98) circle (0.42mm);
+\draw[stb] (3.92,-9.77) -- (1.38,-9.77);
+\fill[cTeal] (3.92,-9.77) circle (0.42mm);
+\draw[stb] (1.38,-9.77) -- (0.10,-11.98);
+\fill[cTeal] (1.38,-9.77) circle (0.42mm);
+\draw[stb] (0.10,-11.98) -- (1.37,-14.19);
+\fill[cTeal] (0.10,-11.98) circle (0.42mm);
+\draw[stb] (1.37,-14.19) -- (3.92,-14.19);
+\fill[cTeal] (1.37,-14.19) circle (0.42mm);
+\draw[stb] (3.92,-14.19) -- (5.20,-11.98);
+\fill[cTeal] (3.92,-14.19) circle (0.42mm);
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}GRAPHITE}\par
+{\fontsize{5.55}{6.4}\selectfont $sp^2$ honeycomb sheets; 141.5 pm inside a sheet, 340 pm between sheets.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.12mm,y=1.12mm]
+\draw[stb] (-9.92,0.67) -- (-8.26,1.83);
+\draw[stb] (-9.92,0.67) -- (-9.60,-3.22);
+\draw[stb] (-9.92,0.67) -- (-9.60,3.09);
+\draw[stb] (-8.26,1.83) -- (-6.27,-0.91);
+\draw[stb] (-8.26,1.83) -- (-6.27,5.40);
+\draw[stb] (-9.60,-3.22) -- (-7.61,-5.96);
+\draw[stb] (-9.60,-3.22) -- (-9.08,-3.21);
+\draw[stb] (-6.27,-0.91) -- (-5.94,-4.80);
+\draw[stb] (-6.27,-0.91) -- (-3.04,0.98);
+\draw[stb] (-9.60,3.09) -- (-7.61,6.66);
+\draw[stb] (-9.60,3.09) -- (-9.08,0.69);
+\draw[stb] (-6.27,5.40) -- (-5.94,7.82);
+\draw[stb] (-6.27,5.40) -- (-3.04,4.88);
+\draw[stb] (-7.61,-5.96) -- (-5.94,-4.80);
+\draw[stb] (-7.61,-5.96) -- (-5.09,-8.68);
+\draw[stb] (-5.94,-4.80) -- (-2.40,-6.81);
+\draw[stb] (-7.61,6.66) -- (-5.94,7.82);
+\draw[stb] (-7.61,6.66) -- (-5.09,7.84);
+\draw[stb] (-5.94,7.82) -- (-2.40,9.71);
+\draw[stb] (-9.08,-3.21) -- (-9.08,0.69);
+\draw[stb] (-9.08,-3.21) -- (-6.56,-5.93);
+\draw[stb] (-3.04,0.98) -- (-3.04,4.88);
+\draw[stb] (-3.04,0.98) -- (0.50,-1.03);
+\draw[stb] (-9.08,0.69) -- (-6.56,1.86);
+\draw[stb] (-3.04,4.88) -- (0.50,6.77);
+\draw[stb] (-5.09,-8.68) -- (-1.87,-9.21);
+\draw[stb] (-5.09,-8.68) -- (-4.57,-8.67);
+\draw[stb] (-2.40,-6.81) -- (-1.87,-9.21);
+\draw[stb] (-2.40,-6.81) -- (0.83,-4.92);
+\draw[stb] (-5.09,7.84) -- (-4.57,5.44);
+\draw[stb] (-5.09,7.84) -- (-1.87,9.72);
+\draw[stb] (-2.40,9.71) -- (0.83,9.18);
+\draw[stb] (-2.40,9.71) -- (-1.87,9.72);
+\draw[stb] (-6.56,-5.93) -- (-4.57,-8.67);
+\draw[stb] (-6.56,-5.93) -- (-4.05,-4.76);
+\draw[stb] (0.50,-1.03) -- (0.83,-4.92);
+\draw[stb] (0.50,-1.03) -- (4.05,0.86);
+\draw[stb] (-6.56,1.86) -- (-4.57,5.44);
+\draw[stb] (-6.56,1.86) -- (-4.05,-0.86);
+\draw[stb] (0.50,6.77) -- (0.83,9.18);
+\draw[stb] (0.50,6.77) -- (4.05,4.76);
+\draw[stb] (-1.87,-9.21) -- (1.87,-9.72);
+\draw[stb] (-4.57,-8.67) -- (-0.83,-9.18);
+\draw[stb] (0.83,-4.92) -- (4.57,-5.44);
+\draw[stb] (-4.57,5.44) -- (-0.83,4.92);
+\draw[stb] (0.83,9.18) -- (4.57,8.67);
+\draw[stb] (-1.87,9.72) -- (1.87,9.21);
+\draw[stb] (-4.05,-4.76) -- (-4.05,-0.86);
+\draw[stb] (-4.05,-4.76) -- (-0.50,-6.77);
+\draw[stb] (4.05,0.86) -- (4.05,4.76);
+\draw[stb] (4.05,0.86) -- (6.56,-1.86);
+\draw[stb] (-4.05,-0.86) -- (-0.50,1.03);
+\draw[stb] (4.05,4.76) -- (6.56,5.93);
+\draw[stb] (1.87,-9.72) -- (2.40,-9.71);
+\draw[stb] (1.87,-9.72) -- (5.09,-7.84);
+\draw[stb] (-0.83,-9.18) -- (-0.50,-6.77);
+\draw[stb] (-0.83,-9.18) -- (2.40,-9.71);
+\draw[stb] (4.57,-5.44) -- (6.56,-1.86);
+\draw[stb] (4.57,-5.44) -- (5.09,-7.84);
+\draw[stb] (-0.83,4.92) -- (-0.50,1.03);
+\draw[stb] (-0.83,4.92) -- (2.40,6.81);
+\draw[stb] (4.57,8.67) -- (6.56,5.93);
+\draw[stb] (4.57,8.67) -- (5.09,8.68);
+\draw[stb] (1.87,9.21) -- (2.40,6.81);
+\draw[stb] (1.87,9.21) -- (5.09,8.68);
+\draw[stb] (-0.50,-6.77) -- (3.04,-4.88);
+\draw[stb] (6.56,-1.86) -- (9.08,-0.69);
+\draw[stb] (-0.50,1.03) -- (3.04,-0.98);
+\draw[stb] (6.56,5.93) -- (9.08,3.21);
+\draw[stb] (2.40,-9.71) -- (5.94,-7.82);
+\draw[stb] (5.09,-7.84) -- (7.61,-6.66);
+\draw[stb] (2.40,6.81) -- (5.94,4.80);
+\draw[stb] (5.09,8.68) -- (7.61,5.96);
+\draw[stb] (3.04,-4.88) -- (3.04,-0.98);
+\draw[stb] (3.04,-4.88) -- (6.27,-5.40);
+\draw[stb] (9.08,-0.69) -- (9.08,3.21);
+\draw[stb] (9.08,-0.69) -- (9.60,-3.09);
+\draw[stb] (3.04,-0.98) -- (6.27,0.91);
+\draw[stb] (9.08,3.21) -- (9.60,3.22);
+\draw[stb] (5.94,-7.82) -- (7.61,-6.66);
+\draw[stb] (5.94,-7.82) -- (6.27,-5.40);
+\draw[stb] (7.61,-6.66) -- (9.60,-3.09);
+\draw[stb] (5.94,4.80) -- (7.61,5.96);
+\draw[stb] (5.94,4.80) -- (6.27,0.91);
+\draw[stb] (7.61,5.96) -- (9.60,3.22);
+\draw[stb] (6.27,-5.40) -- (8.26,-1.83);
+\draw[stb] (9.60,-3.09) -- (9.92,-0.67);
+\draw[stb] (6.27,0.91) -- (8.26,-1.83);
+\draw[stb] (9.60,3.22) -- (9.92,-0.67);
+\draw[stb] (8.26,-1.83) -- (9.92,-0.67);
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}BUCKMINSTERFULLERENE}\par
+{\fontsize{5.55}{6.4}\selectfont Truncated icosahedron: 60 vertices, 20 hexagons and 12 pentagons.\par}
+\end{minipage}\par\vspace{2.6mm}
+\\
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.10mm,y=1.10mm]
+\draw[stb] (-6.20,0.42) -- (0.00,0.42);
+\draw[stb] (-6.20,-0.42) -- (0.00,-0.42);
+\draw[stb] (0.00,0.42) -- (6.20,0.42);
+\draw[stb] (0.00,-0.42) -- (6.20,-0.42);
+\node[oa] at (-6.20,0.00) {O};
+\node[ca] at (0.00,0.00) {C};
+\node[oa] at (6.20,0.00) {O};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-2.9) {115 pm};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}CARBON DIOXIDE}\par
+{\fontsize{5.55}{6.4}\selectfont $sp$, linear O=C=O; two equal bonds, 115 pm, zero dipole.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.10mm,y=1.10mm]
+\draw[stb] (0.00,5.40) -- (3.82,3.82);
+\draw[stb] (3.82,3.82) -- (5.40,0.00);
+\draw[stb] (5.40,0.00) -- (3.82,-3.82);
+\draw[stb] (3.82,-3.82) -- (0.00,-5.40);
+\draw[stb] (0.00,-5.40) -- (-3.82,-3.82);
+\draw[stb] (-3.82,-3.82) -- (-5.40,0.00);
+\draw[stb] (-5.40,0.00) -- (-3.82,3.82);
+\draw[stb] (-3.82,3.82) -- (0.00,5.40);
+\node[sia] at (0.00,5.40) {Si};
+\node[oa] at (3.82,3.82) {O};
+\node[sia] at (5.40,0.00) {Si};
+\node[oa] at (3.82,-3.82) {O};
+\node[sia] at (0.00,-5.40) {Si};
+\node[oa] at (-3.82,-3.82) {O};
+\node[sia] at (-5.40,0.00) {Si};
+\node[oa] at (-3.82,3.82) {O};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-7.5) {8-membered ring: each Si 4 O, each O 2 Si};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}SILICON DIOXIDE}\par
+{\fontsize{5.55}{6.4}\selectfont Each Si has 4 O; each O bridges 2 Si; 8-membered rings in 3-D.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.05mm,y=1.05mm]
+\draw[stb] (-7.50,0.00) -- (-2.50,0.00);
+\draw[stb] (-2.50,0.00) -- (2.50,0.00);
+\draw[stb] (2.50,0.00) -- (7.50,0.00);
+\node[sia] at (-7.50,0.00) {Si};
+\node[oa] at (-2.50,0.00) {O};
+\node[sia] at (2.50,0.00) {Si};
+\node[oa] at (7.50,0.00) {O};
+\draw[stb] (-7.50,0.40) -- (-8.70,3.40);
+\node[font=\fontsize{4.2}{5}\selectfont] at (-9.00,4.00) {CH$_3$};
+\draw[stb] (-7.50,-0.40) -- (-8.70,-3.40);
+\node[font=\fontsize{4.2}{5}\selectfont] at (-9.00,-4.00) {CH$_3$};
+\draw[stb] (2.50,0.40) -- (1.30,3.40);
+\node[font=\fontsize{4.2}{5}\selectfont] at (1.00,4.00) {CH$_3$};
+\draw[stb] (2.50,-0.40) -- (1.30,-3.40);
+\node[font=\fontsize{4.2}{5}\selectfont] at (1.00,-4.00) {CH$_3$};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-5.6) {Si--O backbone, organic side groups};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}SILICONE}\par
+{\fontsize{5.55}{6.4}\selectfont Si--O backbone with two organic groups on every Si; a polymer.\par}
+\end{minipage}\par\vspace{2.6mm}
+\\
+\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.05mm,y=1.05mm]
+\draw[stb] (-5.20,0.00) -- (4.40,0.00);
+\draw[stb] (-5.20,0.50) -- (4.40,0.50);
+\draw[stb] (-5.20,-0.50) -- (4.40,-0.50);
+\node[ca] at (-6.20,0.00) {C};
+\node[oa] at (5.40,0.00) {O};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-2.7) {113 pm; linear, $sp$};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}CARBON MONOXIDE}\par
+{\fontsize{5.55}{6.4}\selectfont C$\equiv$O: triple bond, 113 pm, linear; binds haemoglobin.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.00mm,y=1.00mm]
+\draw[stb] (0.00,0.00) -- (0.00,6.40);
+\draw[stb] (0.00,0.00) -- (-5.40,-3.40);
+\draw[stb] (0.00,0.00) -- (5.40,-3.40);
+\draw[stb] (0.00,0.00) -- (0.00,-6.20);
+\node[sia] at (0.00,0.00) {Si};
+\node[ca] at (0.00,6.40) {C};
+\node[ca] at (-5.40,-3.40) {C};
+\node[ca] at (5.40,-3.40) {C};
+\node[ca] at (0.00,-6.20) {C};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}SILICON CARBIDE}\par
+{\fontsize{5.55}{6.4}\selectfont Every Si tetrahedral to 4 C; diamond-like network; abrasive.\par}
+\end{minipage}\par\vspace{2.6mm}
+ & \noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1.00mm,y=1.00mm]
+\draw[stb] (0.00,0.00) -- (0.00,6.40);
+\draw[stb] (0.00,0.00) -- (-5.40,-3.40);
+\draw[stb] (0.00,0.00) -- (5.40,-3.40);
+\draw[stb] (0.00,0.00) -- (0.00,-6.20);
+\node[oa] at (0.00,6.40) {O};
+\node[oa] at (-5.40,-3.40) {O};
+\node[oa] at (5.40,-3.40) {O};
+\node[oa] at (0.00,-6.20) {O};
+\node[sia] at (0.00,0.00) {Si};
+\node[font=\fontsize{4.4}{5.2}\selectfont,text=navy] at (7.6,0.8) {\ch{SiO4^4-}};
+\end{tikzpicture}\par
+{\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}SILICATE ION}\par
+{\fontsize{5.55}{6.4}\selectfont \ch{SiO4^4-} tetrahedron; sharing corners builds chains, sheets and 3-D networks.\par}
+\end{minipage}\par\vspace{2.6mm}
+\\
+\end{tabular}\par}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}WHAT THE DRAWING MUST SHOW}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}one line per structure}
+
+\vspace{0.8mm}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}X>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\hline
+{\bfseries\color{navy}Structure} & {\bfseries\color{navy}What the drawing must show} & {\bfseries\color{navy}Label}\\
+\hline
+\rowcolor{gray!8}Diamond & C at every vertex of a tetrahedron; bonds continue in 3-D; no molecule & 154 pm; 109.5$^\circ$\\
+Graphite & Planar hexagons in layers; one delocalised $\pi$ electron per C & 141.5 pm; 340 pm gap\\
+\rowcolor{gray!8}\ch{C60} & A pentagon ring surrounded by hexagons, closed into a cage & 60 C; 12 five-rings; 20 six-rings\\
+\ch{CO2} & O=C=O drawn straight, both C=O equal & 115 pm; 180$^\circ$\\
+\rowcolor{gray!8}\ch{SiO2} & Si tetrahedron, O at every bridge, ring of 8 atoms & Si--O--Si; no discrete molecule\\
+Silicone & Si--O--Si chain, two R groups per Si & $(\ch{R2SiO})_n$; R = \ch{CH3} or \ch{C6H5}\\
+\end{tabularx}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cRed}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cRed}DRAWING TRAPS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}where marks are lost}
+
+\vspace{0.6mm}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{multicols}{2}
+\begin{itemize}
+\item Diamond is a \kw{network solid}: never draw discrete molecules, and remember there are \kw{no free electrons} $\Rightarrow$ insulator.
+\item Graphite conducts \kw{along the sheet}; the 340 pm gap is a van der Waals gap, not a bond. Do not draw bonds across it.
+\item \ch{C60} has \kw{two} C--C lengths (143.5 and 138.3 pm) --- not one. It is a molecule, not a network.
+\item \ch{CO2} is \kw{linear with equal bonds} $\Rightarrow$ zero dipole even though each C=O is polar.
+\item \ch{SiO2} is an \kw{empirical formula}; each O is shared by two Si, so the ratio is 1:2.
+\item Silicones are \kw{polymers}, not small molecules; the repeat unit is \ch{R2SiO}.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cTeal}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cTeal}NUMBERS THE DRAWING CARRIES}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}learn as a set}
+
+\vspace{0.6mm}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{multicols}{3}
+\begin{itemize}
+\item C--C: diamond \val{154 pm}; graphite \val{141.5 pm}; \ch{C60} \val{143.5} and \val{138.3 pm}.
+\item C=C \val{134 pm}; C$\equiv$C \val{120 pm}; graphite interlayer \val{340 pm}.
+\item Angles: diamond \val{109.5}$^\circ$; graphite \val{120}$^\circ$; \ch{CO2} \val{180}$^\circ$.
+\item \ch{C60}: \val{60} vertices, \val{90} edges, \val{32} faces (\val{12} pentagons + \val{20} hexagons).
+\item \ch{CO2}: C--O \val{115 pm}; \ch{SiO2}: \val{8}-membered rings.
+\item $\Delta_fH^\circ$: graphite \val{0}; diamond \val{+1.90}; \ch{C60} \val{+38.1} kJ\,mol$^{-1}$.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}THREE STEPS FOR EACH DRAWING}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}draw it once, then repeat from memory}
+
+\vspace{0.6mm}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{multicols}{3}
+\textbf{Diamond.} Draw one C; four bonds to the corners of a tetrahedron; repeat the same tetrahedron from every corner. Label 154 pm and 109.5$^\circ$.
+
+\columnbreak
+
+\textbf{Graphite.} Draw one hexagon; tile hexagons edge-to-edge into a sheet; stack three sheets with a sideways offset. Label 141.5 pm and the 340 pm gap.
+
+\columnbreak
+
+\textbf{\ch{C60}.} Draw a pentagon; add five hexagons around it; close the rim with five more pentagons. Label 60 C, 12 five-rings, 20 six-rings.
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGreen}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cGreen}SELF-CHECK --- LABEL THE DRAWING}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}answers in bold}
+
+\vspace{0.6mm}
+{\fontsize{6.55}{7.7}\selectfont
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=5mm,itemsep=0.35mm]
+\item How many C--C bonds per C in diamond? \textbf{4.}
+\item Why does graphite conduct? \textbf{Delocalised $\pi$ electron along the sheet.}
+\item How many rings meet at one C in \ch{C60}? \textbf{3: one pentagon + two hexagons.}
+\item Why is \ch{CO2} nonpolar? \textbf{Linear and both C=O equal.}
+\item Ring size in \ch{SiO2}? \textbf{8 atoms: 4 Si + 4 O.}
+\item Repeat unit of a silicone? \textbf{\ch{R2SiO}.}
+\item Thermodynamically most stable allotrope? \textbf{Graphite.}
+\item Why is diamond an insulator? \textbf{No free electrons.}
+\end{enumerate}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}STRUCTURE $\to$ PROPERTY}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}the one-line link the examiner wants}
+
+\vspace{0.6mm}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.5mm}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}X>{\raggedright\arraybackslash}p{0.40\linewidth}@{}}
+\hline
+{\bfseries\color{navy}Structure} & {\bfseries\color{navy}Property it explains} & {\bfseries\color{navy}Reason}\\
+\hline
+\rowcolor{gray!8}Diamond & hardest; insulator & 3-D covalent network; no free electrons\\
+Graphite & soft; conducts & layers slide; delocalised $\pi$ along the sheet\\
+\rowcolor{gray!8}\ch{C60} & molecular; aromatic & closed cage with delocalised $\pi$\\
+\ch{CO2} & nonpolar gas & linear; two equal C=O\\
+\rowcolor{gray!8}\ch{SiO2} & high m.p.; unreactive & 3-D Si--O network\\
+Silicone & hydrophobic; stable & Si--O backbone + nonpolar R groups\\
+\end{tabularx}}
+\end{plainbox}
+
+
+%  PAGE 5 : DEFINITIONS, SELF-CHECK, INDEX
+% ======================================================================
+\newpage
+\sechead{05}{DEFINITIONS, SELF-CHECK \& INDEX}{one-liners \textperiodcentered\ recall \textperiodcentered\ JEE traps \textperiodcentered\ every compound named}
+
+\begin{multicols}{2}
+
+\begin{note}{DEFINITIONS IN ONE LINE}{cBlue}
+\begin{itemize}
+\item \kw{Allotropy} --- existence of an element in two or more forms with different physical but similar chemical properties.
+\item \kw{Catenation} --- self-linking of atoms into chains or rings.
+\item \kw{Inert pair effect} --- reluctance of the \ch{ns^2} pair to take part in bonding, so the lower state (+2) stabilises down the group.
+\item \kw{p$\pi$--p$\pi$ bond} --- side-on overlap of two p orbitals (C=C, C=O, C$\equiv$N).
+\item \kw{Electron precise} --- molecule with exactly 8 electrons around the central atom (e.g.\ \ch{CCl4}); neither Lewis acid nor base.
+\item \kw{Water gas} --- \ch{CO + H2} from steam over hot coke.
+\item \kw{Producer gas} --- \ch{CO + N2} from air over hot coke.
+\item \kw{Silicone} --- organosilicon polymer with \ch{(R2SiO)} repeat unit.
+\item \kw{Zeolite} --- aluminosilicate with Al substituted for Si, balanced by cations; catalyst/ion exchanger.
+\end{itemize}
+\end{note}
+
+\begin{note}{SELF-CHECK (answers in bold)}{cRed}
+\begin{enumerate}
+\item Why is $\Delta_iH_1$ of group 14 higher than group 13? \textbf{Higher $Z_{\text{eff}}$ / smaller size.}
+\item Why does C form no \ch{C^{4+}}? \textbf{Sum of 4 IEs is very high; bonds are covalent.}
+\item Why is \ch{PbCl4} a strong oxidising agent? \textbf{\ch{Pb^{4+}} readily gains electrons $\to$ \ch{Pb^{2+}} (inert pair).}
+\item Why does \ch{PbI4} not exist? \textbf{Pb--I bond energy too low to unpair \ch{6s^2}.}
+\item Why is \ch{SiCl6^2-} unknown but \ch{SiF6^2-} known? \textbf{Six large \ch{Cl^-} cannot fit around \ch{Si^{4+}}.}
+\item Why is diamond hard but graphite soft? \textbf{3-D covalent network vs layers held by van der Waals.}
+\item Why does graphite conduct? \textbf{Delocalised $\pi$ electrons mobile along the sheet.}
+\item Why is \ch{CO} poisonous? \textbf{Binds haemoglobin $\approx$300$\times$ more strongly than \ch{O2}.}
+\item Why is \ch{CO2} not poisonous but a greenhouse gas? \textbf{Not a haem binder; absorbs IR, traps heat.}
+\item Which group 14 dioxides are amphoteric? \textbf{\ch{SnO2} and \ch{PbO2}.}
+\end{enumerate}
+\end{note}
+
+\columnbreak
+
+\begin{note}{JEE-STYLE CHECK}{cRed}
+\begin{enumerate}
+\item Most acidic dioxide of group 14: \textbf{\ch{CO2} (C)}.
+\item Element commonly found in +2 state: \textbf{Pb}.
+\item Semiconductors: \textbf{Si and Ge}.
+\item Hybridisation of C in diamond / graphite / \ch{CO3^2-}: \textbf{$sp^3$ / $sp^2$ / $sp^2$}.
+\item Shape of \ch{CO2}: \textbf{linear}, C--O 115 pm, zero dipole.
+\item Number of five-membered rings in \ch{C60}: \textbf{12} (and 20 six-membered).
+\item Thermodynamically most stable form of carbon: \textbf{graphite}.
+\item \ch{SiO2} is attacked by: \textbf{HF and NaOH only}.
+\item \ch{SiCl4} hydrolysis product: \textbf{\ch{Si(OH)4} + HCl}.
+\item Catenation order: \textbf{C $\gg$ Si $>$ Ge $\approx$ Sn $>$ Pb}.
+\end{enumerate}
+\end{note}
+
+\begin{note}{TRAPS \& ONE-LINERS}{cOrange}
+\begin{itemize}
+\item \ch{CO} is \kw{neutral}; \ch{CO2} is \kw{acidic}; \ch{GeO} acidic; \ch{SnO}, \ch{PbO} amphoteric.
+\item \ch{Sn^{2+}} is \kw{reducing}; \ch{Pb^{4+}} is \kw{oxidising}.
+\item Diamond is an \kw{insulator}; graphite conducts \kw{along layers}, not across them.
+\item \ch{CCl4} does \kw{not} hydrolyse (no d orbitals); \ch{SiCl4} does.
+\item \ch{SnF4}, \ch{PbF4} are \kw{ionic}; other \ch{MX4} covalent.
+\item Silicones are \kw{hydrophobic}; zeolites are \kw{hydrated ion exchangers}.
+\item \ch{SiO2} is \kw{not} attacked by ordinary acids --- only HF.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  COMPOUND & ION INDEX
+% ======================================================================
+{\fontsize{6.7}{7.8}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.2mm,before skip=0mm]
+{\fontsize{7.7}{9}\selectfont\bfseries\color{cGrey}COMPOUND \& ION INDEX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}everything named in these notes, with its one-line role}
+
+\vspace{0.7mm}
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.155\linewidth}X>{\raggedright\arraybackslash}p{0.155\linewidth}X@{}}
+\cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role & \cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role\\
+\ch{CO} & carbon monoxide; neutral, reducing, poisonous & \ch{CO2} & carbon dioxide; acidic, greenhouse\\
+\ch{H2CO3} & carbonic acid; weak dibasic & \ch{HCO3^-} & bicarbonate; blood buffer\\
+\ch{CO3^2-} & carbonate ion & \ch{SiO2} & silica; 3-D network, quartz\\
+\ch{SiO4^4-} & silicate tetrahedron; basic unit & \ch{Na2SiO3} & sodium silicate (water glass)\\
+\ch{SiF4} & silicon tetrafluoride & \ch{SiF6^2-} & hexafluorosilicate; known\\
+\ch{SiCl4} & silicon tetrachloride; hydrolyses & \ch{Si(OH)4} & silicic acid; hydrolysis product\\
+\ch{SiCl6^2-} & hypothetical; does not exist & \ch{GeCl6^2-} & hexachlorogermanate; exists\\
+\ch{SnO}, \ch{SnO2} & tin(II)/(IV) oxide; amphoteric & \ch{PbO}, \ch{PbO2} & lead(II)/(IV) oxide; amphoteric\\
+\ch{SnF4} & tin(IV) fluoride; ionic & \ch{PbF4} & lead(IV) fluoride; ionic\\
+\ch{PbCl2} & lead(II) chloride; stable & \ch{PbCl4} & lead(IV) chloride; strong oxidant\\
+\ch{PbI4} & does not exist & \ch{Sn(OH)6^2-} & hexahydroxostannate(IV)\\
+\ch{CCl4} & carbon tetrachloride; no hydrolysis & \ch{CH4} & methane; +4 C\\
+\ch{C60} & buckminsterfullerene; soccer ball & \ch{C70} & fullerene; ellipsoid\\
+\ch{(R2SiO)} & silicone repeat unit & \ch{(CH3)2SiCl2} & dimethyldichlorosilane; silicone monomer\\
+\ch{(CH3)3SiCl} & chain terminator & \ch{CH3SiCl3} & methyltrichlorosilane\\
+\ch{SnO2} & cassiterite (ore) & \ch{PbS} & galena (ore)\\
+\ch{Na2B4O7} & borax (group 13 link) & \ch{Al2O3} & alumina (group 13 link)\\
+\ch{Si}, \ch{Ge} & semiconductors & \ch{Fl} & flerovium; synthetic, $Z=114$\\
+\end{tabularx}
+\end{tcolorbox}}
+
+
+
+\vspace{1.2mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}RAPID-FIRE RECALL}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}cover the right side and answer aloud}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.05}\selectfont
+\begin{multicols}{3}
+\begin{itemize}
+\item Diamond: $sp^3$, C--C 154 pm, insulator.
+\item Graphite: $sp^2$, 141.5 pm, conducts along layers.
+\item \ch{C60}: 20 six- + 12 five-membered rings.
+\item Thermodynamic allotrope: graphite ($\Delta_fH^\circ=0$).
+\item \ch{CO} neutral; \ch{CO2} acidic.
+\item \ch{SnO2}, \ch{PbO2}: amphoteric.
+\item \ch{SnO}, \ch{PbO}: amphoteric.
+\item \ch{GeO}: acidic; \ch{CO}: neutral.
+\item \ch{PbI4} does not exist.
+\item \ch{SiCl4} hydrolyses; \ch{CCl4} does not.
+\item \ch{SiO2} attacked only by HF / NaOH.
+\item Silicones: \ch{(R2SiO)_n}, hydrophobic.
+\item Zeolites: aluminosilicates, ion exchangers.
+\item Catenation: C $\gg$ Si $>$ Ge $\approx$ Sn.
+\item +2 stability: Ge $<$ Sn $<$ Pb.
+\item \ch{SnF4}, \ch{PbF4}: ionic; rest covalent.
+\item Most acidic dioxide: \ch{CO2}.
+\item Semiconductors: Si, Ge.
+\end{itemize}
+\end{multicols}}
+\end{plainbox}
+
+\vspace{1.2mm}
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}SELF-CHECK ROUND 2}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}answers in bold}
+
+\vspace{0.5mm}
+{\fontsize{6.8}{7.95}\selectfont
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=5mm,itemsep=0.4mm]
+\item Which allotrope conducts along the sheet? \textbf{Graphite.}
+\item Why is \ch{CCl4} not a Lewis acid? \textbf{Octet complete.}
+\item Why does \ch{SiCl4} hydrolyse but \ch{CCl4} not? \textbf{Si has d orbitals to accept the water lone pair.}
+\item Which oxide is amphoteric in both +2 and +4 states? \ch{SnO}, \ch{SnO2}, \ch{PbO2}.
+\item Why is \ch{PbI4} unknown? \textbf{\ch{Pb^{4+}} oxidises \ch{I^-}.}
+\item Bond length in \ch{CO2}? \textbf{115 pm, equal.}
+\item Why is \ch{CO} poisonous? \textbf{Binds haemoglobin $\sim$300 times stronger than \ch{O2}.}
+\item What is the basic unit of silicates? \textbf{\ch{SiO4^4-} tetrahedron.}
+\item Why are zeolites ion exchangers? \textbf{Lattice negative charge needs cations.}
+\item Why is graphite a lubricant? \textbf{Layers slide on van der Waals gaps.}
+\end{enumerate}
+\end{multicols}}
+\end{plainbox}
+
+\end{document}
