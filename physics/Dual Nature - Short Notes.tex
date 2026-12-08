@@ -194,7 +194,161 @@ Davisson and Germer (1927) scattered electrons from a nickel crystal. At $V=54$ 
 \newpage
 
 % ======================================================================
-%  PAGE 2 : FORMULA SHEET, TRAPS, NUMBERS
+%  PAGE 2 : CONCEPTS AND DEFINITIONS
+% ======================================================================
+\sectionhead{CONCEPTS \& DEFINITIONS}{the physics behind the formulas \textperiodcentered\ every term used in this chapter}
+
+\begin{plainbox}{cBlue}
+{\fontsize{8.0}{9.5}\selectfont\bfseries\color{navy}THE PHOTOELECTRIC EFFECT: THE PHYSICAL STORY}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}one photon $\to$ one electron, in one event}
+
+{\fontsize{7.0}{8.5}\selectfont
+Light is not a continuous stream of energy; it arrives as \kw{photons}. A photon of frequency $\nu$ carries energy $h\nu$ and momentum $h/\lambda$. When it strikes a metal, it is absorbed by a single electron near the surface. The electron must spend at least the \kw{work function} $\phi_0$ to escape the attractive potential of the metal. If $h\nu>\phi_0$, it emerges with kinetic energy $K=h\nu-\phi_0$. Electrons deeper in the metal lose part of this energy in collisions on the way out, so the emitted electrons have a spread of kinetic energies from zero up to a well-defined maximum
+\fml{K_{\max}=h\nu-\phi_0.}
+The \kw{stopping potential} $V_0$ is the reverse voltage that just stops the fastest electrons, so $eV_0=K_{\max}$. Slower electrons are stopped by a smaller reverse voltage; at $V=-V_0$ the current becomes zero.
+
+\textbf{Why current and energy behave differently.} The number of photoelectrons per second is proportional to the number of photons per second, i.e.\ to the intensity at fixed frequency. It does not depend on the energy of each photon. That is why brighter light gives a larger \kw{saturation current} but the same stopping potential. Frequency sets the energy per photon, so it sets $K_{\max}$ and $V_0$; intensity sets the number of photons, so it sets the current. At fixed intensity in W\,m$^{-2}$, raising $\nu$ actually \emph{reduces} the photon flux $I/h\nu$, and hence the saturation current.
+
+The emission is \kw{instantaneous} because absorption is a single-photon event; no energy has to be accumulated over time. Below $\nu_0=\phi_0/h$ no single photon has enough energy, so no electron can escape, however intense the beam.
+}
+\end{plainbox}
+
+\vspace{1.0mm}
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{WHY THE CLASSICAL WAVE PICTURE FAILS}{cRed}
+A wave spreads energy continuously over its wavefront. The energy incident on one atom of cross-section $A\sim10^{-20}$ m$^2$ in time $t$ is $IAt$. To accumulate $2$ eV $=3.2\times10^{-19}$ J at $I=1$ W\,m$^{-2}$ would take
+\fml{t=\frac{3.2\times10^{-19}}{(1)(10^{-20})}\approx32\ \text{s};}
+at a realistic $1$ mW\,m$^{-2}$ it would take about 9 hours. Experiment finds emission within a nanosecond. The wave picture also predicts no threshold and $K_{\max}\propto I$, both false. A photon delivers its energy at once, so the delay disappears.
+\end{note}
+
+% ======================================================================
+\begin{note}{DEFINITIONS: LIGHT \& PHOTONS}{cPurple}
+\dfn{Radiation}{energy travelling through space as electromagnetic waves or photons.}
+\dfn{Quantum}{the smallest discrete amount of a physical quantity; for light, the photon.}
+\dfn{Photon}{the quantum of electromagnetic radiation: energy $h\nu$, momentum $h/\lambda$, zero rest mass, speed $c$.}
+\dfn{Intensity}{energy crossing unit area per unit time; $I=Nh\nu/A$ for $N$ photons per second over area $A$.}
+\dfn{Photon flux}{number of photons crossing unit area per unit time, equal to $I/h\nu$.}
+\dfn{Electron volt}{energy gained by an electron accelerated through 1 V; $1$ eV $=1.6\times10^{-19}$ J.}
+\dfn{Planck constant}{$h=6.63\times10^{-34}$ J\,s; the constant relating photon energy to frequency.}
+\end{note}
+
+% ======================================================================
+\begin{note}{DEFINITIONS: PHOTOELECTRICITY}{cBlue}
+\dfn{Photoelectric effect}{emission of electrons from a metal surface when light of frequency above a threshold falls on it.}
+\dfn{Photoelectrons}{the electrons ejected in the photoelectric effect.}
+\dfn{Work function $\phi_0$}{minimum energy needed to remove an electron from the metal surface.}
+\dfn{Threshold frequency $\nu_0$}{minimum frequency that can eject electrons; $\nu_0=\phi_0/h$.}
+\dfn{Threshold wavelength $\lambda_0$}{maximum wavelength that can eject electrons; $\lambda_0=hc/\phi_0$.}
+\dfn{Photocurrent}{current carried by photoelectrons collected at the anode.}
+\dfn{Saturation current}{maximum photocurrent, when every emitted electron reaches the anode.}
+\dfn{Stopping potential $V_0$}{reverse potential that just stops the fastest photoelectrons; $eV_0=K_{\max}$.}
+\dfn{$K_{\max}$}{maximum kinetic energy of an emitted photoelectron.}
+\end{note}
+
+% ======================================================================
+\begin{note}{DEFINITIONS: MATTER WAVES \& UNCERTAINTY}{cTeal}
+\dfn{de Broglie wavelength}{wavelength associated with a moving particle, $\lambda=h/p$.}
+\dfn{Matter wave}{the wave associated with a material particle, with $\lambda=h/p$.}
+\dfn{Wave packet}{a superposition of waves confined to a region; it has a spread of wavelengths and momenta.}
+\dfn{Davisson--Germer experiment}{electron diffraction from a nickel crystal, confirming $\lambda=h/p$.}
+\dfn{Uncertainty principle}{$\Delta x\,\Delta p\ge\hbar/2$: position and momentum cannot both be sharply defined.}
+\dfn{Wave--particle duality}{light and matter show wave or particle behaviour depending on the experiment.}
+\dfn{Complementarity}{the wave and particle aspects are complementary; one experiment reveals one aspect, not both.}
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 3 : ADVANCED JEE NOTES
+% ======================================================================
+\sectionhead{ADVANCED JEE NOTES}{relativistic photons, graphs, wave packets, uncertainty, misconceptions}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{PHOTON KINEMATICS \& RADIATION PRESSURE}{cPurple}
+For a particle of rest mass $m$,
+\fml{E^2=p^2c^2+m^2c^4.}
+A photon has $m=0$, so $E=pc$ and
+\fml{p=\frac{E}{c}=\frac{h\nu}{c}=\frac{h}{\lambda}.}
+The ``mass'' $m=E/c^2$ is a relativistic inertia, not a rest mass: a photon can never be brought to rest.
+
+A beam of power $P$ carries momentum $P/c$ per second. If it is absorbed by a surface, the force is $P/c$; if it is reflected back, the momentum change is $2P/c$. For a beam of area $A$, the radiation pressure is $I/c$ (absorbed) or $2I/c$ (reflected). This is the photon picture of radiation pressure.
+\end{note}
+
+% ======================================================================
+\begin{note}{PHOTOELECTRIC GRAPHS: READ THEM LIKE A PRO}{cBlue}
+\begin{itemize}
+\item $I$--$V$ curves at two intensities: same $V_0$, different saturation currents. $I_{\text{sat}}\propto$ photon flux.
+\item $K_{\max}$--$\nu$: straight line of slope $h$; intercept on the $\nu$-axis is $\nu_0$; intercept on the $K_{\max}$-axis is $-\phi_0$.
+\item $V_0$--$\nu$: straight line of slope $h/e$; intercept is $-\phi_0/e$. All metals give parallel lines.
+\item Increasing intensity at fixed $\nu$: $I_{\text{sat}}$ increases, $K_{\max}$ and $V_0$ unchanged.
+\item Increasing $\nu$ at fixed intensity in W\,m$^{-2}$: $K_{\max}$ and $V_0$ increase, but the photon flux $I/h\nu$ decreases, so $I_{\text{sat}}$ falls.
+\item Below $\nu_0$: no current at any intensity or voltage.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{MATTER WAVES: PHASE, GROUP \& RELATIVITY}{cTeal}
+For a non-relativistic particle,
+\fml{\lambda=\frac{h}{p}=\frac{h}{\sqrt{2mK}}=\frac{h}{\sqrt{2mqV}}.}
+At high accelerating voltages the electron is relativistic:
+\fml{p=\frac{1}{c}\sqrt{K^2+2m_ec^2K},\qquad \lambda=\frac{h}{p}.}
+At $100$ kV the non-relativistic formula gives $0.00388$ nm; the relativistic value is about $0.0037$ nm. Use the correction only when $K$ is a significant fraction of $m_ec^2=511$ keV.
+
+A matter wave is a \kw{wave packet}: many wavelengths superpose to localise the particle. The group velocity of the packet equals the particle velocity $v$; the phase velocity is $c^2/v$ (greater than $c$, but it carries no signal). For diffraction from crystal planes, Bragg's law $2d\sin\theta=n\lambda$ gives the directions of the maxima.
+\end{note}
+
+% ======================================================================
+\begin{note}{UNCERTAINTY: WHAT IT REALLY MEANS}{cGreen}
+\fml{\Delta x\,\Delta p\ge\frac{\hbar}{2},\qquad \Delta E\,\Delta t\ge\frac{\hbar}{2}.}
+The first relation is not about clumsy instruments. A wave packet of width $\Delta x$ is built from a range of wave numbers $\Delta k\ge1/(2\Delta x)$; multiplying by $\Delta p=\hbar\,\Delta k$ gives the bound. A particle with a perfectly known momentum is a plane wave extending over all space, so $\Delta x\to\infty$.
+
+Consequences: an electron cannot have a definite trajectory, so Bohr's circular orbit is only a semiclassical picture. Confining an electron to $\Delta x\sim10^{-10}$ m gives $\Delta p\sim5\times10^{-25}$ kg\,m\,s$^{-1}$ and a speed spread $\sim5\times10^5$ m\,s$^{-1}$. The energy--time relation explains the natural width of spectral lines: a state of lifetime $\tau$ has energy uncertainty $\sim\hbar/(2\tau)$.
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{MISCONCEPTIONS THAT COST MARKS}{cRed}
+\begin{itemize}
+\item \kw{``Brighter light gives faster electrons.''} False: it gives \emph{more} electrons; $K_{\max}$ depends on $\nu$, not intensity.
+\item \kw{``Below threshold, wait longer or increase intensity.''} False: one photon still has $h\nu<\phi_0$; no emission ever.
+\item \kw{``$V_0$ is the energy of all photoelectrons.''} False: it measures only the fastest ones; the spectrum extends down to zero.
+\item \kw{``A photon has no mass, so no momentum.''} False: $p=h/\lambda=E/c$; zero rest mass does not mean zero momentum.
+\item \kw{``de Broglie waves are electromagnetic waves.''} False: they are matter waves; no electric or magnetic field is involved.
+\item \kw{``Uncertainty is due to bad measuring devices.''} False: it is intrinsic to wave packets.
+\item \kw{``Both wave and particle behaviour appear in one experiment.''} False: they are complementary; one experiment reveals one aspect.
+\item \kw{``Raising frequency at fixed intensity raises the current.''} False: fewer photons per second means a smaller saturation current.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ADVANCED WORKED EXAMPLES}{cOrange}
+\textbf{1. Photon flux and current.} A $1$ mW beam at $500$ nm has photon rate
+\fml{N=\frac{P\lambda}{hc}=\frac{10^{-3}(500\times10^{-9})}{1.989\times10^{-25}}=2.5\times10^{15}\ \text{s}^{-1}.}
+If the quantum efficiency is $1\%$, the photocurrent is $0.01Ne=4.0\times10^{-6}$ A.
+
+\textbf{2. Radiation force.} A $100$ mW laser beam of area $1$ mm$^2$ is absorbed. Intensity $I=10^5$ W\,m$^{-2}$, pressure $I/c=3.3\times10^{-4}$ Pa, force $pA=3.3\times10^{-7}$ N. If reflected, double both.
+
+\textbf{3. Relativistic electron.} For $K=1$ MeV, $p=\sqrt{K^2+2m_ec^2K}/c=1.79$ MeV/$c$, so $\lambda=hc/p=1240/1.79\times10^6$ nm $=6.9\times10^{-4}$ nm.
+\end{note}
+
+% ======================================================================
+\begin{note}{BOHR'S COMPLEMENTARITY}{cGrey}
+Wave and particle are not two different kinds of light or matter; they are two descriptions of one object. Which description is appropriate is decided by the experiment: an interference experiment asks for the wave, a photoelectric or scattering experiment asks for the particle. Both are always latent, but a single measurement cannot reveal both with arbitrary precision.
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 4 : FORMULA SHEET, TRAPS, NUMBERS
 % ======================================================================
 {\fontsize{7.4}{8.6}\selectfont\bfseries\color{navy}FORMULA SHEET \textperiodcentered{} everything this chapter can ask}\hfill
 {\fontsize{6.1}{7}\selectfont\color{muted}SI unless stated; $E$ in eV when $\lambda$ is in nm}

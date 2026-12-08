@@ -166,7 +166,171 @@ Use $\Delta E=13.6(1/n_f^2-1/n_i^2)$ eV and $\lambda=1240/\Delta E$ nm.
 \newpage
 
 % ======================================================================
-%  PAGE 2 : SPECTRUM, DE BROGLIE, LIMITS
+%  PAGE 2 : CONCEPTS AND DEFINITIONS
+% ======================================================================
+\sectionhead{CONCEPTS \& DEFINITIONS}{what Rutherford saw, why Bohr's rules work, and every term used}
+
+\begin{plainbox}{cOrange}
+{\fontsize{8.0}{9.5}\selectfont\bfseries\color{navy}RUTHERFORD'S EXPERIMENT: THE PHYSICAL PICTURE}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}why almost every $\alpha$ goes straight through}
+
+{\fontsize{7.0}{8.5}\selectfont
+An \kw{$\alpha$-particle} is a helium nucleus: charge $+2e$, mass about $4$ u, speed about $1.6\times10^7$ m\,s$^{-1}$ at $5.5$ MeV. It is heavy and fast, so it punches through the light electron cloud of a gold atom almost undisturbed. The electrons are about $7000$ times lighter than the $\alpha$; a collision with one can deflect it only by a tiny angle. That is why the great majority of $\alpha$s emerge with essentially no deflection.
+
+What can deflect an $\alpha$ strongly is the concentrated positive charge of the \kw{nucleus}. The Coulomb force on the $\alpha$ is $F=(1/4\pi\epsilon_0)(2Ze^2/r^2)$, and it acts only while the $\alpha$ is within about $10^{-14}$ m of the nucleus. An atom is about $10^{-10}$ m across, so the chance that an $\alpha$ passes that close is roughly $(10^{-14}/10^{-10})^2\sim10^{-8}$ per atom. With a foil about $4000$ atoms thick, roughly $1$ in $10^4$ comes within nuclear range --- which is the observed order of magnitude for large-angle scattering.
+
+A head-on collision converts all the kinetic energy into electrostatic potential energy at the \kw{distance of closest approach} $d$. For $5.5$ MeV $\alpha$s on gold this gives $d\approx4\times10^{-14}$ m. Since the $\alpha$ still obeyed Coulomb's law down to that distance, the gold nucleus must be smaller than $d$; this is how Rutherford bounded the nuclear size without ever seeing a nucleus.
+
+\textbf{Why the classical atom cannot survive.} An electron circling a nucleus is accelerating towards the centre, and any accelerating charge radiates electromagnetic energy (Larmor's result). The electron should lose energy continuously, spiral inward and hit the nucleus in about $10^{-11}$ s. Its radiation would also be a continuous smear of frequencies, not sharp lines. Rutherford's model therefore explains the scattering but cannot explain why atoms are stable or why their spectra are discrete. Bohr's postulates are exactly the two extra assumptions needed to repair it.
+}
+\end{plainbox}
+
+\vspace{1.0mm}
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{DEFINITIONS: SCATTERING \& THE NUCLEUS}{cOrange}
+\dfn{Scattering}{change in the direction (and often the speed) of a particle caused by its interaction with another particle or with a target.}
+\dfn{$\alpha$-particle}{a helium-4 nucleus, \nuclide{4}{2}{He}; charge $+2e$, mass $4$ u, emitted by heavy radioactive nuclei.}
+\dfn{Scintillation}{a tiny flash of light produced when a fast charged particle strikes a fluorescent screen such as ZnS.}
+\dfn{Impact parameter $b$}{perpendicular distance between the initial line of motion of the particle and the centre of the nucleus. Small $b$ means a violent, large-angle collision.}
+\dfn{Distance of closest approach $d$}{distance from the nucleus at which the particle's kinetic energy is momentarily zero (all converted to potential energy) in a head-on collision.}
+\dfn{Nucleus}{the tiny, massive, positively charged central region of an atom, containing nearly all its mass.}
+\dfn{Atomic number $Z$}{number of protons in the nucleus; it fixes the element and the nuclear charge $+Ze$.}
+\dfn{Electron volt}{the energy gained by an electron accelerated through $1$ V; $1$ eV $=1.6\times10^{-19}$ J.}
+\end{note}
+
+% ======================================================================
+\begin{note}{DEFINITIONS: SPECTRA}{cRed}
+\dfn{Spectrum}{the distribution of radiation from a source arranged by wavelength or frequency.}
+\dfn{Continuous spectrum}{radiation containing all wavelengths in a range, as from a hot solid; no sharp lines.}
+\dfn{Line spectrum}{radiation containing only certain sharply defined wavelengths, characteristic of excited atoms.}
+\dfn{Emission spectrum}{bright lines on a dark background, produced by a hot, low-pressure gas.}
+\dfn{Absorption spectrum}{dark lines on a continuous bright background, produced when cool gas absorbs its own characteristic wavelengths.}
+\dfn{Spectroscope}{an instrument (prism or diffraction grating) that disperses light into its component wavelengths so the lines can be measured.}
+\dfn{Spectral series}{a set of lines whose wavelengths fit one formula with a common lower level $n_f$ and varying upper level $n_i$.}
+\dfn{Series limit}{the shortest wavelength of a series, reached as $n_i\to\infty$; it equals the ionisation limit from level $n_f$.}
+\dfn{Wave number}{$\bar\nu=1/\lambda$, the number of waves per unit length; the natural unit of the Rydberg formula.}
+\dfn{Rydberg constant}{$R=1.097\times10^7$ m$^{-1}$; the constant in $1/\lambda=R(1/n_f^2-1/n_i^2)$.}
+\end{note}
+
+% ======================================================================
+\begin{note}{DEFINITIONS: BOHR MODEL}{cPurple}
+\dfn{Stationary orbit}{an allowed circular path of the electron in which it does not radiate and its energy stays constant.}
+\dfn{Principal quantum number $n$}{the integer labelling an orbit; it fixes $r_n\propto n^2$ and $E_n\propto-1/n^2$.}
+\dfn{Energy level}{the total energy $E_n$ of the atom when the electron is in orbit $n$; negative for a bound atom.}
+\dfn{Ground state}{the lowest energy state, $n=1$; the atom is stable here.}
+\dfn{Excited state}{any state with $n>1$, above the ground state; it is unstable and decays radiatively.}
+\dfn{Transition}{a jump of the electron between two energy levels, accompanied by emission or absorption of a photon of energy $h\nu=E_i-E_f$.}
+\dfn{Excitation energy}{energy needed to raise an atom from a lower to a higher level; a positive difference such as $10.2$ eV for $1\to2$ in hydrogen.}
+\dfn{Excitation potential}{the accelerating voltage whose electron energy equals the excitation energy; numerically the excitation energy in eV.}
+\dfn{Ionisation energy}{minimum energy needed to remove the electron completely from the atom; $13.6$ eV for hydrogen from $n=1$.}
+\dfn{Ionisation potential}{the voltage equivalent of the ionisation energy; $13.6$ V for hydrogen.}
+\dfn{Binding energy}{energy that must be supplied to free the electron from a given state; $|E_n|$.}
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 3 : ADVANCED JEE NOTES
+% ======================================================================
+\sectionhead{ADVANCED JEE NOTES}{angular distribution, finite nuclear mass, correspondence, intensities}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{RUTHERFORD SCATTERING LAW}{cOrange}
+Coulomb repulsion gives a hyperbolic trajectory. The impact parameter is tied to the scattering angle by
+\fml{b=\frac{Ze^2}{4\pi\epsilon_0K}\cot\frac{\theta}{2}=\frac{d}{2}\cot\frac{\theta}{2}}
+where $d=2Ze^2/(4\pi\epsilon_0K)$ is the head-on closest approach. Thus $b\to0$ gives $\theta\to180^\circ$ (backscattering), and large $b$ gives small $\theta$.
+
+The number of $\alpha$s scattered into angle $\theta$ per unit solid angle is
+\fml{\frac{dN}{d\Omega}\propto\frac{n\,t\,Z^2}{K^2\sin^4(\theta/2)}}
+with $n$ the number density of target atoms and $t$ the foil thickness. The steep $\sin^{-4}(\theta/2)$ factor is why backscattering is thousands of times rarer than small-angle scattering.
+
+\textbf{Reading the formula.} Doubling $Z$ quadruples the scattering; doubling the $\alpha$ energy cuts it to one quarter; doubling the foil thickness doubles it. This is exactly how Rutherford showed the charge is concentrated: a spread-out charge could not produce the observed $\sin^{-4}$ law.
+\end{note}
+
+% ======================================================================
+\begin{note}{FINITE NUCLEAR MASS \textperiodcentered\ REDUCED MASS}{cTeal}
+The nucleus is not infinitely heavy: electron and nucleus both orbit their common centre of mass. Replace the electron mass by the \kw{reduced mass}
+\fml{\mu=\frac{m_eM}{m_e+M},\qquad \frac{\mu}{m_e}=\frac{1}{1+m_e/M}}
+Then every Bohr result is unchanged except
+\fml{R_M=R_\infty\frac{\mu}{m_e},\qquad E_n=-\frac{\mu e^4}{8\epsilon_0^2h^2n^2}}
+For hydrogen $\mu/m_e=0.99946$, so $R_H=1.09678\times10^7$ m$^{-1}$ instead of $R_\infty=1.09737\times10^7$ m$^{-1}$ --- a $0.055\%$ correction. For deuterium the correction is half as large, so the same transition is shifted by about $0.18\%$ in wavelength: the \kw{isotope shift}. This small shift is how deuterium was discovered in hydrogen samples.
+\end{note}
+
+% ======================================================================
+\begin{note}{CORRESPONDENCE PRINCIPLE}{cGreen}
+Bohr's model must merge into classical physics for large $n$. The orbital frequency is
+\fml{f=\frac{v_n}{2\pi r_n}=\frac{6.58\times10^{15}}{n^3}\ \text{Hz}}
+The photon emitted in $n+1\to n$ has
+\fml{\Delta E=13.6\left(\frac{1}{n^2}-\frac{1}{(n+1)^2}\right)\approx\frac{27.2}{n^3}\ \text{eV}}
+so
+\fml{\frac{\Delta E}{h}\approx\frac{6.6\times10^{15}}{n^3}\ \text{Hz}\approx f}
+For large $n$ the quantum jump frequency equals the classical orbital frequency, and the discrete spectrum becomes effectively continuous. This agreement is the \kw{correspondence principle}: quantum mechanics contains classical mechanics as a limiting case.
+\end{note}
+
+% ======================================================================
+\begin{note}{BEYOND BOHR \textperiodcentered\ INTENSITIES \& WIDTHS}{cPurple}
+Bohr's model says which lines are possible, not how bright they are. The brightness depends on the \kw{transition probability} per atom per second (the Einstein $A$ coefficient). In full quantum mechanics the electron also has orbital angular momentum $l$, and electric-dipole transitions obey the \kw{selection rule} $\Delta l=\pm1$. States that cannot decay by an allowed transition are \kw{metastable}; the hydrogen $2s$ state is one, with a lifetime of about $0.12$ s instead of $10^{-8}$ s.
+
+Spectral lines are not infinitely sharp: a state of lifetime $\tau$ has energy width $\Delta E\sim\hbar/\tau$ (natural broadening), and thermal motion adds Doppler broadening. These widths are far smaller than the spacing of levels in hydrogen, which is why the lines look sharp.
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{WORKED EXAMPLES}{cBlue}
+\textbf{1. Number of lines.} An atom falls from level $n$ to the ground state. Every pair of levels can produce one line, so the number is
+\fml{N=\frac{n(n-1)}{2}}
+For $n=5$: $10$ lines.
+
+\textbf{2. Recoil of the atom.} A hydrogen atom at rest emits a $10.2$ eV photon. The photon momentum is $p=E/c$, so
+\fml{v=\frac{E}{Mc}=\frac{(10.2)(1.6\times10^{-19})}{(1.67\times10^{-27})(3\times10^8)}\approx3.3\ \text{m s}^{-1}}
+The recoil energy is only $5\times10^{-9}$ eV, so it is normally neglected, but it is measurable with precision lasers.
+
+\textbf{3. Identify the ion.} A hydrogen-like ion has Lyman-$\alpha$ at $30.4$ nm. Since $\lambda\propto1/Z^2$ and hydrogen's is $121.6$ nm,
+\fml{Z^2=\frac{121.6}{30.4}=4\ \Rightarrow\ Z=2}
+so the ion is \ensuremath{\mathrm{He}^+}.
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY THE ENERGY IS NEGATIVE}{cRed}
+$E=K+U$ with $U=-e^2/(4\pi\epsilon_0r)$ and $K=+e^2/(8\pi\epsilon_0r)$, so $E=-e^2/(8\pi\epsilon_0r)<0$. The zero of energy is chosen with the electron at rest at infinity. A negative total energy therefore means the electron is \kw{bound}: work must be done to remove it. As $n$ increases, $r$ grows and $|E|$ shrinks; at $n=\infty$, $r\to\infty$ and $E\to0$. Energies above zero describe a free electron passing the ion with kinetic energy $K=E>0$.
+\end{note}
+
+% ======================================================================
+\begin{note}{SCALING WITH $Z$ \textperiodcentered\ QUICK CHECKS}{cGrey}
+\begin{itemize}
+\item $r\propto n^2/Z$: higher $Z$ pulls the orbit in, so $\mathrm{He}^+$ is smaller than H at the same $n$.
+\item $v\propto Z/n$: for H, $v_1=2.18\times10^6$ m\,s$^{-1}\approx c/137$.
+\item $E\propto-Z^2/n^2$: $\mathrm{He}^+$ binds four times as strongly as H at the same $n$.
+\item $\lambda\propto1/Z^2$: every line shifts to shorter wavelength by $Z^2$.
+\item For a transition $n_i\to n_f$, $\Delta E=13.6Z^2(1/n_f^2-1/n_i^2)$ eV and $\lambda=1240/\Delta E$ nm.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{MISCONCEPTIONS THAT COST MARKS}{cRed}
+\begin{itemize}
+\item \kw{``Bohr orbits are real paths.''} They are a semiclassical model; quantum mechanics replaces them with probability clouds.
+\item \kw{``The electron radiates while in a stationary orbit.''} By postulate it does not; radiation occurs only during a transition.
+\item \kw{``$E_n$ is the energy of the electron alone.''} It is the total energy of the atom--electron system.
+\item \kw{``A photon of any energy can excite an atom.''} Only energies matching a level gap are absorbed (for a free atom); otherwise the photon passes or ionises the atom.
+\item \kw{``The series limit is the longest wavelength.''} It is the \emph{shortest} wavelength and the largest energy in that series.
+\item \kw{``Bohr's model works for all atoms.''} It fails for helium onward because it ignores electron--electron repulsion.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 4 : SPECTRUM, DE BROGLIE, LIMITS
 % ======================================================================
 \begin{plainbox}{cRed}
 {\fontsize{7.6}{8.8}\selectfont\bfseries\color{cRed}HYDROGEN SPECTRUM \textperiodcentered{} the Rydberg formula}\hfill

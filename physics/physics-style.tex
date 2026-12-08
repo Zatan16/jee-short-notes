@@ -51,6 +51,12 @@
 \newcommand{\fml}[1]{\par\vspace{0.45mm}\noindent{\color{valblue}\ensuremath{\displaystyle #1}}\par\vspace{0.35mm}}
 \newcommand{\sub}[1]{\par\vspace{0.6mm}{\fontsize{7.3}{8.5}\selectfont\bfseries\color{ink}#1}\par}
 \newcommand{\noteunit}[1]{{\fontsize{6.2}{7}\selectfont\color{muted}#1}}
+\newcommand{\dfn}[2]{\par\vspace{0.35mm}\noindent\textbf{\color{navy}#1.}\ #2\par}
+\newcommand{\sectionhead}[2]{%
+\par\vspace{0.2mm}%
+{\fontsize{12.2}{14}\selectfont\bfseries\color{navy}#1}\hfill
+{\fontsize{6.4}{7.4}\selectfont\color{muted}#2}\par
+\vspace{0.25mm}{\color{navy}\rule{\linewidth}{0.8pt}}\par\vspace{0.9mm}}
 
 % ---------------------------------------------------------------- boxes
 \newtcolorbox{note}[2]{enhanced,
