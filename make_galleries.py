@@ -28,18 +28,20 @@ def cell(fig, title, caption, scale=1.0):
 \end{tikzpicture}\par
 {\fontsize{6.3}{7.3}\selectfont\bfseries\color{navy}%s}\par
 {\fontsize{5.55}{6.4}\selectfont %s\par}
-\end{minipage}\par\vspace{2.6mm}
+\end{minipage}\par\vspace{0.6mm}
 """ % (scale, scale, figs.get(fig, figs.get(fig.upper())), title, caption))
 
 
 def gallery(cols, cells, title, sub):
     w = "0.31" if cols == 3 else "0.23"
-    rows = []
+    blocks = []
     for i in range(0, len(cells), cols):
         chunk = list(cells[i:i+cols])
         while len(chunk) < cols:
             chunk.append("")
-        rows.append(" & ".join(chunk) + r"\\")
+        blocks.append(("\\noindent\\begin{tabular}{@{}*{%d}{p{%s\\linewidth}}@{}}" % (cols, w)
+                       + "\n" + " & ".join(chunk)
+                       + "\n" + r"\\" + "\n" + r"\end{tabular}\par\vspace{3.2mm}"))
     return (r"""
 \vspace{1.2mm}
 \begin{plainbox}{cPurple}
@@ -48,11 +50,10 @@ def gallery(cols, cells, title, sub):
 
 \vspace{0.8mm}
 {\centering
-\begin{tabular}{@{}*{%d}{p{%s\linewidth}}@{}}
 %s
-\end{tabular}\par}
+\par}
 \end{plainbox}
-""" % (title, sub, cols, w, "\n".join(rows)))
+""" % (title, sub, "\n".join(blocks)))
 
 
 def table(headers, rows, widths):
