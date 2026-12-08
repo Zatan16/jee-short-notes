@@ -203,9 +203,9 @@ Davisson and Germer (1927) scattered electrons from a nickel crystal. At $V=54$ 
 {\fontsize{6.1}{7}\selectfont\color{muted}one photon $\to$ one electron, in one event}
 
 {\fontsize{7.0}{8.5}\selectfont
-Light is not a continuous stream of energy; it arrives as \kw{photons}. A photon of frequency $\nu$ carries energy $h\nu$ and momentum $h/\lambda$. When it strikes a metal, it is absorbed by a single electron near the surface. The electron must spend at least the \kw{work function} $\phi_0$ to escape the attractive potential of the metal. If $h\nu>\phi_0$, it emerges with kinetic energy $K=h\nu-\phi_0$. Electrons deeper in the metal lose part of this energy in collisions on the way out, so the emitted electrons have a spread of kinetic energies from zero up to a well-defined maximum
+Light is not a continuous stream of energy; it arrives as \kw{photons}. A photon of frequency $\nu$ carries energy $h\nu$ and momentum $h/\lambda$. When it strikes a metal, it is absorbed by a single electron near the surface. Electrons can leave a metal by \kw{thermionic emission} (heating), \kw{field emission} (a very strong electric field) or \kw{photoelectric emission} (light). In the photoelectric case the electron must spend at least the \kw{work function} $\phi_0$ to escape the attractive potential of the metal. If $h\nu>\phi_0$, it emerges with kinetic energy $K=h\nu-\phi_0$. Electrons deeper in the metal lose part of this energy in collisions on the way out, so the emitted electrons have a spread of kinetic energies from zero up to a well-defined maximum
 \fml{K_{\max}=h\nu-\phi_0.}
-The \kw{stopping potential} $V_0$ is the reverse voltage that just stops the fastest electrons, so $eV_0=K_{\max}$. Slower electrons are stopped by a smaller reverse voltage; at $V=-V_0$ the current becomes zero.
+The \kw{stopping potential} $V_0$ is the reverse voltage that just stops the fastest electrons, so $eV_0=K_{\max}$.
 
 \textbf{Why current and energy behave differently.} The number of photoelectrons per second is proportional to the number of photons per second, i.e.\ to the intensity at fixed frequency. It does not depend on the energy of each photon. That is why brighter light gives a larger \kw{saturation current} but the same stopping potential. Frequency sets the energy per photon, so it sets $K_{\max}$ and $V_0$; intensity sets the number of photons, so it sets the current. At fixed intensity in W\,m$^{-2}$, raising $\nu$ actually \emph{reduces} the photon flux $I/h\nu$, and hence the saturation current.
 
@@ -248,6 +248,43 @@ at a realistic $1$ mW\,m$^{-2}$ it would take about 9 hours. Experiment finds em
 \end{note}
 
 % ======================================================================
+\begin{note}{EINSTEIN'S EQUATION: ENERGY BOOK-KEEPING}{cOrange}
+A photon is absorbed by \emph{one} electron. The energy $h\nu$ must pay for three things:
+\begin{enumerate}
+\item the \kw{work function} $\phi_0$ to cross the surface potential barrier;
+\item the kinetic energy $K$ with which the electron emerges;
+\item any energy lost in collisions on the way to the surface.
+\end{enumerate}
+For the most energetic electron the loss is zero, so
+\fml{h\nu=\phi_0+K_{\max}.}
+This is energy conservation for a single event, not a rate equation. It immediately fixes the slope of the $K_{\max}$--$\nu$ graph at $h$ and the threshold at $\nu_0=\phi_0/h$. Intensity never appears, because intensity counts photons, not their individual energies.
+
+\textbf{A subtlety.} A free electron cannot absorb a photon and conserve both energy and momentum; the heavy lattice takes up the recoil. This is why the effect is a surface phenomenon in a solid, not a property of isolated electrons.
+\end{note}
+
+% ======================================================================
+\begin{note}{MEASURING $V_0$: THE REVERSE-BIAS IDEA}{cBlue}
+In the photocell, light ejects electrons from the cathode; the anode collects them. With the anode positive, all emitted electrons are collected once the voltage is large enough, giving the \kw{saturation current}. Making the anode negative \emph{retards} them: only electrons with enough kinetic energy reach it.
+
+At the \kw{stopping potential} $V_0$ even the fastest electron is turned back just before the anode, so the current becomes zero:
+\fml{eV_0=K_{\max}.}
+The reverse voltage does not change how many electrons are emitted; it changes how many survive the trip. That is why the $I$--$V$ curve keeps the same shape and simply shifts its cut-off with frequency, while its height changes with intensity.
+\end{note}
+
+% ======================================================================
+\begin{note}{WORK FUNCTION: WHAT SETS ITS VALUE}{cPurple}
+The work function is a property of the \emph{surface}, not just the bulk metal. It depends on the element, the crystal face and any adsorbed layer. Alkali metals have one loosely bound outer electron and therefore small $\phi_0$, so visible light ejects electrons; platinum needs ultraviolet.
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.6mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.13\linewidth}>{\centering\arraybackslash}p{0.13\linewidth}>{\centering\arraybackslash}p{0.13\linewidth}>{\centering\arraybackslash}p{0.13\linewidth}@{}}
+\cellcolor{cPurple}\color{white}\bfseries Metal & \cellcolor{cPurple}\color{white}\bfseries Cs & \cellcolor{cPurple}\color{white}\bfseries K & \cellcolor{cPurple}\color{white}\bfseries Na & \cellcolor{cPurple}\color{white}\bfseries Pt\\
+$\phi_0$/eV & 2.14 & 2.30 & 2.75 & 5.65\\
+\rowcolor{gray!8}$\lambda_0$/nm & 579 & 539 & 451 & 219\\
+\end{tabularx}}
+A caesium coating on tungsten lowers the effective work function, which is why real photocells use caesium. Heating a metal also gives some electrons enough thermal energy to escape (thermionic emission), the basis of the vacuum tube.
+\end{note}
+
+% ======================================================================
 \begin{note}{DEFINITIONS: MATTER WAVES \& UNCERTAINTY}{cTeal}
 \dfn{de Broglie wavelength}{wavelength associated with a moving particle, $\lambda=h/p$.}
 \dfn{Matter wave}{the wave associated with a material particle, with $\lambda=h/p$.}
@@ -256,6 +293,22 @@ at a realistic $1$ mW\,m$^{-2}$ it would take about 9 hours. Experiment finds em
 \dfn{Uncertainty principle}{$\Delta x\,\Delta p\ge\hbar/2$: position and momentum cannot both be sharply defined.}
 \dfn{Wave--particle duality}{light and matter show wave or particle behaviour depending on the experiment.}
 \dfn{Complementarity}{the wave and particle aspects are complementary; one experiment reveals one aspect, not both.}
+\end{note}
+
+% ======================================================================
+\begin{note}{QUANTUM EFFICIENCY \& REAL CATHODES}{cTeal}
+Not every photon ejects an electron. The \kw{quantum efficiency} is
+\fml{\eta=\frac{\text{electrons emitted}}{\text{photons incident}},\qquad i=\eta\frac{Pe}{h\nu}=\eta Ne}
+Typical values are a few percent for clean metals and $10$--$20\%$ for caesium-based photocathodes; the rest of the photons are reflected or absorbed too deep for the electron to escape.
+
+\textbf{Example.} A $1\ \mu$W beam at $500$ nm carries $N=P\lambda/hc=2.5\times10^{12}$ photons s$^{-1}$. At $\eta=10\%$ the current is $0.1(2.5\times10^{12})(1.6\times10^{-19})=4.0\times10^{-8}$ A $=40$ nA. A small \kw{dark current} flows even with no light, from thermal emission and leakage; it sets the detection limit.
+\end{note}
+
+% ======================================================================
+\begin{note}{PHOTON FLUX AND THE INVERSE-SQUARE LAW}{cBlue}
+A lamp of power $P$ radiating uniformly gives intensity $I=P/(4\pi r^2)$ at distance $r$. At fixed frequency the photon flux is
+\fml{\Phi=\frac{I}{h\nu}=\frac{P}{4\pi r^2h\nu}\propto\frac1{r^2}}
+so the saturation current from a photocell falls as $1/r^2$. Doubling the distance quarters the current. This is a clean way to test that the current counts photons rather than measuring their energy.
 \end{note}
 
 \end{multicols}
@@ -311,8 +364,6 @@ The first relation is not about clumsy instruments. A wave packet of width $\Del
 Consequences: an electron cannot have a definite trajectory, so Bohr's circular orbit is only a semiclassical picture. Confining an electron to $\Delta x\sim10^{-10}$ m gives $\Delta p\sim5\times10^{-25}$ kg\,m\,s$^{-1}$ and a speed spread $\sim5\times10^5$ m\,s$^{-1}$. The energy--time relation explains the natural width of spectral lines: a state of lifetime $\tau$ has energy uncertainty $\sim\hbar/(2\tau)$.
 \end{note}
 
-\columnbreak
-
 % ======================================================================
 \begin{note}{MISCONCEPTIONS THAT COST MARKS}{cRed}
 \begin{itemize}
@@ -341,6 +392,37 @@ If the quantum efficiency is $1\%$, the photocurrent is $0.01Ne=4.0\times10^{-6}
 % ======================================================================
 \begin{note}{BOHR'S COMPLEMENTARITY}{cGrey}
 Wave and particle are not two different kinds of light or matter; they are two descriptions of one object. Which description is appropriate is decided by the experiment: an interference experiment asks for the wave, a photoelectric or scattering experiment asks for the particle. Both are always latent, but a single measurement cannot reveal both with arbitrary precision.
+\end{note}
+
+% ======================================================================
+\begin{note}{BOHR RADIUS FROM THE UNCERTAINTY PRINCIPLE}{cGreen}
+Confine the electron to a region of size $r$. Then $\Delta p\sim\hbar/r$, so its kinetic energy is at least
+\fml{K\sim\frac{(\Delta p)^2}{2m}=\frac{\hbar^2}{2mr^2}}
+and its potential energy is $U=-ke^2/r$. Minimising the total energy,
+\fml{E(r)=\frac{\hbar^2}{2mr^2}-\frac{ke^2}{r},\qquad \frac{dE}{dr}=0}
+gives
+\fml{r=\frac{\hbar^2}{mke^2}=a_0=0.529\ \text{\AA},\qquad E_{\min}=-\frac{mk^2e^4}{2\hbar^2}=-13.6\ \text{eV}}
+This estimate reproduces both the size and the ground-state energy of hydrogen to within factors of order unity. It shows that the Bohr radius is not arbitrary: it is the compromise between the kinetic energy cost of confinement and the Coulomb attraction.
+\end{note}
+
+% ======================================================================
+\begin{note}{PHOTON MOMENTUM: BENCHMARKS}{cPurple}
+{\fontsize{6.5}{7.6}\selectfont
+\setlength{\tabcolsep}{0.55mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{0.18\linewidth}>{\centering\arraybackslash}p{0.20\linewidth}>{\centering\arraybackslash}p{0.22\linewidth}@{}}
+\cellcolor{cPurple}\color{white}\bfseries Radiation & \cellcolor{cPurple}\color{white}\bfseries $\lambda$ & \cellcolor{cPurple}\color{white}\bfseries $E$ & \cellcolor{cPurple}\color{white}\bfseries $p=h/\lambda$\\
+\rowcolor{gray!8}radio & $1$ m & $1.2\times10^{-6}$ eV & $6.6\times10^{-34}$\\
+microwave & $1$ cm & $1.2\times10^{-4}$ eV & $6.6\times10^{-32}$\\
+\rowcolor{gray!8}visible & $500$ nm & $2.5$ eV & $1.3\times10^{-27}$\\
+X-ray & $0.1$ nm & $12.4$ keV & $6.6\times10^{-24}$\\
+\rowcolor{gray!8}$\gamma$-ray & $1$ pm & $1.24$ MeV & $6.6\times10^{-22}$\\
+\end{tabularx}}
+Momentum is quoted in kg\,m\,s$^{-1}$. Even a visible photon carries enough momentum to exert a measurable radiation pressure on a small mirror; a $\gamma$-ray photon can give a nucleus a noticeable recoil.
+\end{note}
+
+% ======================================================================
+\begin{note}{ONE ELECTRON AT A TIME}{cBlue}
+Fire electrons through a double slit one by one. Each electron arrives at the screen as a single dot, so it is detected as a particle. But as the dots accumulate, they avoid the dark fringes and build up the interference pattern of a wave. With one slit closed, the fringes disappear. The wave governs the \emph{probability} of arrival; the detector records a particle. This is wave--particle duality in its cleanest form.
 \end{note}
 
 \end{multicols}
@@ -426,10 +508,23 @@ The electron has the largest $\lambda$ because it is the lightest: at fixed $V$,
 % ======================================================================
 \begin{note}{WAVE--PARTICLE DUALITY}{cPurple}
 \begin{itemize}
-\item \kw{Light}: interference, diffraction and polarisation need the wave picture; the photoelectric effect and Compton scattering need the photon.
+\item \kw{Light}: interference, diffraction and polarisation need the wave picture; the photoelectric effect needs the photon.
 \item \kw{Matter}: electron diffraction needs waves; deflection in fields and collisions need particles.
 \item The two aspects are \kw{complementary}: a given experiment reveals one face, never both at once.
 \end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{EXAM STRATEGY: WHICH EQUATION?}{cOrange}
+\begin{itemize}
+\item \kw{Energy of a photon:} $E=h\nu=hc/\lambda=1240/\lambda(\text{nm})$ eV.
+\item \kw{Photoemission:} $h\nu=\phi_0+K_{\max}$ and $eV_0=K_{\max}$.
+\item \kw{Number of electrons / current:} $N=P\lambda/hc$, $i=\eta Ne$.
+\item \kw{Momentum / force:} $p=h/\lambda$; force $P/c$ (absorbed) or $2P/c$ (reflected).
+\item \kw{Particle wavelength:} $\lambda=h/\sqrt{2mK}=1.227/\sqrt{V}$ nm for an electron.
+\item \kw{Uncertainty:} $\Delta x\,\Delta p\ge\hbar/2$, $\Delta E\,\Delta t\ge\hbar/2$.
+\end{itemize}
+\textbf{Rule of thumb.} If the question mentions intensity and asks about \emph{current}, count photons. If it asks about \emph{energy}, use frequency. Never mix the two.
 \end{note}
 
 \columnbreak

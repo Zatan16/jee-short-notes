@@ -37,7 +37,7 @@
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}X@{}}
 \textbf{Distance of closest approach.} At the turning point all kinetic energy is electrostatic potential energy:
 \fml{K=\frac{1}{4\pi\epsilon_0}\frac{(2e)(Ze)}{d}\ \Rightarrow\ d=\frac{2Ze^2}{4\pi\epsilon_0K}}
-For 7.7 MeV $\alpha$ on gold ($Z=79$), $d\approx3.0\times10^{-14}$ m $=30$ fm; hence $R_{\text{Au}}<30$ fm.
+For 5.5 MeV $\alpha$ on gold ($Z=79$), $d\approx4.1\times10^{-14}$ m $=41$ fm; hence $R_{\text{Au}}<41$ fm.
 &
 \textbf{Why the model fails.} (i) The orbiting electron is accelerating, so classically it must radiate, lose energy and spiral into the nucleus: the atom is unstable. (ii) It would emit a continuous spectrum, not the observed sharp line spectrum. Rutherford's model says nothing about how electrons occupy stable orbits.
 \end{tabularx}}
@@ -177,11 +177,11 @@ Use $\Delta E=13.6(1/n_f^2-1/n_i^2)$ eV and $\lambda=1240/\Delta E$ nm.
 {\fontsize{7.0}{8.5}\selectfont
 An \kw{$\alpha$-particle} is a helium nucleus: charge $+2e$, mass about $4$ u, speed about $1.6\times10^7$ m\,s$^{-1}$ at $5.5$ MeV. It is heavy and fast, so it punches through the light electron cloud of a gold atom almost undisturbed. The electrons are about $7000$ times lighter than the $\alpha$; a collision with one can deflect it only by a tiny angle. That is why the great majority of $\alpha$s emerge with essentially no deflection.
 
-What can deflect an $\alpha$ strongly is the concentrated positive charge of the \kw{nucleus}. The Coulomb force on the $\alpha$ is $F=(1/4\pi\epsilon_0)(2Ze^2/r^2)$, and it acts only while the $\alpha$ is within about $10^{-14}$ m of the nucleus. An atom is about $10^{-10}$ m across, so the chance that an $\alpha$ passes that close is roughly $(10^{-14}/10^{-10})^2\sim10^{-8}$ per atom. With a foil about $4000$ atoms thick, roughly $1$ in $10^4$ comes within nuclear range --- which is the observed order of magnitude for large-angle scattering.
+What can deflect an $\alpha$ strongly is the concentrated positive charge of the \kw{nucleus}. The Coulomb force on the $\alpha$ is $F=(1/4\pi\epsilon_0)(2Ze^2/r^2)$, and it acts only while the $\alpha$ is within about $10^{-14}$ m of the nucleus. An atom is about $10^{-10}$ m across, so the chance that an $\alpha$ passes within $10^{-14}$ m of the nucleus is roughly $(10^{-14}/10^{-10})^2\sim10^{-8}$ per atom. A foil is hundreds of atoms thick, so the chance over the whole foil is roughly $1$ in $10^4$--$10^5$, the observed order of magnitude for large-angle scattering.
 
 A head-on collision converts all the kinetic energy into electrostatic potential energy at the \kw{distance of closest approach} $d$. For $5.5$ MeV $\alpha$s on gold this gives $d\approx4\times10^{-14}$ m. Since the $\alpha$ still obeyed Coulomb's law down to that distance, the gold nucleus must be smaller than $d$; this is how Rutherford bounded the nuclear size without ever seeing a nucleus.
 
-\textbf{Why the classical atom cannot survive.} An electron circling a nucleus is accelerating towards the centre, and any accelerating charge radiates electromagnetic energy (Larmor's result). The electron should lose energy continuously, spiral inward and hit the nucleus in about $10^{-11}$ s. Its radiation would also be a continuous smear of frequencies, not sharp lines. Rutherford's model therefore explains the scattering but cannot explain why atoms are stable or why their spectra are discrete. Bohr's postulates are exactly the two extra assumptions needed to repair it.
+\textbf{Why the classical atom cannot survive.} An electron circling a nucleus is accelerating towards the centre, and any accelerating charge radiates electromagnetic energy (Larmor's result). The electron should lose energy continuously, spiral inward and hit the nucleus in about $10^{-11}$ s. Its radiation would also be a continuous smear of frequencies, not sharp lines. Rutherford's model therefore explains the scattering but cannot explain why atoms are stable or why their spectra are discrete. Bohr's postulates are exactly the extra assumptions needed to repair it.
 }
 \end{plainbox}
 
@@ -215,6 +215,20 @@ A head-on collision converts all the kinetic energy into electrostatic potential
 \end{note}
 
 % ======================================================================
+\begin{note}{FROM ENERGY LEVELS TO SPECTRAL LINES}{cRed}
+An atom in a hot gas is excited by collisions. It remains excited for about $10^{-8}$ s, then drops to a lower level and emits a photon of energy $h\nu=E_i-E_f$. Because the levels are discrete, only certain frequencies appear: a \kw{bright-line emission spectrum}. The same atom, cool and placed in front of a continuous source, absorbs exactly those photons and produces \kw{dark lines at identical wavelengths}.
+
+Each element has its own set of levels, so its spectrum is a unique barcode. A \kw{series} appears when many upper levels drop to the same lower level; as $n_i\to\infty$ the lines crowd together and approach the series limit. The line intensities differ because different transitions have different probabilities.
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY THE CLASSICAL ATOM COLLAPSES}{cOrange}
+An orbiting electron has centripetal acceleration $a=v^2/r$. For hydrogen's ground orbit, $r=5.3\times10^{-11}$ m and $v=2.2\times10^6$ m\,s$^{-1}$, so $a\approx9\times10^{22}$ m\,s$^{-2}$. The Larmor formula
+\fml{P=\frac{e^2a^2}{6\pi\epsilon_0c^3}}
+gives $P\approx5\times10^{-8}$ W. With only $13.6$ eV $=2.2\times10^{-18}$ J to lose, the electron spirals in within about $10^{-10}$ s. As $r$ shrinks, the orbital frequency changes continuously, so the radiation is a continuous spectrum, not sharp lines. Bohr's non-radiating-orbit rule is therefore an extra postulate, not a classical consequence.
+\end{note}
+
+% ======================================================================
 \begin{note}{DEFINITIONS: BOHR MODEL}{cPurple}
 \dfn{Stationary orbit}{an allowed circular path of the electron in which it does not radiate and its energy stays constant.}
 \dfn{Principal quantum number $n$}{the integer labelling an orbit; it fixes $r_n\propto n^2$ and $E_n\propto-1/n^2$.}
@@ -227,6 +241,33 @@ A head-on collision converts all the kinetic energy into electrostatic potential
 \dfn{Ionisation energy}{minimum energy needed to remove the electron completely from the atom; $13.6$ eV for hydrogen from $n=1$.}
 \dfn{Ionisation potential}{the voltage equivalent of the ionisation energy; $13.6$ V for hydrogen.}
 \dfn{Binding energy}{energy that must be supplied to free the electron from a given state; $|E_n|$.}
+\end{note}
+
+% ======================================================================
+\begin{note}{EXCITATION: PHOTON vs ELECTRON COLLISION}{cGreen}
+A bound electron absorbs a photon only if the photon energy matches a level gap exactly:
+\fml{h\nu=E_i-E_f.}
+A photon of any other energy passes by (or ionises the atom if $h\nu\ge|E_f|$). This is why a cool gas produces sharp absorption lines rather than a continuous absorption band.
+
+An \kw{electron collision} is different: the incoming electron can transfer any part of its kinetic energy, and keeps the rest. The atom takes just the amount needed to reach a level, so collisions can excite it even when the electron energy is not exactly a gap. This is why Franck--Hertz uses electrons, not photons, and why the first drop appears at $4.9$ eV: that is the energy of the $6^1P$ level of mercury. Above the ionisation energy, the free electron carries away the excess as kinetic energy.
+\end{note}
+
+% ======================================================================
+\begin{note}{MORE TERMS YOU WILL MEET}{cGrey}
+\dfn{Metastable state}{an excited state that cannot decay quickly by an allowed transition, so it lives much longer than $10^{-8}$ s.}
+\dfn{Selection rule}{a rule stating which transitions are allowed; for electric-dipole radiation, $\Delta l=\pm1$.}
+\dfn{Transition probability}{the probability per unit time that an atom in a given state will make a particular transition; it fixes the line intensity.}
+\dfn{Natural line width}{the spread in photon energy caused by the finite lifetime $\tau$ of the upper state, $\Delta E\sim\hbar/\tau$.}
+\dfn{Orbital}{a quantum-mechanical state described by a wave function; $|\psi|^2$ gives the probability density of the electron.}
+\dfn{Reduced mass}{$\mu=m_eM/(m_e+M)$, the effective mass in the two-body problem; it replaces $m_e$ in the Bohr formulae.}
+\dfn{Correspondence principle}{quantum results must approach classical results in the limit of large quantum numbers.}
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY BALMER LINES ARE VISIBLE}{cBlue}
+The Balmer series has $n_f=2$. Its photon energies are
+\fml{\Delta E=13.6\left(\frac14-\frac1{n_i^2}\right)\ \text{eV}}
+For $n_i=3,4,5,\dots$ these lie between $1.89$ and $3.40$ eV, i.e.\ $656$--$365$ nm --- exactly the visible range. Lyman ($n_f=1$) needs at least $10.2$ eV, so it is ultraviolet. Paschen and higher series need less than $1.9$ eV, so they are infrared. In a hot star, many hydrogen atoms are thermally excited to $n=2$, which is why Balmer absorption lines are strong there and weak in cool stars.
 \end{note}
 
 \end{multicols}
@@ -280,6 +321,17 @@ Bohr's model says which lines are possible, not how bright they are. The brightn
 Spectral lines are not infinitely sharp: a state of lifetime $\tau$ has energy width $\Delta E\sim\hbar/\tau$ (natural broadening), and thermal motion adds Doppler broadening. These widths are far smaller than the spacing of levels in hydrogen, which is why the lines look sharp.
 \end{note}
 
+% ======================================================================
+\begin{note}{BOHR MODEL: ASSUMED vs DERIVED}{cGreen}
+\kw{Assumed:} (i) electrons move in stationary circular orbits without radiating; (ii) only orbits with $L=nh/2\pi$ are allowed; (iii) radiation occurs only during a jump, with $h\nu=E_i-E_f$.
+
+\kw{Derived:} combining (i) with Coulomb's law gives $r_n\propto n^2$ and $E_n\propto-1/n^2$; imposing (ii) fixes the constants:
+\fml{r_n=n^2a_0,\qquad v_n=\frac{c}{137n},\qquad E_n=-\frac{13.6}{n^2}\ \text{eV}}
+so the Rydberg constant, the ionisation energy and every series follow from the same three assumptions.
+
+\kw{Status:} the postulates are not explained within the model. De Broglie later justified (ii) as a standing-wave condition, and quantum mechanics replaced (i) with probability clouds. The model is exact only for one-electron atoms; electron--electron repulsion destroys it for helium onward.
+\end{note}
+
 \columnbreak
 
 % ======================================================================
@@ -323,6 +375,19 @@ $E=K+U$ with $U=-e^2/(4\pi\epsilon_0r)$ and $K=+e^2/(8\pi\epsilon_0r)$, so $E=-e
 \item \kw{``The series limit is the longest wavelength.''} It is the \emph{shortest} wavelength and the largest energy in that series.
 \item \kw{``Bohr's model works for all atoms.''} It fails for helium onward because it ignores electron--electron repulsion.
 \end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{LASER LIGHT: COHERENCE \& DIRECTIONALITY}{cPurple}
+Ordinary light is emitted by many atoms independently: random phases, many wavelengths, and a beam that spreads rapidly. \kw{Laser} light is produced by \kw{stimulated emission}, in which an incoming photon triggers an excited atom to emit a second photon with the same frequency, phase and direction. The result is \kw{coherent} radiation: nearly one wavelength, with a fixed phase relationship across the beam.
+
+Consequences:
+\begin{itemize}
+\item \kw{Highly directional}: the beam diverges by milliradians, so it can travel to the Moon and back.
+\item \kw{Monochromatic}: one wavelength, so it can be focused to a tiny spot.
+\item \kw{Intense}: $N$ atoms emit in phase, so the amplitude adds to $N$ and the intensity to $N^2$, not $N$.
+\end{itemize}
+Applications include surgery, cutting and welding, barcode scanners, fibre-optic communication and lunar laser ranging.
 \end{note}
 
 \end{multicols}

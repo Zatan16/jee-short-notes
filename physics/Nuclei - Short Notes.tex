@@ -221,6 +221,26 @@ Two effects spoil this flatness. In light nuclei a large fraction of nucleons si
 \end{note}
 
 % ======================================================================
+\begin{note}{THE BAND OF STABILITY}{cGreen}
+Plot $N$ against $Z$ for the known nuclides. Stable nuclei lie in a narrow band. For light nuclei the band follows $N\approx Z$; for heavy nuclei it bends toward $N>Z$.
+
+\textbf{Why.} The Coulomb repulsion between protons grows roughly as $Z^2$, while the short-range attraction grows only as $A$. Extra neutrons add attraction without adding repulsion, so heavy nuclei need a neutron excess to stay bound.
+
+\begin{center}
+\begin{tikzpicture}[x=0.40mm,y=0.52mm,baseline=(current bounding box.north)]
+\draw[ax] (0,0)--(152,0) node[below,font=\tiny]{$N$};
+\draw[ax] (0,0)--(0,108) node[left,font=\tiny]{$Z$};
+\draw[gd] (0,0)--(100,100) node[above,font=\tiny,text=muted,rotate=0]{$N=Z$};
+\draw[cGreen,line width=3.2pt,opacity=0.22,line cap=round] plot[smooth] coordinates {(0,0) (20,19) (40,36) (60,50) (80,60) (100,68) (120,76) (140,84)};
+\draw[gr,cGreen] plot[smooth] coordinates {(0,0) (20,19) (40,36) (60,50) (80,60) (100,68) (120,76) (140,84)};
+\node[font=\tiny,text=cRed,anchor=west] at (118,62) {$\beta^-$};
+\node[font=\tiny,text=cBlue,anchor=east] at (58,64) {$\beta^+$/EC};
+\end{tikzpicture}
+\end{center}
+Nuclei to the right of the band are neutron-rich and decay by $\beta^-$; those to the left are proton-rich and decay by $\beta^+$ or electron capture; very heavy nuclei shed $\alpha$ particles. There are about 250 stable nuclides, and none beyond \nuclide{208}{82}{Pb}.
+\end{note}
+
+% ======================================================================
 \begin{note}{DEFINITIONS: RADIOACTIVITY}{cRed}
 \dfn{Radioactivity}{the spontaneous emission of radiation from unstable nuclei, independent of temperature, pressure or chemical state.}
 \dfn{Radioactive decay}{the transformation of a parent nucleus into a daughter nucleus with the emission of particles or photons.}
@@ -238,7 +258,7 @@ Two effects spoil this flatness. In light nuclei a large fraction of nucleons si
 \begin{note}{DEFINITIONS: DECAY MODES \& REACTIONS}{cTeal}
 \dfn{$\alpha$-decay}{emission of a \nuclide{4}{2}{He} nucleus; daughter has $Z-2$, $A-4$.}
 \dfn{$\beta^-$-decay}{conversion of a neutron into a proton inside the nucleus, emitting an electron and an antineutrino; $Z+1$, $A$ unchanged.}
-\dfn{$\beta^+$-decay}{conversion of a proton into a neutron, emitting a positron and a neutrino; $Z-1$, $A$ unchanged.}
+\dfn{$\beta^+$-decay}{conversion of a proton into a neutron, emitting a positron (the electron's antiparticle) and a neutrino; $Z-1$, $A$ unchanged.}
 \dfn{$\gamma$-decay}{emission of a high-energy photon by an excited nucleus; $Z$ and $A$ unchanged.}
 \dfn{Neutrino $\nu$}{a nearly massless, uncharged particle emitted in $\beta^+$ decay and in fusion; it carries away energy and momentum.}
 \dfn{Antineutrino $\bar\nu$}{the antiparticle of the neutrino, emitted in $\beta^-$ decay.}
@@ -250,6 +270,13 @@ Two effects spoil this flatness. In light nuclei a large fraction of nucleons si
 \dfn{Control rod}{a cadmium or boron rod that absorbs neutrons and holds the multiplication factor at $1$.}
 \dfn{Plasma}{an ionised gas of nuclei and free electrons, the state of matter in which fusion occurs.}
 \dfn{Thermonuclear fusion}{fusion driven by the high thermal velocities needed to overcome the Coulomb barrier.}
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY THE $\beta$ SPECTRUM IS CONTINUOUS}{cPurple}
+If $\beta^-$ decay were simply $n\to p+e^-$, the electron would carry a fixed share of the $Q$-value (two-body kinematics) and the spectrum would be a sharp line. Instead, the electron energy ranges continuously from zero to $Q$. Pauli proposed in 1930 that a third, unseen particle --- the \kw{antineutrino} --- carries the missing energy and momentum:
+\fml{n\to p+e^-+\bar\nu}
+This also restores the conservation laws and explains why the $\beta$ end-point energy equals $Q$. The neutrino was not detected until 1956, but its existence was forced by the shape of the spectrum.
 \end{note}
 
 \end{multicols}
@@ -297,9 +324,22 @@ For \nuclide{238}{92}{U} with $Q=4.25$ MeV, $K_\alpha=4.18$ MeV and the daughter
 Use \kw{atomic} masses for $\beta$ decay, because the emitted electron's mass is included in the daughter atom.
 \fml{\beta^-:\ Q=[M_{\text{atom}}(Z)-M_{\text{atom}}(Z+1)]c^2}
 \fml{\beta^+:\ Q=[M_{\text{atom}}(Z)-M_{\text{atom}}(Z+1)-2m_e]c^2}
-So $\beta^+$ decay is possible only if the parent--daughter atomic mass difference exceeds $2m_e=1.02$ MeV. \kw{Electron capture} competes with $\beta^+$ and needs no threshold:
+So $\beta^+$ decay is possible only if the parent--daughter atomic mass difference exceeds $2m_e=1.02$ MeV. \kw{Electron capture} (EC) competes with $\beta^+$: the nucleus absorbs one of its own inner-shell electrons, so no threshold is needed:
 \fml{e^-+\nuclide{A}{Z}{X}\to\nuclide{A}{Z-1}{Y}+\nu}
 The continuous $\beta$ spectrum (unlike the sharp $\alpha$ line) was the original evidence for the neutrino: the missing energy and momentum are carried by an unseen particle. The maximum electron energy is the \kw{end-point energy}, equal to $Q$.
+\end{note}
+
+% ======================================================================
+\begin{note}{THE EXPONENTIAL LAW: WHERE IT COMES FROM}{cRed}
+Each nucleus has a fixed probability $\lambda\,dt$ of decaying in the next interval $dt$, independent of its age. For $N$ nuclei,
+\fml{dN=-\lambda N\,dt\ \Rightarrow\ \frac{dN}{dt}=-\lambda N}
+Integrating,
+\fml{\ln N=-\lambda t+\text{const}\ \Rightarrow\ N=N_0e^{-\lambda t}}
+and the activity is
+\fml{A=-\frac{dN}{dt}=\lambda N=A_0e^{-\lambda t}.}
+Setting $N=N_0/2$ gives the half-life:
+\fml{e^{-\lambda T_{1/2}}=\tfrac12\ \Rightarrow\ T_{1/2}=\frac{\ln2}{\lambda}=\frac{0.693}{\lambda}}
+The mean life is $\tau=1/\lambda$, the average of $t$ weighted by the decay probability. The law is \kw{memoryless}: after any elapsed time the same fraction remains, so a plot of $\ln N$ against $t$ is a straight line of slope $-\lambda$.
 \end{note}
 
 \columnbreak
@@ -311,7 +351,7 @@ The $Q$-value is about \val{200 MeV} per fission. Where it goes: kinetic energy 
 
 One kilogram of \nuclide{235}{92}{U} contains
 \fml{N=\frac{1000}{235}(6.02\times10^{23})=2.56\times10^{24}\ \text{nuclei}}
-and releases $2.56\times10^{24}\times200$ MeV $\approx8.2\times10^{13}$ J --- equivalent to about $2500$ tonnes of TNT. A power reactor runs at constant $K=1$; the control rods absorb just enough neutrons to compensate for those lost through the surface and in non-fission captures.
+and releases $2.56\times10^{24}\times200$ MeV $\approx8.2\times10^{13}$ J --- equivalent to about $20{,}000$ tonnes of TNT ($20$ kt). A power reactor runs at constant $K=1$; the control rods absorb just enough neutrons to compensate for those lost through the surface and in non-fission captures.
 \end{note}
 
 % ======================================================================
@@ -346,6 +386,24 @@ Per kilogram of hydrogen this yields about $6.4\times10^{14}$ J, roughly ten tim
 \item \kw{``A moderator absorbs neutrons.''} It \emph{slows} them; control rods absorb them.
 \item \kw{``The mass of a nucleus equals $Zm_p+(A-Z)m_n$.''} It is always less by $\Delta M=E_b/c^2$.
 \end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{BINDING ENERGY: THREE WORKED CASES}{cOrange}
+Use \kw{atomic} masses and $m(\nuclide{1}{1}{H})$ instead of $m_p$: the electron masses then cancel.
+
+\textbf{1. Deuteron.}
+\fml{\Delta M=1.00783+1.00866-2.01410=0.00239\ \text{u}}
+\fml{E_b=0.00239(931.5)=2.22\ \text{MeV},\qquad E_{bn}=1.11\ \text{MeV}}
+
+\textbf{2. \nuclide{4}{2}{He}.}
+\fml{\Delta M=2(1.00783)+2(1.00866)-4.00260=0.03038\ \text{u}}
+\fml{E_b=28.3\ \text{MeV},\qquad E_{bn}=7.07\ \text{MeV}}
+
+\textbf{3. \nuclide{235}{92}{U}.}
+\fml{\Delta M=92(1.00783)+143(1.00866)-235.04393}
+\fml{=1.915\ \text{u}\ \Rightarrow\ E_b=1784\ \text{MeV},\quad E_{bn}=7.59\ \text{MeV}}
+The deuteron is loosely bound, helium-4 is tight for its size, and uranium is less tightly bound per nucleon --- exactly the shape of the binding-energy curve.
 \end{note}
 
 \end{multicols}

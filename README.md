@@ -1,8 +1,8 @@
 # JEE Main Short Notes — Chemistry & Physics
 
-Dense, colour-coded revision sheets built strictly from NCERT, in the style of
-handwritten short notes: trend graphs, structure galleries, formula tables and
-one-line recall boxes instead of text walls.
+Dense, colour-coded revision sheets built from NCERT, with clearly separated
+JEE-level extensions, in the style of handwritten short notes: trend graphs,
+structure galleries, formula tables and one-line recall boxes instead of text walls.
 
 ## Layout
 
@@ -34,12 +34,14 @@ gallery → definitions / self-check / compound index.
 
 | Chapter | Source | PDF | Pages |
 |---|---|---|---|
-| Dual Nature of Radiation and Matter | `physics/Dual Nature - Short Notes.tex` | `pdfs/physics/Dual Nature - Short Notes.pdf` | 2 |
-| Atoms | `physics/Atoms - Short Notes.tex` | `pdfs/physics/Atoms - Short Notes.pdf` | 2 |
-| Nuclei | `physics/Nuclei - Short Notes.tex` | `pdfs/physics/Nuclei - Short Notes.pdf` | 2 |
+| Dual Nature of Radiation and Matter | `physics/Dual Nature - Short Notes.tex` | `pdfs/physics/Dual Nature - Short Notes.pdf` | 4 |
+| Atoms | `physics/Atoms - Short Notes.tex` | `pdfs/physics/Atoms - Short Notes.pdf` | 4 |
+| Nuclei | `physics/Nuclei - Short Notes.tex` | `pdfs/physics/Nuclei - Short Notes.pdf` | 4 |
 
-Two sides per chapter: formulas, key theory, shape-only graphs and compact
-tables. The shared layout lives in `physics/physics-style.tex`.
+Four sides per chapter: a formula/concept opening, a definitions-and-physical-picture
+page, an advanced JEE page (derivations, graphs, worked examples), then the formula
+sheet, traps and recall numbers. The shared layout lives in
+`physics/physics-style.tex`.
 
 ## Build
 
