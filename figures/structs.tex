@@ -1,0 +1,755 @@
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,left=8mm,right=8mm,top=8mm,bottom=8mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Scale=0.85]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{amsmath}
+\usepackage{multicol}
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{cPurple}{HTML}{6D28A8}
+\definecolor{cTeal}{HTML}{0F766E}
+\definecolor{cRed}{HTML}{B3261E}
+\definecolor{cOrange}{HTML}{C2410C}
+\definecolor{cGreen}{HTML}{2E7D4F}
+\definecolor{navy}{HTML}{12304A}
+\tikzset{
+  stb/.style={line width=0.42pt,draw=ink!85},
+  ca/.style={circle,draw=cPurple,fill=cPurple!10,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.3}{5}\selectfont},
+  oa/.style={circle,draw=cRed,fill=cRed!10,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.3}{5}\selectfont},
+  ha/.style={circle,draw=muted,fill=white,inner sep=0pt,minimum size=2.5mm,font=\fontsize{3.9}{4.6}\selectfont},
+  pa/.style={circle,draw=cOrange,fill=cOrange!12,inner sep=0pt,minimum size=3.1mm,font=\fontsize{4.3}{5}\selectfont},
+  sa/.style={circle,draw=yellow!55!black,fill=yellow!30,inner sep=0pt,minimum size=3.2mm,font=\fontsize{4.3}{5}\selectfont},
+  cla/.style={circle,draw=cGreen,fill=cGreen!10,inner sep=0pt,minimum size=3.2mm,font=\fontsize{4.0}{4.8}\selectfont},
+  sia/.style={circle,draw=navy,fill=navy!8,inner sep=0pt,minimum size=3.0mm,font=\fontsize{4.0}{4.8}\selectfont},
+}
+\newcommand{\panel}[2]{\begin{tcolorbox}[enhanced,colback=white,colframe=navy!35,boxrule=0.4pt,arc=0.6mm,left=1.2mm,right=1.2mm,top=1mm,bottom=1mm]{\bfseries\fontsize{7}{8}\selectfont\color{navy}#1}\par\vspace{0.6mm}\centering #2\end{tcolorbox}}
+\begin{document}
+\begin{multicols}{3}
+\panel{DIAMOND}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,0.00) -- (0.00,7.40);
+\draw[stb] (0.00,0.00) -- (-6.20,-4.20);
+\draw[stb] (0.00,0.00) -- (6.20,-4.20);
+\draw[stb] (0.00,0.00) -- (0.00,-5.60);
+\node[ca] at (0.00,7.40) {C};
+\node[ca] at (-6.20,-4.20) {C};
+\node[ca] at (6.20,-4.20) {C};
+\node[ca] at (0.00,-5.60) {C};
+\node[ca] at (0.00,0.00) {C};
+\draw[stb] (0.00,7.40) -- (-4.20,10.80);
+\node[ca] at (-4.20,10.80) {C};
+\draw[stb] (0.00,7.40) -- (4.20,10.80);
+\node[ca] at (4.20,10.80) {C};
+\draw[stb] (-6.20,-4.20) -- (-9.60,-11.60);
+\node[ca] at (-9.60,-11.60) {C};
+\draw[stb] (6.20,-4.20) -- (9.60,-11.60);
+\node[ca] at (9.60,-11.60) {C};
+\node[font=\fontsize{4.4}{5}\selectfont,text=cPurple] at (2.7,3.9) {$109.5^\circ$};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (0,-8.9) {154 pm};
+\end{tikzpicture}}
+
+\panel{GRAPHITE}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-2.45,0.00) -- (-3.72,2.21);
+\fill[cTeal] (-2.45,0.00) circle (0.42mm);
+\draw[stb] (-3.72,2.21) -- (-6.27,2.21);
+\fill[cTeal] (-3.72,2.21) circle (0.42mm);
+\draw[stb] (-6.27,2.21) -- (-7.55,0.00);
+\fill[cTeal] (-6.27,2.21) circle (0.42mm);
+\draw[stb] (-7.55,0.00) -- (-6.28,-2.21);
+\fill[cTeal] (-7.55,0.00) circle (0.42mm);
+\draw[stb] (-6.28,-2.21) -- (-3.72,-2.21);
+\fill[cTeal] (-6.28,-2.21) circle (0.42mm);
+\draw[stb] (-3.72,-2.21) -- (-2.45,0.00);
+\fill[cTeal] (-3.72,-2.21) circle (0.42mm);
+\draw[stb] (-2.45,4.42) -- (-3.72,6.63);
+\fill[cTeal] (-2.45,4.42) circle (0.42mm);
+\draw[stb] (-3.72,6.63) -- (-6.27,6.63);
+\fill[cTeal] (-3.72,6.63) circle (0.42mm);
+\draw[stb] (-6.27,6.63) -- (-7.55,4.42);
+\fill[cTeal] (-6.27,6.63) circle (0.42mm);
+\draw[stb] (-7.55,4.42) -- (-6.28,2.21);
+\fill[cTeal] (-7.55,4.42) circle (0.42mm);
+\draw[stb] (-6.28,2.21) -- (-3.72,2.21);
+\fill[cTeal] (-6.28,2.21) circle (0.42mm);
+\draw[stb] (-3.72,2.21) -- (-2.45,4.42);
+\fill[cTeal] (-3.72,2.21) circle (0.42mm);
+\draw[stb] (1.37,2.21) -- (0.10,4.42);
+\fill[cTeal] (1.37,2.21) circle (0.42mm);
+\draw[stb] (0.10,4.42) -- (-2.45,4.42);
+\fill[cTeal] (0.10,4.42) circle (0.42mm);
+\draw[stb] (-2.45,4.42) -- (-3.73,2.21);
+\fill[cTeal] (-2.45,4.42) circle (0.42mm);
+\draw[stb] (-3.73,2.21) -- (-2.45,0.00);
+\fill[cTeal] (-3.73,2.21) circle (0.42mm);
+\draw[stb] (-2.45,0.00) -- (0.10,0.00);
+\fill[cTeal] (-2.45,0.00) circle (0.42mm);
+\draw[stb] (0.10,0.00) -- (1.37,2.21);
+\fill[cTeal] (0.10,0.00) circle (0.42mm);
+\draw[stb] (1.37,6.63) -- (0.10,8.83);
+\fill[cTeal] (1.37,6.63) circle (0.42mm);
+\draw[stb] (0.10,8.83) -- (-2.45,8.83);
+\fill[cTeal] (0.10,8.83) circle (0.42mm);
+\draw[stb] (-2.45,8.83) -- (-3.73,6.63);
+\fill[cTeal] (-2.45,8.83) circle (0.42mm);
+\draw[stb] (-3.73,6.63) -- (-2.45,4.42);
+\fill[cTeal] (-3.73,6.63) circle (0.42mm);
+\draw[stb] (-2.45,4.42) -- (0.10,4.42);
+\fill[cTeal] (-2.45,4.42) circle (0.42mm);
+\draw[stb] (0.10,4.42) -- (1.37,6.63);
+\fill[cTeal] (0.10,4.42) circle (0.42mm);
+\draw[stb] (5.20,0.00) -- (3.92,2.21);
+\fill[cTeal] (5.20,0.00) circle (0.42mm);
+\draw[stb] (3.92,2.21) -- (1.38,2.21);
+\fill[cTeal] (3.92,2.21) circle (0.42mm);
+\draw[stb] (1.38,2.21) -- (0.10,0.00);
+\fill[cTeal] (1.38,2.21) circle (0.42mm);
+\draw[stb] (0.10,0.00) -- (1.37,-2.21);
+\fill[cTeal] (0.10,0.00) circle (0.42mm);
+\draw[stb] (1.37,-2.21) -- (3.92,-2.21);
+\fill[cTeal] (1.37,-2.21) circle (0.42mm);
+\draw[stb] (3.92,-2.21) -- (5.20,0.00);
+\fill[cTeal] (3.92,-2.21) circle (0.42mm);
+\draw[stb] (5.20,4.42) -- (3.92,6.63);
+\fill[cTeal] (5.20,4.42) circle (0.42mm);
+\draw[stb] (3.92,6.63) -- (1.38,6.63);
+\fill[cTeal] (3.92,6.63) circle (0.42mm);
+\draw[stb] (1.38,6.63) -- (0.10,4.42);
+\fill[cTeal] (1.38,6.63) circle (0.42mm);
+\draw[stb] (0.10,4.42) -- (1.37,2.21);
+\fill[cTeal] (0.10,4.42) circle (0.42mm);
+\draw[stb] (1.37,2.21) -- (3.92,2.21);
+\fill[cTeal] (1.37,2.21) circle (0.42mm);
+\draw[stb] (3.92,2.21) -- (5.20,4.42);
+\fill[cTeal] (3.92,2.21) circle (0.42mm);
+\draw[<->,>=stealth,muted,line width=0.35pt] (6.2,-0.90) -- (6.2,-7.30);
+\draw[stb] (-2.45,-8.20) -- (-3.72,-5.99);
+\fill[cTeal] (-2.45,-8.20) circle (0.42mm);
+\draw[stb] (-3.72,-5.99) -- (-6.27,-5.99);
+\fill[cTeal] (-3.72,-5.99) circle (0.42mm);
+\draw[stb] (-6.27,-5.99) -- (-7.55,-8.20);
+\fill[cTeal] (-6.27,-5.99) circle (0.42mm);
+\draw[stb] (-7.55,-8.20) -- (-6.28,-10.41);
+\fill[cTeal] (-7.55,-8.20) circle (0.42mm);
+\draw[stb] (-6.28,-10.41) -- (-3.72,-10.41);
+\fill[cTeal] (-6.28,-10.41) circle (0.42mm);
+\draw[stb] (-3.72,-10.41) -- (-2.45,-8.20);
+\fill[cTeal] (-3.72,-10.41) circle (0.42mm);
+\draw[stb] (-2.45,-3.78) -- (-3.72,-1.57);
+\fill[cTeal] (-2.45,-3.78) circle (0.42mm);
+\draw[stb] (-3.72,-1.57) -- (-6.27,-1.57);
+\fill[cTeal] (-3.72,-1.57) circle (0.42mm);
+\draw[stb] (-6.27,-1.57) -- (-7.55,-3.78);
+\fill[cTeal] (-6.27,-1.57) circle (0.42mm);
+\draw[stb] (-7.55,-3.78) -- (-6.28,-5.99);
+\fill[cTeal] (-7.55,-3.78) circle (0.42mm);
+\draw[stb] (-6.28,-5.99) -- (-3.72,-5.99);
+\fill[cTeal] (-6.28,-5.99) circle (0.42mm);
+\draw[stb] (-3.72,-5.99) -- (-2.45,-3.78);
+\fill[cTeal] (-3.72,-5.99) circle (0.42mm);
+\draw[stb] (1.37,-5.99) -- (0.10,-3.78);
+\fill[cTeal] (1.37,-5.99) circle (0.42mm);
+\draw[stb] (0.10,-3.78) -- (-2.45,-3.78);
+\fill[cTeal] (0.10,-3.78) circle (0.42mm);
+\draw[stb] (-2.45,-3.78) -- (-3.73,-5.99);
+\fill[cTeal] (-2.45,-3.78) circle (0.42mm);
+\draw[stb] (-3.73,-5.99) -- (-2.45,-8.20);
+\fill[cTeal] (-3.73,-5.99) circle (0.42mm);
+\draw[stb] (-2.45,-8.20) -- (0.10,-8.20);
+\fill[cTeal] (-2.45,-8.20) circle (0.42mm);
+\draw[stb] (0.10,-8.20) -- (1.37,-5.99);
+\fill[cTeal] (0.10,-8.20) circle (0.42mm);
+\draw[stb] (1.37,-1.57) -- (0.10,0.63);
+\fill[cTeal] (1.37,-1.57) circle (0.42mm);
+\draw[stb] (0.10,0.63) -- (-2.45,0.63);
+\fill[cTeal] (0.10,0.63) circle (0.42mm);
+\draw[stb] (-2.45,0.63) -- (-3.73,-1.57);
+\fill[cTeal] (-2.45,0.63) circle (0.42mm);
+\draw[stb] (-3.73,-1.57) -- (-2.45,-3.78);
+\fill[cTeal] (-3.73,-1.57) circle (0.42mm);
+\draw[stb] (-2.45,-3.78) -- (0.10,-3.78);
+\fill[cTeal] (-2.45,-3.78) circle (0.42mm);
+\draw[stb] (0.10,-3.78) -- (1.37,-1.57);
+\fill[cTeal] (0.10,-3.78) circle (0.42mm);
+\draw[stb] (5.20,-8.20) -- (3.92,-5.99);
+\fill[cTeal] (5.20,-8.20) circle (0.42mm);
+\draw[stb] (3.92,-5.99) -- (1.38,-5.99);
+\fill[cTeal] (3.92,-5.99) circle (0.42mm);
+\draw[stb] (1.38,-5.99) -- (0.10,-8.20);
+\fill[cTeal] (1.38,-5.99) circle (0.42mm);
+\draw[stb] (0.10,-8.20) -- (1.37,-10.41);
+\fill[cTeal] (0.10,-8.20) circle (0.42mm);
+\draw[stb] (1.37,-10.41) -- (3.92,-10.41);
+\fill[cTeal] (1.37,-10.41) circle (0.42mm);
+\draw[stb] (3.92,-10.41) -- (5.20,-8.20);
+\fill[cTeal] (3.92,-10.41) circle (0.42mm);
+\draw[stb] (5.20,-3.78) -- (3.92,-1.57);
+\fill[cTeal] (5.20,-3.78) circle (0.42mm);
+\draw[stb] (3.92,-1.57) -- (1.38,-1.57);
+\fill[cTeal] (3.92,-1.57) circle (0.42mm);
+\draw[stb] (1.38,-1.57) -- (0.10,-3.78);
+\fill[cTeal] (1.38,-1.57) circle (0.42mm);
+\draw[stb] (0.10,-3.78) -- (1.37,-5.99);
+\fill[cTeal] (0.10,-3.78) circle (0.42mm);
+\draw[stb] (1.37,-5.99) -- (3.92,-5.99);
+\fill[cTeal] (1.37,-5.99) circle (0.42mm);
+\draw[stb] (3.92,-5.99) -- (5.20,-3.78);
+\fill[cTeal] (3.92,-5.99) circle (0.42mm);
+\draw[<->,>=stealth,muted,line width=0.35pt] (6.2,-9.10) -- (6.2,-15.50);
+\draw[stb] (-2.45,-16.40) -- (-3.72,-14.19);
+\fill[cTeal] (-2.45,-16.40) circle (0.42mm);
+\draw[stb] (-3.72,-14.19) -- (-6.27,-14.19);
+\fill[cTeal] (-3.72,-14.19) circle (0.42mm);
+\draw[stb] (-6.27,-14.19) -- (-7.55,-16.40);
+\fill[cTeal] (-6.27,-14.19) circle (0.42mm);
+\draw[stb] (-7.55,-16.40) -- (-6.28,-18.61);
+\fill[cTeal] (-7.55,-16.40) circle (0.42mm);
+\draw[stb] (-6.28,-18.61) -- (-3.72,-18.61);
+\fill[cTeal] (-6.28,-18.61) circle (0.42mm);
+\draw[stb] (-3.72,-18.61) -- (-2.45,-16.40);
+\fill[cTeal] (-3.72,-18.61) circle (0.42mm);
+\draw[stb] (-2.45,-11.98) -- (-3.72,-9.77);
+\fill[cTeal] (-2.45,-11.98) circle (0.42mm);
+\draw[stb] (-3.72,-9.77) -- (-6.27,-9.77);
+\fill[cTeal] (-3.72,-9.77) circle (0.42mm);
+\draw[stb] (-6.27,-9.77) -- (-7.55,-11.98);
+\fill[cTeal] (-6.27,-9.77) circle (0.42mm);
+\draw[stb] (-7.55,-11.98) -- (-6.28,-14.19);
+\fill[cTeal] (-7.55,-11.98) circle (0.42mm);
+\draw[stb] (-6.28,-14.19) -- (-3.72,-14.19);
+\fill[cTeal] (-6.28,-14.19) circle (0.42mm);
+\draw[stb] (-3.72,-14.19) -- (-2.45,-11.98);
+\fill[cTeal] (-3.72,-14.19) circle (0.42mm);
+\draw[stb] (1.37,-14.19) -- (0.10,-11.98);
+\fill[cTeal] (1.37,-14.19) circle (0.42mm);
+\draw[stb] (0.10,-11.98) -- (-2.45,-11.98);
+\fill[cTeal] (0.10,-11.98) circle (0.42mm);
+\draw[stb] (-2.45,-11.98) -- (-3.73,-14.19);
+\fill[cTeal] (-2.45,-11.98) circle (0.42mm);
+\draw[stb] (-3.73,-14.19) -- (-2.45,-16.40);
+\fill[cTeal] (-3.73,-14.19) circle (0.42mm);
+\draw[stb] (-2.45,-16.40) -- (0.10,-16.40);
+\fill[cTeal] (-2.45,-16.40) circle (0.42mm);
+\draw[stb] (0.10,-16.40) -- (1.37,-14.19);
+\fill[cTeal] (0.10,-16.40) circle (0.42mm);
+\draw[stb] (1.37,-9.77) -- (0.10,-7.57);
+\fill[cTeal] (1.37,-9.77) circle (0.42mm);
+\draw[stb] (0.10,-7.57) -- (-2.45,-7.57);
+\fill[cTeal] (0.10,-7.57) circle (0.42mm);
+\draw[stb] (-2.45,-7.57) -- (-3.73,-9.77);
+\fill[cTeal] (-2.45,-7.57) circle (0.42mm);
+\draw[stb] (-3.73,-9.77) -- (-2.45,-11.98);
+\fill[cTeal] (-3.73,-9.77) circle (0.42mm);
+\draw[stb] (-2.45,-11.98) -- (0.10,-11.98);
+\fill[cTeal] (-2.45,-11.98) circle (0.42mm);
+\draw[stb] (0.10,-11.98) -- (1.37,-9.77);
+\fill[cTeal] (0.10,-11.98) circle (0.42mm);
+\draw[stb] (5.20,-16.40) -- (3.92,-14.19);
+\fill[cTeal] (5.20,-16.40) circle (0.42mm);
+\draw[stb] (3.92,-14.19) -- (1.38,-14.19);
+\fill[cTeal] (3.92,-14.19) circle (0.42mm);
+\draw[stb] (1.38,-14.19) -- (0.10,-16.40);
+\fill[cTeal] (1.38,-14.19) circle (0.42mm);
+\draw[stb] (0.10,-16.40) -- (1.37,-18.61);
+\fill[cTeal] (0.10,-16.40) circle (0.42mm);
+\draw[stb] (1.37,-18.61) -- (3.92,-18.61);
+\fill[cTeal] (1.37,-18.61) circle (0.42mm);
+\draw[stb] (3.92,-18.61) -- (5.20,-16.40);
+\fill[cTeal] (3.92,-18.61) circle (0.42mm);
+\draw[stb] (5.20,-11.98) -- (3.92,-9.77);
+\fill[cTeal] (5.20,-11.98) circle (0.42mm);
+\draw[stb] (3.92,-9.77) -- (1.38,-9.77);
+\fill[cTeal] (3.92,-9.77) circle (0.42mm);
+\draw[stb] (1.38,-9.77) -- (0.10,-11.98);
+\fill[cTeal] (1.38,-9.77) circle (0.42mm);
+\draw[stb] (0.10,-11.98) -- (1.37,-14.19);
+\fill[cTeal] (0.10,-11.98) circle (0.42mm);
+\draw[stb] (1.37,-14.19) -- (3.92,-14.19);
+\fill[cTeal] (1.37,-14.19) circle (0.42mm);
+\draw[stb] (3.92,-14.19) -- (5.20,-11.98);
+\fill[cTeal] (3.92,-14.19) circle (0.42mm);
+\end{tikzpicture}}
+
+\panel{C60 BUCKYBALL}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-9.92,0.67) -- (-8.26,1.83);
+\draw[stb] (-9.92,0.67) -- (-9.60,-3.22);
+\draw[stb] (-9.92,0.67) -- (-9.60,3.09);
+\draw[stb] (-8.26,1.83) -- (-6.27,-0.91);
+\draw[stb] (-8.26,1.83) -- (-6.27,5.40);
+\draw[stb] (-9.60,-3.22) -- (-7.61,-5.96);
+\draw[stb] (-9.60,-3.22) -- (-9.08,-3.21);
+\draw[stb] (-6.27,-0.91) -- (-5.94,-4.80);
+\draw[stb] (-6.27,-0.91) -- (-3.04,0.98);
+\draw[stb] (-9.60,3.09) -- (-7.61,6.66);
+\draw[stb] (-9.60,3.09) -- (-9.08,0.69);
+\draw[stb] (-6.27,5.40) -- (-5.94,7.82);
+\draw[stb] (-6.27,5.40) -- (-3.04,4.88);
+\draw[stb] (-7.61,-5.96) -- (-5.94,-4.80);
+\draw[stb] (-7.61,-5.96) -- (-5.09,-8.68);
+\draw[stb] (-5.94,-4.80) -- (-2.40,-6.81);
+\draw[stb] (-7.61,6.66) -- (-5.94,7.82);
+\draw[stb] (-7.61,6.66) -- (-5.09,7.84);
+\draw[stb] (-5.94,7.82) -- (-2.40,9.71);
+\draw[stb] (-9.08,-3.21) -- (-9.08,0.69);
+\draw[stb] (-9.08,-3.21) -- (-6.56,-5.93);
+\draw[stb] (-3.04,0.98) -- (-3.04,4.88);
+\draw[stb] (-3.04,0.98) -- (0.50,-1.03);
+\draw[stb] (-9.08,0.69) -- (-6.56,1.86);
+\draw[stb] (-3.04,4.88) -- (0.50,6.77);
+\draw[stb] (-5.09,-8.68) -- (-1.87,-9.21);
+\draw[stb] (-5.09,-8.68) -- (-4.57,-8.67);
+\draw[stb] (-2.40,-6.81) -- (-1.87,-9.21);
+\draw[stb] (-2.40,-6.81) -- (0.83,-4.92);
+\draw[stb] (-5.09,7.84) -- (-4.57,5.44);
+\draw[stb] (-5.09,7.84) -- (-1.87,9.72);
+\draw[stb] (-2.40,9.71) -- (0.83,9.18);
+\draw[stb] (-2.40,9.71) -- (-1.87,9.72);
+\draw[stb] (-6.56,-5.93) -- (-4.57,-8.67);
+\draw[stb] (-6.56,-5.93) -- (-4.05,-4.76);
+\draw[stb] (0.50,-1.03) -- (0.83,-4.92);
+\draw[stb] (0.50,-1.03) -- (4.05,0.86);
+\draw[stb] (-6.56,1.86) -- (-4.57,5.44);
+\draw[stb] (-6.56,1.86) -- (-4.05,-0.86);
+\draw[stb] (0.50,6.77) -- (0.83,9.18);
+\draw[stb] (0.50,6.77) -- (4.05,4.76);
+\draw[stb] (-1.87,-9.21) -- (1.87,-9.72);
+\draw[stb] (-4.57,-8.67) -- (-0.83,-9.18);
+\draw[stb] (0.83,-4.92) -- (4.57,-5.44);
+\draw[stb] (-4.57,5.44) -- (-0.83,4.92);
+\draw[stb] (0.83,9.18) -- (4.57,8.67);
+\draw[stb] (-1.87,9.72) -- (1.87,9.21);
+\draw[stb] (-4.05,-4.76) -- (-4.05,-0.86);
+\draw[stb] (-4.05,-4.76) -- (-0.50,-6.77);
+\draw[stb] (4.05,0.86) -- (4.05,4.76);
+\draw[stb] (4.05,0.86) -- (6.56,-1.86);
+\draw[stb] (-4.05,-0.86) -- (-0.50,1.03);
+\draw[stb] (4.05,4.76) -- (6.56,5.93);
+\draw[stb] (1.87,-9.72) -- (2.40,-9.71);
+\draw[stb] (1.87,-9.72) -- (5.09,-7.84);
+\draw[stb] (-0.83,-9.18) -- (-0.50,-6.77);
+\draw[stb] (-0.83,-9.18) -- (2.40,-9.71);
+\draw[stb] (4.57,-5.44) -- (6.56,-1.86);
+\draw[stb] (4.57,-5.44) -- (5.09,-7.84);
+\draw[stb] (-0.83,4.92) -- (-0.50,1.03);
+\draw[stb] (-0.83,4.92) -- (2.40,6.81);
+\draw[stb] (4.57,8.67) -- (6.56,5.93);
+\draw[stb] (4.57,8.67) -- (5.09,8.68);
+\draw[stb] (1.87,9.21) -- (2.40,6.81);
+\draw[stb] (1.87,9.21) -- (5.09,8.68);
+\draw[stb] (-0.50,-6.77) -- (3.04,-4.88);
+\draw[stb] (6.56,-1.86) -- (9.08,-0.69);
+\draw[stb] (-0.50,1.03) -- (3.04,-0.98);
+\draw[stb] (6.56,5.93) -- (9.08,3.21);
+\draw[stb] (2.40,-9.71) -- (5.94,-7.82);
+\draw[stb] (5.09,-7.84) -- (7.61,-6.66);
+\draw[stb] (2.40,6.81) -- (5.94,4.80);
+\draw[stb] (5.09,8.68) -- (7.61,5.96);
+\draw[stb] (3.04,-4.88) -- (3.04,-0.98);
+\draw[stb] (3.04,-4.88) -- (6.27,-5.40);
+\draw[stb] (9.08,-0.69) -- (9.08,3.21);
+\draw[stb] (9.08,-0.69) -- (9.60,-3.09);
+\draw[stb] (3.04,-0.98) -- (6.27,0.91);
+\draw[stb] (9.08,3.21) -- (9.60,3.22);
+\draw[stb] (5.94,-7.82) -- (7.61,-6.66);
+\draw[stb] (5.94,-7.82) -- (6.27,-5.40);
+\draw[stb] (7.61,-6.66) -- (9.60,-3.09);
+\draw[stb] (5.94,4.80) -- (7.61,5.96);
+\draw[stb] (5.94,4.80) -- (6.27,0.91);
+\draw[stb] (7.61,5.96) -- (9.60,3.22);
+\draw[stb] (6.27,-5.40) -- (8.26,-1.83);
+\draw[stb] (9.60,-3.09) -- (9.92,-0.67);
+\draw[stb] (6.27,0.91) -- (8.26,-1.83);
+\draw[stb] (9.60,3.22) -- (9.92,-0.67);
+\draw[stb] (8.26,-1.83) -- (9.92,-0.67);
+\end{tikzpicture}}
+
+\panel{CO2}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-6.20,0.42) -- (0.00,0.42);
+\draw[stb] (-6.20,-0.42) -- (0.00,-0.42);
+\draw[stb] (0.00,0.42) -- (6.20,0.42);
+\draw[stb] (0.00,-0.42) -- (6.20,-0.42);
+\node[oa] at (-6.20,0.00) {O};
+\node[ca] at (0.00,0.00) {C};
+\node[oa] at (6.20,0.00) {O};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-2.9) {115 pm};
+\end{tikzpicture}}
+
+\panel{SiO2 RING}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,5.40) -- (3.82,3.82);
+\draw[stb] (3.82,3.82) -- (5.40,0.00);
+\draw[stb] (5.40,0.00) -- (3.82,-3.82);
+\draw[stb] (3.82,-3.82) -- (0.00,-5.40);
+\draw[stb] (0.00,-5.40) -- (-3.82,-3.82);
+\draw[stb] (-3.82,-3.82) -- (-5.40,0.00);
+\draw[stb] (-5.40,0.00) -- (-3.82,3.82);
+\draw[stb] (-3.82,3.82) -- (0.00,5.40);
+\node[sia] at (0.00,5.40) {Si};
+\node[oa] at (3.82,3.82) {O};
+\node[sia] at (5.40,0.00) {Si};
+\node[oa] at (3.82,-3.82) {O};
+\node[sia] at (0.00,-5.40) {Si};
+\node[oa] at (-3.82,-3.82) {O};
+\node[sia] at (-5.40,0.00) {Si};
+\node[oa] at (-3.82,3.82) {O};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-7.5) {8-membered ring: each Si 4 O, each O 2 Si};
+\end{tikzpicture}}
+
+\panel{SILICONE}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-7.50,0.00) -- (-2.50,0.00);
+\draw[stb] (-2.50,0.00) -- (2.50,0.00);
+\draw[stb] (2.50,0.00) -- (7.50,0.00);
+\node[sia] at (-7.50,0.00) {Si};
+\node[oa] at (-2.50,0.00) {O};
+\node[sia] at (2.50,0.00) {Si};
+\node[oa] at (7.50,0.00) {O};
+\draw[stb] (-7.50,0.40) -- (-8.70,3.40);
+\node[font=\fontsize{4.2}{5}\selectfont] at (-9.00,4.00) {CH$_3$};
+\draw[stb] (-7.50,-0.40) -- (-8.70,-3.40);
+\node[font=\fontsize{4.2}{5}\selectfont] at (-9.00,-4.00) {CH$_3$};
+\draw[stb] (2.50,0.40) -- (1.30,3.40);
+\node[font=\fontsize{4.2}{5}\selectfont] at (1.00,4.00) {CH$_3$};
+\draw[stb] (2.50,-0.40) -- (1.30,-3.40);
+\node[font=\fontsize{4.2}{5}\selectfont] at (1.00,-4.00) {CH$_3$};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-5.6) {Si--O backbone, organic side groups};
+\end{tikzpicture}}
+
+\panel{P4 WHITE}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,7.60) -- (-6.40,-4.40);
+\draw[stb] (0.00,7.60) -- (6.40,-4.40);
+\draw[stb] (0.00,7.60) -- (0.00,-0.60);
+\draw[stb] (-6.40,-4.40) -- (6.40,-4.40);
+\draw[stb] (-6.40,-4.40) -- (0.00,-0.60);
+\draw[stb] (6.40,-4.40) -- (0.00,-0.60);
+\node[pa] at (0.00,7.60) {P};
+\node[pa] at (-6.40,-4.40) {P};
+\node[pa] at (6.40,-4.40) {P};
+\node[pa] at (0.00,-0.60) {P};
+\node[font=\fontsize{4.4}{5}\selectfont,text=cOrange] at (3.6,3.0) {$60^\circ$};
+\end{tikzpicture}}
+
+\panel{RED P}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-8.40,0.00) -- (-5.60,2.60);
+\draw[stb] (-5.60,2.60) -- (-2.80,0.00);
+\draw[stb] (-2.80,0.00) -- (0.00,2.60);
+\draw[stb] (0.00,2.60) -- (2.80,0.00);
+\draw[stb] (2.80,0.00) -- (5.60,2.60);
+\draw[stb] (5.60,2.60) -- (8.40,0.00);
+\node[pa] at (-8.40,0.00) {P};
+\node[pa] at (-5.60,2.60) {P};
+\node[pa] at (-2.80,0.00) {P};
+\node[pa] at (0.00,2.60) {P};
+\node[pa] at (2.80,0.00) {P};
+\node[pa] at (5.60,2.60) {P};
+\node[pa] at (8.40,0.00) {P};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-2.3) {polymeric P$_4$ units linked --- amorphous};
+\end{tikzpicture}}
+
+\panel{BLACK P}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-7.50,2.60) -- (-5.60,4.00);
+\draw[stb] (-5.60,4.00) -- (-3.70,2.60);
+\draw[stb] (-3.70,2.60) -- (-1.80,4.00);
+\draw[stb] (-1.80,4.00) -- (0.10,2.60);
+\draw[stb] (0.10,2.60) -- (2.00,4.00);
+\draw[stb] (2.00,4.00) -- (3.90,2.60);
+\draw[stb] (3.90,2.60) -- (5.80,4.00);
+\draw[stb] (-7.50,2.60) -- (-7.50,1.10);
+\draw[stb] (-3.70,2.60) -- (-3.70,1.10);
+\draw[stb] (0.10,2.60) -- (0.10,1.10);
+\draw[stb] (3.90,2.60) -- (3.90,1.10);
+\fill[cOrange] (-7.50,2.60) circle (0.48mm);
+\fill[cOrange] (-5.60,4.00) circle (0.48mm);
+\fill[cOrange] (-3.70,2.60) circle (0.48mm);
+\fill[cOrange] (-1.80,4.00) circle (0.48mm);
+\fill[cOrange] (0.10,2.60) circle (0.48mm);
+\fill[cOrange] (2.00,4.00) circle (0.48mm);
+\fill[cOrange] (3.90,2.60) circle (0.48mm);
+\fill[cOrange] (5.80,4.00) circle (0.48mm);
+\draw[stb] (-7.50,-1.00) -- (-5.60,0.40);
+\draw[stb] (-5.60,0.40) -- (-3.70,-1.00);
+\draw[stb] (-3.70,-1.00) -- (-1.80,0.40);
+\draw[stb] (-1.80,0.40) -- (0.10,-1.00);
+\draw[stb] (0.10,-1.00) -- (2.00,0.40);
+\draw[stb] (2.00,0.40) -- (3.90,-1.00);
+\draw[stb] (3.90,-1.00) -- (5.80,0.40);
+\draw[stb] (-7.50,-1.00) -- (-7.50,-2.50);
+\draw[stb] (-3.70,-1.00) -- (-3.70,-2.50);
+\draw[stb] (0.10,-1.00) -- (0.10,-2.50);
+\draw[stb] (3.90,-1.00) -- (3.90,-2.50);
+\fill[cOrange] (-7.50,-1.00) circle (0.48mm);
+\fill[cOrange] (-5.60,0.40) circle (0.48mm);
+\fill[cOrange] (-3.70,-1.00) circle (0.48mm);
+\fill[cOrange] (-1.80,0.40) circle (0.48mm);
+\fill[cOrange] (0.10,-1.00) circle (0.48mm);
+\fill[cOrange] (2.00,0.40) circle (0.48mm);
+\fill[cOrange] (3.90,-1.00) circle (0.48mm);
+\fill[cOrange] (5.80,0.40) circle (0.48mm);
+\draw[stb] (-7.50,-4.60) -- (-5.60,-3.20);
+\draw[stb] (-5.60,-3.20) -- (-3.70,-4.60);
+\draw[stb] (-3.70,-4.60) -- (-1.80,-3.20);
+\draw[stb] (-1.80,-3.20) -- (0.10,-4.60);
+\draw[stb] (0.10,-4.60) -- (2.00,-3.20);
+\draw[stb] (2.00,-3.20) -- (3.90,-4.60);
+\draw[stb] (3.90,-4.60) -- (5.80,-3.20);
+\draw[stb] (-7.50,-4.60) -- (-7.50,-6.10);
+\draw[stb] (-3.70,-4.60) -- (-3.70,-6.10);
+\draw[stb] (0.10,-4.60) -- (0.10,-6.10);
+\draw[stb] (3.90,-4.60) -- (3.90,-6.10);
+\fill[cOrange] (-7.50,-4.60) circle (0.48mm);
+\fill[cOrange] (-5.60,-3.20) circle (0.48mm);
+\fill[cOrange] (-3.70,-4.60) circle (0.48mm);
+\fill[cOrange] (-1.80,-3.20) circle (0.48mm);
+\fill[cOrange] (0.10,-4.60) circle (0.48mm);
+\fill[cOrange] (2.00,-3.20) circle (0.48mm);
+\fill[cOrange] (3.90,-4.60) circle (0.48mm);
+\fill[cOrange] (5.80,-3.20) circle (0.48mm);
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-7.4) {puckered layers, held by van der Waals};
+\end{tikzpicture}}
+
+\panel{P4O6}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,7.90) -- (-6.60,-4.60);
+\node[oa] at (-3.30,1.65) {O};
+\draw[stb] (0.00,7.90) -- (6.60,-4.60);
+\node[oa] at (3.30,1.65) {O};
+\draw[stb] (0.00,7.90) -- (0.00,-0.60);
+\node[oa] at (0.00,3.65) {O};
+\draw[stb] (-6.60,-4.60) -- (6.60,-4.60);
+\node[oa] at (0.00,-4.60) {O};
+\draw[stb] (-6.60,-4.60) -- (0.00,-0.60);
+\node[oa] at (-3.30,-2.60) {O};
+\draw[stb] (6.60,-4.60) -- (0.00,-0.60);
+\node[oa] at (3.30,-2.60) {O};
+\node[pa] at (0.00,7.90) {P};
+\node[pa] at (-6.60,-4.60) {P};
+\node[pa] at (6.60,-4.60) {P};
+\node[pa] at (0.00,-0.60) {P};
+\end{tikzpicture}}
+
+\panel{P4O10}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,7.90) -- (-6.60,-4.60);
+\node[oa] at (-3.30,1.65) {O};
+\draw[stb] (0.00,7.90) -- (6.60,-4.60);
+\node[oa] at (3.30,1.65) {O};
+\draw[stb] (0.00,7.90) -- (0.00,-0.60);
+\node[oa] at (0.00,3.65) {O};
+\draw[stb] (-6.60,-4.60) -- (6.60,-4.60);
+\node[oa] at (0.00,-4.60) {O};
+\draw[stb] (-6.60,-4.60) -- (0.00,-0.60);
+\node[oa] at (-3.30,-2.60) {O};
+\draw[stb] (6.60,-4.60) -- (0.00,-0.60);
+\node[oa] at (3.30,-2.60) {O};
+\node[pa] at (0.00,7.90) {P};
+\node[pa] at (-6.60,-4.60) {P};
+\node[pa] at (6.60,-4.60) {P};
+\node[pa] at (0.00,-0.60) {P};
+\draw[stb] (0.00,7.90) -- (0.00,10.90);
+\node[oa] at (0.00,11.80) {O};
+\draw[stb] (-6.60,-4.60) -- (-9.06,-6.32);
+\node[oa] at (-9.80,-6.83) {O};
+\draw[stb] (6.60,-4.60) -- (9.06,-6.32);
+\node[oa] at (9.80,-6.83) {O};
+\draw[stb] (0.00,-0.60) -- (0.00,-3.60);
+\node[oa] at (0.00,-4.50) {O};
+\end{tikzpicture}}
+
+\panel{PCl5}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,0.00) -- (0.00,7.20);
+\draw[stb] (0.00,0.00) -- (0.00,-7.20);
+\draw[stb] (0.00,0.00) -- (-6.60,-2.20);
+\draw[stb] (0.00,0.00) -- (6.60,-2.20);
+\draw[stb] (0.00,0.00) -- (0.00,-4.40);
+\node[pa] at (0.00,0.00) {P};
+\node[cla] at (0.00,8.20) {Cl};
+\node[cla] at (0.00,-8.20) {Cl};
+\node[cla] at (-7.50,-2.60) {Cl};
+\node[cla] at (7.50,-2.60) {Cl};
+\node[cla] at (0.00,-5.40) {Cl};
+\end{tikzpicture}}
+
+\panel{PCl3}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,1.40) -- (-5.80,-3.60);
+\draw[stb] (0.00,1.40) -- (5.80,-3.60);
+\draw[stb] (0.00,1.40) -- (0.00,-6.20);
+\node[pa] at (0.00,1.40) {P};
+\node[cla] at (-6.60,-4.10) {Cl};
+\node[cla] at (6.60,-4.10) {Cl};
+\node[cla] at (0.00,-7.00) {Cl};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,4.4) {lone pair};
+\end{tikzpicture}}
+
+\panel{H3PO4}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-0.42,0.00) -- (-0.42,6.40);
+\draw[stb] (0.42,0.00) -- (0.42,6.40);
+\draw[stb] (0.00,0.00) -- (-6.00,-2.40);
+\draw[stb] (0.00,0.00) -- (6.00,-2.40);
+\draw[stb] (0.00,0.00) -- (0.00,-6.00);
+\node[pa] at (0.00,0.00) {P};
+\node[oa] at (0.00,7.30) {O};
+\node[oa] at (-6.90,-2.70) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (-9.00,-4.30) {H};
+\node[oa] at (6.90,-2.70) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (9.00,-4.30) {H};
+\node[oa] at (0.00,-6.90) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (0.00,-8.90) {H};
+\end{tikzpicture}}
+
+\panel{S8 CROWN}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,4.60) -- (-3.75,3.75);
+\draw[stb] (-3.75,3.75) -- (-4.60,0.00);
+\draw[stb] (-4.60,0.00) -- (-3.75,-3.75);
+\draw[stb] (-3.75,-3.75) -- (-0.00,-4.60);
+\draw[stb] (-0.00,-4.60) -- (3.75,-3.75);
+\draw[stb] (3.75,-3.75) -- (4.60,-0.00);
+\draw[stb] (4.60,-0.00) -- (3.75,3.75);
+\draw[stb] (3.75,3.75) -- (0.00,4.60);
+\node[sa] at (0.00,4.60) {S};
+\node[sa] at (-3.75,3.75) {S};
+\node[sa] at (-4.60,0.00) {S};
+\node[sa] at (-3.75,-3.75) {S};
+\node[sa] at (-0.00,-4.60) {S};
+\node[sa] at (3.75,-3.75) {S};
+\node[sa] at (4.60,-0.00) {S};
+\node[sa] at (3.75,3.75) {S};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-6.6) {crown ring: S--S 205 pm, angle 108$^\circ$};
+\end{tikzpicture}}
+
+\panel{S6}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (0.00,4.30) -- (-3.72,2.15);
+\draw[stb] (-3.72,2.15) -- (-3.72,-2.15);
+\draw[stb] (-3.72,-2.15) -- (-0.00,-4.30);
+\draw[stb] (-0.00,-4.30) -- (3.72,-2.15);
+\draw[stb] (3.72,-2.15) -- (3.72,2.15);
+\draw[stb] (3.72,2.15) -- (0.00,4.30);
+\node[sa] at (0.00,4.30) {S};
+\node[sa] at (-3.72,2.15) {S};
+\node[sa] at (-3.72,-2.15) {S};
+\node[sa] at (-0.00,-4.30) {S};
+\node[sa] at (3.72,-2.15) {S};
+\node[sa] at (3.72,2.15) {S};
+\node[font=\fontsize{4.2}{5}\selectfont,text=muted] at (0,-6.2) {chair ring (minor allotrope)};
+\end{tikzpicture}}
+
+\panel{H2SO3}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-0.42,0.00) -- (-0.42,6.00);
+\draw[stb] (0.42,0.00) -- (0.42,6.00);
+\draw[stb] (0.00,0.00) -- (-5.40,-2.40);
+\draw[stb] (0.00,0.00) -- (5.40,-2.40);
+\node[sa] at (0.00,0.00) {S};
+\node[oa] at (0.00,6.90) {O};
+\node[oa] at (-6.30,-2.80) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (-8.20,-4.30) {H};
+\node[oa] at (6.30,-2.80) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (8.20,-4.30) {H};
+\end{tikzpicture}}
+
+\panel{H2SO4}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-0.42,0.00) -- (-0.42,6.00);
+\draw[stb] (0.42,0.00) -- (0.42,6.00);
+\draw[stb] (0.42,0.00) -- (0.42,-6.00);
+\draw[stb] (-0.42,0.00) -- (-0.42,-6.00);
+\draw[stb] (0.00,0.00) -- (-6.20,0.00);
+\draw[stb] (0.00,0.00) -- (6.20,0.00);
+\node[sa] at (0.00,0.00) {S};
+\node[oa] at (0.00,6.90) {O};
+\node[oa] at (0.00,-6.90) {O};
+\node[oa] at (-7.10,0.00) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (-9.20,0.00) {H};
+\node[oa] at (7.10,0.00) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (9.20,0.00) {H};
+\end{tikzpicture}}
+
+\panel{H2S2O5}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-4.00,0.00) -- (0.00,0.00);
+\draw[stb] (0.00,0.00) -- (4.00,0.00);
+\draw[stb] (-4.42,0.00) -- (-4.42,5.40);
+\draw[stb] (-3.58,0.00) -- (-3.58,5.40);
+\draw[stb] (-4.00,0.00) -- (-6.60,-3.60);
+\draw[stb] (3.58,0.00) -- (3.58,5.40);
+\draw[stb] (4.42,0.00) -- (4.42,5.40);
+\draw[stb] (4.00,0.00) -- (6.60,-3.60);
+\node[oa] at (0.00,0.00) {O};
+\node[sa] at (-4.00,0.00) {S};
+\node[sa] at (4.00,0.00) {S};
+\node[oa] at (-4.00,6.30) {O};
+\node[oa] at (-7.50,-4.10) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (-9.40,-5.20) {H};
+\node[oa] at (4.00,6.30) {O};
+\node[oa] at (7.50,-4.10) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (9.40,-5.20) {H};
+\end{tikzpicture}}
+
+\panel{H2S2O7}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-4.20,0.00) -- (0.00,0.00);
+\draw[stb] (0.00,0.00) -- (4.20,0.00);
+\draw[stb] (-4.62,0.00) -- (-4.62,4.80);
+\draw[stb] (-3.78,0.00) -- (-3.78,4.80);
+\draw[stb] (-3.78,0.00) -- (-3.78,-4.80);
+\draw[stb] (-4.62,0.00) -- (-4.62,-4.80);
+\draw[stb] (-4.20,0.00) -- (-7.60,0.00);
+\draw[stb] (3.78,0.00) -- (3.78,4.80);
+\draw[stb] (4.62,0.00) -- (4.62,4.80);
+\draw[stb] (4.62,0.00) -- (4.62,-4.80);
+\draw[stb] (3.78,0.00) -- (3.78,-4.80);
+\draw[stb] (4.20,0.00) -- (7.60,0.00);
+\node[oa] at (0.00,0.00) {O};
+\node[sa] at (-4.20,0.00) {S};
+\node[sa] at (4.20,0.00) {S};
+\node[oa] at (-4.20,5.70) {O};
+\node[oa] at (-4.20,-5.70) {O};
+\node[oa] at (-8.50,0.00) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (-10.40,0.00) {H};
+\node[oa] at (4.20,5.70) {O};
+\node[oa] at (4.20,-5.70) {O};
+\node[oa] at (8.50,0.00) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (10.40,0.00) {H};
+\end{tikzpicture}}
+
+\panel{H2S2O8}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-5.00,0.00) -- (-2.20,0.00);
+\draw[stb] (-2.20,0.00) -- (2.20,0.00);
+\draw[stb] (2.20,0.00) -- (5.00,0.00);
+\draw[stb] (-5.42,0.00) -- (-5.42,4.40);
+\draw[stb] (-4.58,0.00) -- (-4.58,4.40);
+\draw[stb] (-4.58,0.00) -- (-4.58,-4.40);
+\draw[stb] (-5.42,0.00) -- (-5.42,-4.40);
+\draw[stb] (-5.00,0.00) -- (-7.80,0.00);
+\draw[stb] (4.58,0.00) -- (4.58,4.40);
+\draw[stb] (5.42,0.00) -- (5.42,4.40);
+\draw[stb] (5.42,0.00) -- (5.42,-4.40);
+\draw[stb] (4.58,0.00) -- (4.58,-4.40);
+\draw[stb] (5.00,0.00) -- (7.80,0.00);
+\node[oa] at (-2.20,0.00) {O};
+\node[oa] at (2.20,0.00) {O};
+\node[sa] at (-5.00,0.00) {S};
+\node[sa] at (5.00,0.00) {S};
+\node[oa] at (-5.00,5.30) {O};
+\node[oa] at (-5.00,-5.30) {O};
+\node[oa] at (-8.70,0.00) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (-10.60,0.00) {H};
+\node[oa] at (5.00,5.30) {O};
+\node[oa] at (5.00,-5.30) {O};
+\node[oa] at (8.70,0.00) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (10.60,0.00) {H};
+\end{tikzpicture}}
+
+\panel{H2S2O4}{\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[stb] (-4.00,0.00) -- (4.00,0.00);
+\draw[stb] (-4.42,0.00) -- (-4.42,5.00);
+\draw[stb] (-3.58,0.00) -- (-3.58,5.00);
+\draw[stb] (-4.00,0.00) -- (-6.60,-3.20);
+\draw[stb] (3.58,0.00) -- (3.58,5.00);
+\draw[stb] (4.42,0.00) -- (4.42,5.00);
+\draw[stb] (4.00,0.00) -- (6.60,-3.20);
+\node[sa] at (-4.00,0.00) {S};
+\node[sa] at (4.00,0.00) {S};
+\node[oa] at (-4.00,5.90) {O};
+\node[oa] at (-7.50,-3.70) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (-9.20,-4.80) {H};
+\node[oa] at (4.00,5.90) {O};
+\node[oa] at (7.50,-3.70) {O};
+\node[font=\fontsize{4.4}{5}\selectfont,text=muted] at (9.20,-4.80) {H};
+\end{tikzpicture}}
+
+\end{multicols}
+\end{document}

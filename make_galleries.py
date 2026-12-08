@@ -1,7 +1,7 @@
-import io, json
+import io, json, os
 
-BASE = "/home/zayaan/Documents/JEE/Short Notes/"
-figs = json.load(io.open("/tmp/opencode/t/figs.json", encoding="utf-8"))
+BASE = os.path.dirname(os.path.abspath(__file__)) + "/"
+figs = json.load(io.open(os.path.join(BASE, "figures", "figs.json"), encoding="utf-8"))
 
 STYLES = r"""
 \tikzset{
