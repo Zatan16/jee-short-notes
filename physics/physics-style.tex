@@ -8,6 +8,7 @@
 \setsansfont{Noto Sans}[Scale=0.90]
 \usepackage{ragged2e}
 \usepackage{amsmath,amssymb}
+\usepackage{mathtools}
 \usepackage[table]{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
@@ -46,7 +47,7 @@
 
 \newcommand{\kw}[1]{\textbf{#1}}
 \newcommand{\val}[1]{{\bfseries\color{valblue}#1}}
-\newcommand{\nuclide}[3]{\ensuremath{^{#1}_{#2}\mathrm{#3}}}
+\newcommand{\nuclide}[3]{\ensuremath{\prescript{#1}{#2}{\mathrm{#3}}}}
 \newcommand{\fml}[1]{\par\vspace{0.45mm}\noindent{\color{valblue}\ensuremath{\displaystyle #1}}\par\vspace{0.35mm}}
 \newcommand{\sub}[1]{\par\vspace{0.6mm}{\fontsize{7.3}{8.5}\selectfont\bfseries\color{ink}#1}\par}
 \newcommand{\noteunit}[1]{{\fontsize{6.2}{7}\selectfont\color{muted}#1}}
