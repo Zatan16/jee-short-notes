@@ -579,7 +579,7 @@ for fname, oldpage, block, marker, oldhead, newmarker, newhead in jobs:
         if sj == -1:
             sj = s.find(newmarker, si)
         assert sj != -1, (fname, "old block end")
-        s = s[:si] + s[sj:]
+        s = s[:si].rstrip("\n") + "\n" + s[sj:]
         s = s.replace(newhead, oldhead, 1)
         s = s.replace(newmarker, marker, 1)
     assert s.count(marker) == 1, (fname, "marker")
