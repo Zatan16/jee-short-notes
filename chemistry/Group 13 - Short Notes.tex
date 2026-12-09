@@ -243,6 +243,15 @@ configuration \ch{ns^2np^1} \quad$\vert$\quad group oxidation state \textbf{+3}\
 \node[font=\tiny,text=muted] at (1.5,-5.2) {E$^\circ$(M$^{+}$/M)};
 \node[font=\tiny,text=muted] at (1.5,-7.0) {Ga: acid / alkali};
 \end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.42mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(2.5,0);
+\draw[tl,ptA] (0,3)--(1,6.67)--(2,10);
+\foreach \x/\y in {0/3,1/6.67,2/10} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/Ga,1/In,2/Tl} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (1,-5.2) {r(M$^{+}$)};
+\node[font=\tiny,text=muted] at (1,-7.0) {B, Al have none};
+\end{tikzpicture}
 \end{center}
 \end{plainbox}
 
