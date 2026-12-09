@@ -16,7 +16,7 @@ pdfs/physics/       built physics PDFs
 Build in the source folder, then keep the PDF in `pdfs/<subject>/`;
 `sync.sh` does both steps automatically.
 
-## Chemistry — p-block
+## Chemistry — p-block & f-block
 
 | Chapter | Source | PDF | Pages |
 |---|---|---|---|
@@ -26,6 +26,7 @@ Build in the source folder, then keep the PDF in `pdfs/<subject>/`;
 | Group 16 — The Oxygen Family | `chemistry/Group 16 - Short Notes.tex` | `pdfs/chemistry/Group 16 - Short Notes.pdf` | 6 |
 | Group 17 — The Halogens | `chemistry/Group 17 - Short Notes.tex` | `pdfs/chemistry/Group 17 - Short Notes.pdf` | 6 |
 | Group 18 — The Noble Gases | `chemistry/Group 18 - Short Notes.tex` | `pdfs/chemistry/Group 18 - Short Notes.pdf` | 4 |
+| f-Block — Lanthanoids & Actinoids | `chemistry/f-Block - Short Notes.tex` | `pdfs/chemistry/f-Block - Short Notes.pdf` | 4 |
 
 Each chemistry chapter: concept pages → "structures you must be able to draw"
 gallery → definitions / self-check / compound index.
@@ -51,7 +52,7 @@ footer.
 
 ```sh
 cd chemistry
-for f in "Group 1"[3-8]" - Short Notes"; do
+for f in "Group 1"[3-8]" - Short Notes" "f-Block - Short Notes"; do
   lualatex -interaction=nonstopmode -halt-on-error "$f.tex"
   lualatex -interaction=nonstopmode -halt-on-error "$f.tex"
   mv -f "$f.pdf" ../pdfs/chemistry/

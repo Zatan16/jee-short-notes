@@ -1,0 +1,720 @@
+% ======================================================================
+%  f-BLOCK - LANTHANOIDS & ACTINOIDS   |   JEE Main short notes from NCERT
+%  Source of truth: NCERT Chemistry Class XII, Part 1, Unit 8 (2020-21)
+%  Compile:  lualatex "f-Block - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+
+\usepackage[a4paper,left=9mm,right=9mm,top=13mm,bottom=9mm,headsep=2.5mm,footskip=4mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Scale=0.90]
+\setsansfont{Noto Sans}[Scale=0.90]
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{multicol}
+\usepackage{array,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{navy}{HTML}{12304A}
+\definecolor{cGreen}{HTML}{2E7D4F}
+\definecolor{cBlue}{HTML}{1F5FA8}
+\definecolor{cOrange}{HTML}{C2410C}
+\definecolor{cPurple}{HTML}{6D28A8}
+\definecolor{cTeal}{HTML}{0F766E}
+\definecolor{cRed}{HTML}{B3261E}
+\definecolor{cGrey}{HTML}{4B5563}
+\definecolor{ncgreen}{HTML}{256B45}
+\definecolor{valblue}{HTML}{0B4A8F}
+\definecolor{ptA}{HTML}{1F5FA8}
+\definecolor{ptB}{HTML}{B3261E}
+\definecolor{rxncol}{HTML}{8A3B12}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55mm}
+\RaggedRight
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{leftmargin=2.6mm,itemsep=0.35mm,topsep=0.5mm,parsep=0mm,partopsep=0mm,label=\textcolor{muted}{\scriptsize$\blacktriangleright$}}
+\setlist[enumerate]{leftmargin=3.2mm,itemsep=0.3mm,topsep=0.4mm,parsep=0mm,partopsep=0mm}
+
+\newcommand{\ch}[1]{\ensuremath{\ce{#1}}}
+\newcommand{\rx}[1]{\par\vspace{0.15mm}\noindent{\color{rxncol}\ch{#1}}\par}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\val}[1]{{\bfseries\color{valblue}#1}}
+\newcommand{\fml}[1]{\par\vspace{0.45mm}\noindent{\color{valblue}\ensuremath{\displaystyle #1}}\par\vspace{0.35mm}}
+\newcommand{\nuclide}[3]{\ensuremath{{}^{#1}_{#2}\mathrm{#3}}}
+\newcommand{\nq}[1]{{\itshape\color{ncgreen}#1}}
+\newcommand{\noteunit}[1]{{\fontsize{6.2}{7}\selectfont\color{muted}#1}}
+\newcommand{\sub}[1]{\par\vspace{0.7mm}{\fontsize{7.3}{8.6}\selectfont\bfseries\color{ink}#1}\par}
+\newcommand{\cmark}{\textcolor{cGreen}{$\checkmark$}}
+\newcommand{\sechead}[3]{%
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0.7mm,boxrule=0pt,
+  left=2.2mm,right=2.2mm,top=0.7mm,bottom=0.8mm,before skip=0mm,after skip=1.8mm]
+{\color{white}\bfseries\fontsize{8.4}{9.6}\selectfont #1\enspace\textperiodcentered\enspace #2}\hfill
+{\color{white!70}\fontsize{6.3}{7}\selectfont #3}
+\end{tcolorbox}}
+
+\newtcolorbox{note}[2]{enhanced,
+  colback=white,colframe=#2,boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.7mm,right=1.4mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont,
+  title={#1},fonttitle=\bfseries\fontsize{7.7}{9}\selectfont,
+  colbacktitle=#2,coltitle=white,
+  toptitle=0.45mm,bottomtitle=0.6mm,titlerule=0pt}
+
+\newtcolorbox{plainbox}[1]{enhanced,
+  colback=#1!4,colframe=#1,boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.8mm,right=1.6mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{7}{8}\selectfont\bfseries\color{navy}f-BLOCK \textperiodcentered\ LANTHANOIDS \& ACTINOIDS}
+\fancyhead[R]{\fontsize{7}{8}\selectfont\color{muted}JEE Main revision \textperiodcentered\ NCERT Class XII, Unit 8}
+\fancyfoot[C]{\fontsize{6.6}{7}\selectfont\color{muted}\thepage\ / \pageref{LastPage}}
+
+\tikzset{
+  ax/.style={draw=gray!55,line width=0.25pt},
+  tl/.style={line width=0.9pt,line cap=round,line join=round},
+}
+
+
+\begin{document}
+
+% ======================================================================
+%  TITLE
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0mm,boxrule=0pt,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm]
+{\color{white}\fontsize{20}{22}\selectfont\bfseries f-Block}\hspace{2.5mm}%
+{\color{white!85}\fontsize{12}{14}\selectfont Lanthanoids \& Actinoids}\hfill
+{\color{white!75}\fontsize{6.6}{8}\selectfont\bfseries SHORT NOTES \textperiodcentered\ JEE MAIN\\[0.3mm]
+NCERT Unit 8 \S8.5--8.6 \textperiodcentered\ everything here is examinable}
+\end{tcolorbox}
+\vspace{-0.4mm}
+{\fontsize{6.6}{7.6}\selectfont\color{muted}\textbf{La}--\textbf{Lu} (15) \textperiodcentered\ \textbf{Ac}--\textbf{Lr} (15)\quad$\vert$\quad
+inner transition: last electron enters $(n-2)f$\quad$\vert$\quad general valence \ch{(n-2)f^{1-14}(n-1)d^{0-1}ns^2}\quad$\vert$\quad
+\textit{graphs show shape only --- never to scale; numbers are in the tables}}
+
+\vspace{1.2mm}
+
+% ======================================================================
+%  f-BLOCK FRAME
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}THE f-BLOCK, IN ONE BOX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}group frame \textperiodcentered\ JEE “general introduction”}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.1}\selectfont
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Two series of 14 after La and Ac (both usually included): \kw{lanthanoids} Ln 57--71, \kw{actinoids} An 89--103. Both are \kw{inner transition} series; the last electron enters \ch{(n-2)f}.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Ln: \ch{6s^2} common, 4f occupancy variable; all Ln$^{3+}$ are $4f^n$ ($n=0$--14). An: \ch{7s^2}, 5f/6d variable; all are \kw{radioactive}.\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{+3 is the dominant oxidation state} in both series. +2 and +4 occur when they give $f^0$, $f^7$ or $f^{14}$: Ce$^{4+}$ ($4f^0$), Eu$^{2+}$ ($4f^7$), Yb$^{2+}$ ($4f^{14}$).
+&
+\textcolor{cGrey}{$\blacktriangleright$} Difference: 5f orbitals are \kw{less buried} than 4f, so 5f electrons bond far more; actinoids show a much wider range of oxidation states (up to +7).\\
+\end{tabularx}}
+\end{plainbox}
+
+% ======================================================================
+%  TREND STRIP
+% ======================================================================
+\begin{plainbox}{cBlue}
+{\fontsize{7.4}{8.4}\selectfont\bfseries\color{cBlue}TRENDS AT A GLANCE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}shape only \textperiodcentered\ red dot = the anomaly to quote}
+
+\vspace{0.4mm}
+\begin{center}
+\begin{tikzpicture}[x=4.25mm,y=1.28mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.5,0)--(13.5,0);
+\draw[tl,ptA] (0,8.50)--(1,6.93)--(2,6.54)--(3,6.14)--(4,6.14)--(5,5.75)--(6,10)--(7,5.75)--(8,4.96)--(9,4.57)--(10,4.18)--(11,3.79)--(12,3.39)--(13,3.00);
+\foreach \x/\y in {0/8.50,1/6.93,2/6.54,3/6.14,4/6.14,5/5.75,7/5.75,8/4.96,9/4.57,10/4.18,11/3.79,12/3.39,13/3.00} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (6,10) circle[x radius=0.5mm,y radius=0.5mm];
+\foreach \x/\l in {0/La,6/Eu,13/Yb} \node[font=\tiny,text=ink] at (\x,-2.4) {\l};
+\node[font=\tiny,text=ptB,above=0.2mm] at (6,10) {199};
+\node[font=\tiny,text=muted] at (6.5,-5.0) {r(Ln) atomic};
+\node[font=\tiny,text=muted] at (6.5,-6.5) {irregular at Eu};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=4.25mm,y=1.28mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.5,0)--(13.5,0);
+\draw[tl,ptA] (0,9)--(1,8.1)--(2,7.5)--(3,6.9)--(4,6.6)--(5,6.0)--(6,5.7)--(7,5.4)--(8,4.8)--(9,4.5)--(10,3.9)--(11,3.6)--(12,3.3)--(13,3.0);
+\foreach \x/\y in {0/9,1/8.1,2/7.5,3/6.9,4/6.6,5/6.0,6/5.7,7/5.4,8/4.8,9/4.5,10/3.9,11/3.6,12/3.3,13/3.0} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\foreach \x/\l in {0/La,6/Eu,13/Lu} \node[font=\tiny,text=ink] at (\x,-2.4) {\l};
+\node[font=\tiny,text=muted] at (6.5,-5.0) {r(Ln$^{3+}$)};
+\node[font=\tiny,text=muted] at (6.5,-6.5) {106 $\to$ 86 pm, smooth};
+\end{tikzpicture}
+\end{center}
+\vspace{0.2mm}
+\begin{center}
+\begin{tikzpicture}[x=6.0mm,y=1.28mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.5,0)--(8.5,0);
+\draw[tl,ptA] (0,9)--(1,7.85)--(2,6.69)--(3,5.54)--(4,4.38)--(5,3.23)--(6,3.0)--(7,3.0)--(8,3.0);
+\foreach \x/\y in {0/9,1/7.85,2/6.69,3/5.54,4/4.38,5/3.23,6/3.0,7/3.0,8/3.0} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\foreach \x/\l in {0/Th,3/Np,8/Cf} \node[font=\tiny,text=ink] at (\x,-2.4) {\l};
+\node[font=\tiny,text=muted] at (4,-5.0) {r(An$^{4+}$)};
+\node[font=\tiny,text=muted] at (4,-6.5) {99 $\to$ 86 pm};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=1.28mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.5,0)--(8.5,0);
+\draw[tl,ptA] (0,3)--(1,5.33)--(2,7.67)--(3,10)--(4,10)--(5,7.67)--(6,3)--(7,3)--(8,3);
+\foreach \x/\y in {0/3,1/5.33,2/7.67,3/10,4/10,6/3,7/3,8/3} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (3,10) circle[x radius=0.5mm,y radius=0.5mm];
+\foreach \x/\l in {0/Th,3/Np,8/Cf} \node[font=\tiny,text=ink] at (\x,-2.4) {\l};
+\node[font=\tiny,text=ptB,above=0.2mm] at (3,10) {+7};
+\node[font=\tiny,text=muted] at (4,-5.0) {maximum OS};
+\node[font=\tiny,text=muted] at (4,-6.5) {rises, then falls};
+\end{tikzpicture}
+\end{center}
+\noteunit{Schematic: only the direction and the anomalies are drawn. Real pm / oxidation numbers are in Tables 8.9--8.11. Atomic radii are irregular; M$^{3+}$ radii fall smoothly.}
+\end{plainbox}
+
+% ======================================================================
+%  LANTHANOID TABLE
+% ======================================================================
+{\fontsize{6.05}{7.05}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cTeal},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.1mm,before skip=1.6mm]
+{\fontsize{7.6}{8.8}\selectfont\bfseries\color{cTeal}TABLE 8.9 (NCERT, condensed) \textperiodcentered{} LANTHANOIDS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}configurations outside [Xe]; radii in pm}
+
+\vspace{0.6mm}
+\setlength{\tabcolsep}{0.42mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{10mm}>{\centering\arraybackslash}p{6mm}>{\raggedright\arraybackslash}p{44mm}*{5}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{cTeal}\color{white}\bfseries Ln & \cellcolor{cTeal}\color{white}\bfseries Z & \cellcolor{cTeal}\color{white}\bfseries config & \cellcolor{cTeal}\color{white}\bfseries Ln$^{2+}$ & \cellcolor{cTeal}\color{white}\bfseries Ln$^{3+}$ & \cellcolor{cTeal}\color{white}\bfseries Ln$^{4+}$ & \cellcolor{cTeal}\color{white}\bfseries r(Ln) & \cellcolor{cTeal}\color{white}\bfseries r(Ln$^{3+}$)\\
+\rowcolor{gray!8}\textbf{La} & 57 & $5d^1\,6s^2$ & $5d^1$ & $4f^0$ & -- & 187 & 106\\
+\textbf{Ce} & 58 & $4f^1\,5d^1\,6s^2$ & $4f^2$ & $4f^1$ & $4f^0$ & 183 & 103\\
+\rowcolor{gray!8}\textbf{Pr} & 59 & $4f^3\,6s^2$ & $4f^3$ & $4f^2$ & $4f^1$ & 182 & 101\\
+\textbf{Nd} & 60 & $4f^4\,6s^2$ & $4f^4$ & $4f^3$ & $4f^2$ & 181 & 99\\
+\rowcolor{gray!8}\textbf{Pm} & 61 & $4f^5\,6s^2$ & $4f^5$ & $4f^4$ & -- & 181 & 98\\
+\textbf{Sm} & 62 & $4f^6\,6s^2$ & $4f^6$ & $4f^5$ & -- & 180 & 96\\
+\rowcolor{gray!8}\textbf{Eu} & 63 & $4f^7\,6s^2$ & $4f^7$ & $4f^6$ & -- & \textbf{199} & 95\\
+\textbf{Gd} & 64 & $4f^7\,5d^1\,6s^2$ & $4f^7\,5d^1$ & $4f^7$ & -- & 180 & 94\\
+\rowcolor{gray!8}\textbf{Tb} & 65 & $4f^9\,6s^2$ & $4f^9$ & $4f^8$ & $4f^7$ & 178 & 92\\
+\textbf{Dy} & 66 & $4f^{10}\,6s^2$ & $4f^{10}$ & $4f^9$ & $4f^8$ & 177 & 91\\
+\rowcolor{gray!8}\textbf{Ho} & 67 & $4f^{11}\,6s^2$ & $4f^{11}$ & $4f^{10}$ & -- & 176 & 89\\
+\textbf{Er} & 68 & $4f^{12}\,6s^2$ & $4f^{12}$ & $4f^{11}$ & -- & 175 & 88\\
+\rowcolor{gray!8}\textbf{Tm} & 69 & $4f^{13}\,6s^2$ & $4f^{13}$ & $4f^{12}$ & -- & 174 & 87\\
+\textbf{Yb} & 70 & $4f^{14}\,6s^2$ & $4f^{14}$ & $4f^{13}$ & -- & 173 & 86\\
+\rowcolor{gray!8}\textbf{Lu} & 71 & $4f^{14}\,5d^1\,6s^2$ & $4f^{14}\,5d^1$ & $4f^{14}$ & -- & -- & --\\
+\end{tabularx}
+\vspace{0.3mm}
+\noteunit{Only electrons outside the [Xe] core are shown. La, Ce, Gd and Lu keep one 5d electron because $f^0/f^7/f^{14}$ is extra stable. NCERT gives no radii for Lu.}
+\end{tcolorbox}}
+
+% ======================================================================
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{READING THE CONFIGURATIONS}{cBlue}
+\begin{itemize}
+\item General valence shell: \ch{(n-2)f^{1-14}(n-1)d^{0-1}ns^2}. For Ln, $n=6$; for An, $n=7$.
+\item Ln atoms keep \ch{6s^2} and fill 4f one by one. Exceptions at the stable $f^0$, $f^7$, $f^{14}$: La \ch{5d^1}, Ce \ch{4f^1 5d^1}, Gd \ch{4f^7 5d^1}, Lu \ch{4f^{14} 5d^1}.
+\item \kw{Every Ln$^{3+}$ is $4f^n$}: La$^{3+}$ $4f^0$, Gd$^{3+}$ $4f^7$, Lu$^{3+}$ $4f^{14}$. The 4f count is simply $Z-57$.
+\item An: \ch{7s^2} with variable 5f/6d. Early members keep 6d (Th, Pa, U, Np, Cm, Lr); 5f is formally filled at Lr ($5f^{14}$).
+\item Trap: 4f electrons are \emph{inner}, yet they decide the colour and magnetism of the +3 ion; they are not the valence electrons in bonding.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{LANTHANOID CONTRACTION}{cOrange}
+\begin{itemize}
+\item \kw{Definition:} the overall decrease in atomic and ionic radii from La to Lu.
+\item \kw{Cause:} one 4f electron shields another \emph{imperfectly}; nuclear charge rises across the series; the effective nuclear charge pulls the shells in.
+\item \kw{M$^{3+}$ radii fall smoothly} (106 $\to$ 86 pm). \kw{Atomic radii are irregular} because metallic radii also depend on bonding: Eu is the big outlier at \val{199 pm}.
+\item \kw{Consequence 1:} the third transition series has almost the same radii as the second --- Zr \val{160 pm} $\approx$ Hf \val{159 pm}.
+\item \kw{Consequence 2:} Zr and Hf occur together in nature and are very hard to separate.
+\item Contraction is small per step but \kw{cumulative}: about 20 pm across the Ln$^{3+}$ series.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ONE-LINE LOGIC}{cGreen}
+More protons, same imperfectly shielded 4f subshell $\Rightarrow$ smaller size $\Rightarrow$ similar chemistry, hard separation, and the 5d series hiding behind the 4d series.
+\end{note}
+
+\begin{note}{OXIDATION STATES \textperiodcentered\ +3 DOMINATES}{cPurple}
+\begin{itemize}
+\item \kw{+3 is the common state of every lanthanoid}; Ln$_2$O$_3$, Ln(OH)$_3$, LnCl$_3$ are the normal compounds.
+\item \kw{+2 and +4 appear only when they create $f^0$, $f^7$ or $f^{14}$}. This is the whole logic; do not memorise a random list.
+\item \kw{Ce$^{4+}$ ($4f^0$):} favoured by the empty f shell, but a strong oxidant that reverts to +3. E$^\circ$(\ch{Ce^4+/Ce^3+}) = \val{+1.74 V}, so it can oxidise water; the reaction is very slow, which makes Ce(IV) a useful analytical reagent.
+\item \kw{Pr, Nd, Tb, Dy:} show +4 \emph{only in the oxides} MO$_2$ (e.g. PrO$_2$, TbO$_2$).
+\item \kw{Eu$^{2+}$ ($4f^7$) and Yb$^{2+}$ ($4f^{14}$):} strong \kw{reducing agents}, changing to +3.
+\item \kw{Tb$^{4+}$ ($4f^7$):} an \kw{oxidant}. \kw{Sm} behaves like Eu: both +2 and +3.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 2 : LANTHANOID CHEMISTRY
+% ======================================================================
+\sechead{02}{LANTHANOID CHEMISTRY}{+3 rule \textperiodcentered\ Ce/Eu/Yb/Tb \textperiodcentered\ colour \textperiodcentered\ IE \textperiodcentered\ reactions \textperiodcentered\ uses}
+
+\begin{multicols}{2}
+
+% ======================================================================
+% ======================================================================
+\begin{note}{WHY $f^0$, $f^7$, $f^{14}$ ARE SPECIAL}{cTeal}
+{\fontsize{6.55}{7.7}\selectfont
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.14\linewidth}>{\centering\arraybackslash}p{0.22\linewidth}X@{}}
+\cellcolor{cTeal}\color{white}\bfseries Shell & \cellcolor{cTeal}\color{white}\bfseries Ions & \cellcolor{cTeal}\color{white}\bfseries Consequence\\
+$f^0$ & La$^{3+}$, Ce$^{4+}$ & empty; Ce$^{4+}$ is the accessible +4 state\\
+\rowcolor{gray!8}$f^7$ & Gd$^{3+}$, Eu$^{2+}$, Tb$^{4+}$ & half-filled; Eu$^{2+}$ reductant, Tb$^{4+}$ oxidant\\
+$f^{14}$ & Lu$^{3+}$, Yb$^{2+}$ & filled; Yb$^{2+}$ reductant\\
+\end{tabularx}}
+\vspace{0.5mm}
+\noteunit{The same exchange-stability idea explains the low third IE of La, Gd and Lu.}
+\end{note}
+
+% ======================================================================
+\begin{note}{PHYSICAL PROPERTIES}{cBlue}
+\begin{itemize}
+\item Silvery white, soft metals; \kw{tarnish rapidly in air}.
+\item \kw{Hardness increases with Z}; samarium is \kw{steel hard}.
+\item m.p. \val{1000--1200 K}, but \kw{Sm melts at 1623 K} --- a favourite odd-value question.
+\item Typical metallic structures; good conductors of heat and electricity.
+\item Density and other properties change smoothly \kw{except Eu and Yb}, occasionally Sm and Tm.
+\item Ln$^{3+}$ salts are usually ionic; hydroxides are \kw{definite compounds}, basic like alkaline-earth hydroxides (not hydrated oxides).
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{COLOUR \& MAGNETISM}{cOrange}
+\begin{itemize}
+\item Many Ln$^{3+}$ ions are coloured in solid and in water because of \kw{f electrons}; absorption bands are \kw{narrow} (f--f excitation).
+\item \kw{Colourless:} La$^{3+}$ ($f^0$), Lu$^{3+}$ ($f^{14}$); also Ce$^{4+}$ ($f^0$) and Yb$^{2+}$ ($f^{14}$).
+\item \kw{Paramagnetic:} every ion except the $f^0$ types (La$^{3+}$, Ce$^{4+}$) and $f^{14}$ types (Yb$^{2+}$, Lu$^{3+}$).
+\item Unpaired 4f electrons are shielded, so \kw{paramagnetism is weak} and the ions are not coloured like d-block ions with broad bands.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{IONISATION \& REDOX POTENTIAL}{cGreen}
+\begin{itemize}
+\item IE$_1 \approx$ \val{600} kJ mol$^{-1}$; IE$_2 \approx$ \val{1200} kJ mol$^{-1}$ --- comparable with \kw{Ca}.
+\item \kw{Abnormally low IE$_3$} for \kw{La, Gd, Lu}: removing the third electron leaves $f^0$, $f^7$, $f^{14}$.
+\item E$^\circ$(\ch{Ln^3+ + 3e^- -> Ln}) = \val{-2.2} to \val{-2.4 V}; \kw{Eu is the exception at $-2.0$ V}.
+\item Early lanthanoids are \kw{Ca-like} (very reactive); later ones are \kw{Al-like} (less reactive, more covalent).
+\item All are good reducing agents; they liberate H$_2$ from dilute acids.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{REACTION BANK (Fig. 8.7)}{cRed}
+{\fontsize{6.55}{7.75}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}X@{}}
+\cellcolor{cRed}\color{white}\bfseries Condition & \cellcolor{cRed}\color{white}\bfseries Product\\
+Burn in O$_2$ & \ch{Ln2O3} (oxide)\\
+\rowcolor{gray!8}Heat with S & \ch{Ln2S3} (sulphide)\\
+With halogens X$_2$ & \ch{LnX3}\\
+\rowcolor{gray!8}Heat with N$_2$ & \ch{LnN} (nitride)\\
+With C at 2773 K & \ch{Ln3C}, \ch{Ln2C3}, \ch{LnC2}\\
+\rowcolor{gray!8}With H$_2$O & \ch{Ln(OH)3 + H2}\\
+With dilute acids & Ln$^{3+}$ + H$_2$\\
+\rowcolor{gray!8}Gently heated with H$_2$ & hydride\\
+\end{tabularx}}
+\vspace{0.4mm}
+\noteunit{Hydroxides are basic, like alkaline-earth hydroxides.}
+\end{note}
+
+% ======================================================================
+\begin{note}{USES \& MISCHMETALL}{cPurple}
+\begin{itemize}
+\item Best single use: \kw{alloy steels} for plates and pipes.
+\item \kw{Mischmetall} = lanthanoid metal \val{95\%} + iron \val{5\%} + traces of S, C, Ca, Al.
+\item Mischmetall in \kw{Mg-based alloys} for bullets, shells and \kw{lighter flint}.
+\item Mixed Ln oxides: \kw{catalysts for petroleum cracking}.
+\item Individual Ln oxides: \kw{phosphors} in television screens and fluorescent surfaces.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{TRAPS}{cOrange}
+\begin{itemize}
+\item Ce$^{4+}$ is thermodynamically a strong oxidant ($+1.74$ V) but \emph{kinetically slow}; it is used as an analytical reagent.
+\item Eu$^{2+}$ is a \kw{reductant}, not an oxidant, even though +2 looks low.
+\item +4 for Pr, Nd, Tb, Dy exists \kw{only in oxides}, not in aqueous salts.
+\item All Ln$^{3+}$ are $4f^n$ --- including La$^{3+}$ ($f^0$), not ``no f electrons at all''.
+\item Do not say ``Ln has one oxidation state'': the stable one is +3, but +2/+4 are real.
+\item Mischmetall is an alloy, not a compound.
+\end{itemize}
+\end{note}
+
+\begin{note}{Ln vs An}{cTeal}
+{\fontsize{6.55}{7.75}\selectfont
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}X X@{}}
+\cellcolor{cTeal}\color{white}\bfseries Property & \cellcolor{cTeal}\color{white}\bfseries Ln & \cellcolor{cTeal}\color{white}\bfseries An\\
+Filling orbital & 4f & 5f\\
+\rowcolor{gray!8}Burial & deep; little bonding & less buried; bonds\\
+Contraction & smaller per step & greater per step\\
+\rowcolor{gray!8}Oxidation states & mainly +3 & +3 to +7\\
+Radioactivity & mostly stable & all radioactive\\
+\rowcolor{gray!8}Colour & many coloured & complex\\
+Magnetism & higher $\chi$ & lower $\chi$\\
+\rowcolor{gray!8}Similarity & whole series & mainly second half\\
+\end{tabularx}}
+\end{note}
+
+\begin{note}{WORKED ONE-LINERS}{cRed}
+{\fontsize{6.7}{8.0}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.3mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cRed}\arabic*.}]
+\item Number of 4f electrons in Dy$^{3+}$? \textbf{$Z-57=66-57=9$, so $4f^9$}.
+\item Ion with $f^7$ and +2? \textbf{Eu$^{2+}$}.
+\item Why is Ce$^{4+}$ a good analytical reagent? \textbf{$E^\circ=+1.74$ V, but the reaction is slow}.
+\item Which is larger, Zr or Hf? \textbf{Zr 160 pm, Hf 159 pm --- almost equal}.
+\item Why is Gd$^{3+}$ extra stable? \textbf{half-filled $4f^7$}.
+\item Why is Lu$^{3+}$ colourless? \textbf{filled $4f^{14}$}.
+\end{enumerate}}
+\end{note}
+
+
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 3 : ACTINOIDS
+% ======================================================================
+\sechead{03}{ACTINOIDS}{radioactivity \textperiodcentered\ 5f vs 4f \textperiodcentered\ contraction \textperiodcentered\ +3 to +7 \textperiodcentered\ comparison}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{THE SERIES IN ONE BOX}{cRed}
+\begin{itemize}
+\item Actinoids = \kw{Th--Lr} (14) plus \kw{Ac}; all are \kw{radioactive}.
+\item Early members have \kw{long half-lives}; later ones range from a day down to \val{3 min} for Lr.
+\item Later members are made only in \kw{nanogram quantities} --- that is why their study is difficult.
+\item Config: \ch{7s^2} with variable 5f/6d occupancy. 5f is formally filled at Lr ($5f^{14}$).
+\item Irregularities follow the same $f^0/f^7/f^{14}$ rule: Am \ch{[Rn]5f^7 7s^2}, Cm \ch{[Rn]5f^7 6d^1 7s^2}.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{LOWER IE THAN LANTHANOIDS}{cGreen}
+5f orbitals penetrate less into the core than 4f, so 5f electrons \kw{shield the outer electrons more effectively}. The outer electrons are less firmly held $\Rightarrow$ early actinoids have \kw{lower IE} than early lanthanoids and are more reactive.
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  ACTINOID TABLE
+% ======================================================================
+{\fontsize{6.05}{7.05}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cPurple},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.1mm,before skip=1.6mm]
+{\fontsize{7.6}{8.8}\selectfont\bfseries\color{cPurple}TABLE 8.10 (NCERT, condensed) \textperiodcentered{} ACTINOIDS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}configurations outside [Rn]; radii in pm}
+
+\vspace{0.6mm}
+\setlength{\tabcolsep}{0.42mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{10mm}>{\centering\arraybackslash}p{6mm}>{\raggedright\arraybackslash}p{48mm}*{4}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{cPurple}\color{white}\bfseries An & \cellcolor{cPurple}\color{white}\bfseries Z & \cellcolor{cPurple}\color{white}\bfseries config & \cellcolor{cPurple}\color{white}\bfseries M$^{3+}$ & \cellcolor{cPurple}\color{white}\bfseries M$^{4+}$ & \cellcolor{cPurple}\color{white}\bfseries r(M$^{3+}$) & \cellcolor{cPurple}\color{white}\bfseries r(M$^{4+}$)\\
+\rowcolor{gray!8}\textbf{Ac} & 89 & $6d^1\,7s^2$ & $5f^0$ & -- & 111 & --\\
+\textbf{Th} & 90 & $6d^2\,7s^2$ & -- & $5f^0$ & -- & 99\\
+\rowcolor{gray!8}\textbf{Pa} & 91 & $5f^2\,6d^1\,7s^2$ & $5f^2$ & $5f^1$ & -- & 96\\
+\textbf{U} & 92 & $5f^3\,6d^1\,7s^2$ & $5f^3$ & $5f^2$ & 103 & 93\\
+\rowcolor{gray!8}\textbf{Np} & 93 & $5f^4\,6d^1\,7s^2$ & $5f^4$ & $5f^3$ & 101 & 92\\
+\textbf{Pu} & 94 & $5f^6\,7s^2$ & $5f^5$ & $5f^4$ & 100 & 90\\
+\rowcolor{gray!8}\textbf{Am} & 95 & $5f^7\,7s^2$ & $5f^6$ & $5f^5$ & 99 & 89\\
+\textbf{Cm} & 96 & $5f^7\,6d^1\,7s^2$ & $5f^7$ & $5f^6$ & 99 & 88\\
+\rowcolor{gray!8}\textbf{Bk} & 97 & $5f^9\,7s^2$ & $5f^8$ & $5f^7$ & 98 & 87\\
+\textbf{Cf} & 98 & $5f^{10}\,7s^2$ & $5f^9$ & $5f^8$ & 98 & 86\\
+\rowcolor{gray!8}\textbf{Es} & 99 & $5f^{11}\,7s^2$ & $5f^{10}$ & $5f^9$ & -- & --\\
+\textbf{Fm} & 100 & $5f^{12}\,7s^2$ & $5f^{11}$ & $5f^{10}$ & -- & --\\
+\rowcolor{gray!8}\textbf{Md} & 101 & $5f^{13}\,7s^2$ & $5f^{12}$ & $5f^{11}$ & -- & --\\
+\textbf{No} & 102 & $5f^{14}\,7s^2$ & $5f^{13}$ & $5f^{12}$ & -- & --\\
+\rowcolor{gray!8}\textbf{Lr} & 103 & $5f^{14}\,6d^1\,7s^2$ & $5f^{14}$ & $5f^{13}$ & -- & --\\
+\end{tabularx}
+\vspace{0.3mm}
+\noteunit{Only electrons outside [Rn] are shown. Ac has no M$^{4+}$ radius; Th and Pa have no M$^{3+}$ radius; Es--Lr radii are not given by NCERT.}
+\end{tcolorbox}}
+
+\vspace{0.6mm}
+
+% ======================================================================
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{5f vs 4f}{cBlue}
+\begin{itemize}
+\item 5f orbitals resemble 4f in \kw{shape (angular part)} but are \kw{less buried} inside the atom.
+\item Therefore 5f electrons \kw{participate in bonding far more} than 4f electrons.
+\item Consequence: actinoids have \kw{wider oxidation states} and more complex chemistry.
+\item 5f electrons shield poorly, so the \kw{actinoid contraction is greater per element} than the lanthanoid contraction.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ACTINOID CONTRACTION}{cOrange}
+\begin{itemize}
+\item Gradual decrease in atomic and M$^{3+}$ radii across the series.
+\item \kw{Cause:} poor shielding by 5f electrons + increasing nuclear charge.
+\item \kw{Greater from element to element} than the lanthanoid contraction --- a standard ``why'' question.
+\item M$^{3+}$ radius: U \val{103 pm} $\to$ Cf \val{98 pm}; M$^{4+}$: Th \val{99 pm} $\to$ Cf \val{86 pm}.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{GENERAL PROPERTIES}{cGreen}
+\begin{itemize}
+\item Silvery metals with a \kw{variety of structures}; metallic radii are irregular and \kw{greater than lanthanoids'}.
+\item \kw{Highly reactive}, especially when finely divided.
+\item Boiling water gives a \kw{mixture of oxide and hydride}.
+\item Combine with most nonmetals at \kw{moderate temperatures}.
+\item \kw{HCl attacks all}; \kw{HNO$_3$} attacks only slightly (protective oxide layer); \kw{alkalies do nothing}.
+\item Magnetism is \kw{complex}; magnetic susceptibility is \kw{lower} than for lanthanoids.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+
+
+\end{multicols}
+
+% ======================================================================
+%  ACTINOID OXIDATION STATES
+
+{\fontsize{6.6}{7.7}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cRed},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.1mm,before skip=0mm]
+{\fontsize{7.6}{8.8}\selectfont\bfseries\color{cRed}TABLE 8.11 (NCERT) \textperiodcentered{} KNOWN OXIDATION STATES}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}$\checkmark$ = state known for that element}
+
+\vspace{0.7mm}
+\setlength{\tabcolsep}{0.35mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{11mm}*{15}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{cRed}\color{white}\bfseries State & \cellcolor{cRed}\color{white}\bfseries Ac & \cellcolor{cRed}\color{white}\bfseries Th & \cellcolor{cRed}\color{white}\bfseries Pa & \cellcolor{cRed}\color{white}\bfseries U & \cellcolor{cRed}\color{white}\bfseries Np & \cellcolor{cRed}\color{white}\bfseries Pu & \cellcolor{cRed}\color{white}\bfseries Am & \cellcolor{cRed}\color{white}\bfseries Cm & \cellcolor{cRed}\color{white}\bfseries Bk & \cellcolor{cRed}\color{white}\bfseries Cf & \cellcolor{cRed}\color{white}\bfseries Es & \cellcolor{cRed}\color{white}\bfseries Fm & \cellcolor{cRed}\color{white}\bfseries Md & \cellcolor{cRed}\color{white}\bfseries No & \cellcolor{cRed}\color{white}\bfseries Lr\\
++7 & & & & & \cmark & \cmark & & & & & & & & &\\
+\rowcolor{gray!8}+6 & & & & \cmark & \cmark & \cmark & \cmark & & & & & & & &\\
++5 & & & \cmark & \cmark & \cmark & \cmark & \cmark & & & & & & & &\\
+\rowcolor{gray!8}+4 & & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & & & & & &\\
++3 & \cmark & & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark & \cmark\\
+\end{tabularx}
+\vspace{0.5mm}
+\noteunit{Read the table upwards: the maximum is +4 for Th, +5 for Pa, +6 for U, +7 for Np and Pu; then it drops to +6 (Am), +4 (Cm--Cf) and +3 (Es--Lr). +3 remains the most common state throughout.}
+\end{tcolorbox}}
+
+\vspace{0.8mm}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{WHY THE RANGE IS WIDE}{cPurple}
+\begin{itemize}
+\item The \kw{5f, 6d and 7s levels have comparable energies}, so several sets of electrons can be used for bonding.
+\item \kw{+3 is general}, but the \kw{first half} of the series frequently shows higher states.
+\item The distribution is \kw{uneven}: early and late actinoids behave differently, so a simple oxidation-state classification fails.
+\item \kw{+3 and +4 ions hydrolyse} in water.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{EXAM POINTS}{cOrange}
+\begin{itemize}
+\item Maximum OS trend: \kw{Th +4 $\to$ Pa +5 $\to$ U +6 $\to$ Np +7}, then decreases.
+\item \kw{Pu also reaches +7}; do not write ``only Np''.
+\item \kw{Th is the only actinoid with no +3} in Table 8.11.
+\item \kw{Ac is +3 only}; \kw{No and Lr are +3 only} in the table.
+\item Higher states are \kw{more common in the first half}; the second half is +3-dominated.
+\item Compare with Ln: maximum is +4 (Ce, Pr, Nd, Tb, Dy), never +7.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 5 : DEFINITIONS, SELF-CHECK, INDEX
+% ======================================================================
+\sechead{04}{DEFINITIONS, SELF-CHECK \& INDEX}{one-liners \textperiodcentered\ recall \textperiodcentered\ JEE traps \textperiodcentered\ every species named}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{DEFINITIONS IN ONE LINE}{cGreen}
+\begin{itemize}
+\item \kw{f-block:} elements in which the last electron enters an $(n-2)f$ orbital; also called \kw{inner transition} elements.
+\item \kw{Lanthanoid:} the 14 elements after La (Ce--Lu), studied with La; symbol Ln.
+\item \kw{Actinoid:} the 14 elements after Ac (Th--Lr), studied with Ac; symbol An.
+\item \kw{Lanthanoid contraction:} overall decrease in atomic and ionic radii La$\to$Lu due to poor 4f shielding and rising nuclear charge.
+\item \kw{Actinoid contraction:} the same decrease across the actinoids, larger per element because 5f shielding is poorer.
+\item \kw{Mischmetall:} alloy of $\sim$95\% lanthanoid metal, $\sim$5\% Fe and traces of S, C, Ca, Al.
+\item \kw{$f^0/f^7/f^{14}$ stability:} extra stability of empty, half-filled and filled f subshells; explains unusual +2/+4 states and low IE$_3$.
+\item \kw{Paramagnetism:} attraction due to unpaired electrons; shown by all Ln$^{3+}$ except $f^0$ and $f^{14}$.
+\item \kw{Radioactivity:} spontaneous nuclear decay; makes all actinoids radioactive and their chemistry hard to study.
+\item \kw{Hydrolysis:} reaction with water; actinoid +3/+4 ions hydrolyse; lanthanoid hydroxides are basic solids.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{SELF-CHECK \textperiodcentered\ 12 QUESTIONS}{cBlue}
+{\fontsize{6.7}{8.0}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.35mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cBlue}\arabic*.}]
+\item General valence configuration of the f-block? \textbf{$(n-2)f^{1-14}(n-1)d^{0-1}ns^2$}.
+\item Configuration of all Ln$^{3+}$ ions? \textbf{$4f^n$ ($n=0$--14)}.
+\item Why do La, Ce, Gd and Lu keep a 5d electron? \textbf{$f^0/f^7/f^{14}$ extra stability}.
+\item Cause of lanthanoid contraction? \textbf{poor 4f shielding + increasing nuclear charge}.
+\item One consequence of lanthanoid contraction? \textbf{Zr 160 pm $\approx$ Hf 159 pm; hard to separate}.
+\item Most common lanthanoid oxidation state? \textbf{+3}.
+\item Why is Ce$^{4+}$ stable but oxidising? \textbf{$4f^0$; $E^\circ=+1.74$ V, reverts to +3}.
+\item Eu$^{2+}$ and Yb$^{2+}$ are? \textbf{strong reducing agents ($f^7$, $f^{14}$)}.
+\item Which Ln$^{3+}$ ions are colourless? \textbf{La$^{3+}$ ($f^0$), Lu$^{3+}$ ($f^{14}$)}.
+\item Why is IE$_3$ of La, Gd, Lu abnormally low? \textbf{leaves $f^0/f^7/f^{14}$}.
+\item E$^\circ$(Ln$^{3+}$/Ln) range? \textbf{$-2.2$ to $-2.4$ V; Eu $-2.0$ V}.
+\item Product of Ln with water? \textbf{Ln(OH)$_3$ + H$_2$}.
+\end{enumerate}}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{SELF-CHECK \textperiodcentered\ 10 QUESTIONS}{cBlue}
+{\fontsize{6.7}{8.0}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.35mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cBlue}\arabic*.},start=13]
+\item Carbides formed at 2773 K? \textbf{Ln$_3$C, Ln$_2$C$_3$, LnC$_2$}.
+\item Mischmetall composition? \textbf{95\% Ln + 5\% Fe + traces}.
+\item Which lanthanoid is steel hard? \textbf{Sm}.
+\item Which lanthanoid has m.p. 1623 K? \textbf{Sm}.
+\item Why are all actinoids radioactive? \textbf{unstable nuclei; no stable isotope}.
+\item 5f vs 4f bonding? \textbf{5f less buried, participates more}.
+\item Why is actinoid contraction greater? \textbf{poor 5f shielding}.
+\item Maximum actinoid OS and where? \textbf{+7 at Np and Pu}.
+\item Why do actinoids show wide OS? \textbf{5f, 6d, 7s comparable energies}.
+\item Action of HNO$_3$ on actinoids? \textbf{slight; protective oxide}.
+\end{enumerate}}
+\end{note}
+
+% ======================================================================
+\begin{note}{JEE-STYLE CHECK}{cRed}
+{\fontsize{6.7}{8.0}\selectfont
+\begin{enumerate}[leftmargin=4mm,itemsep=0.35mm,parsep=0mm,topsep=0.3mm,label=\textbf{\color{cRed}\arabic*.}]
+\item Which is not a lanthanoid? (a) Ce (b) Gd (c) Th (d) Lu. \textbf{(c) Th --- actinoid}.
+\item Ce$^{4+}$ is a good analytical reagent because? \textbf{strong oxidant but slow}.
+\item Which pair is hardest to separate? \textbf{Zr and Hf}.
+\item The +2 ion with $f^{14}$ is? \textbf{Yb$^{2+}$}.
+\item Which is the strongest reductant? \textbf{Eu$^{2+}$}.
+\item Which oxide is not MO$_2$? \textbf{Ln$_2$O$_3$ is normal; +4 oxides are MO$_2$}.
+\item Number of 4f electrons in Gd$^{3+}$? \textbf{7}.
+\item Which actinoid has no +3 state? \textbf{Th}.
+\item Highest OS in the actinoids? \textbf{+7 (Np, Pu)}.
+\item Why is Lr difficult to study? \textbf{3 min half-life; nanogram amounts}.
+\end{enumerate}}
+\end{note}
+
+% ======================================================================
+\begin{note}{NCERT QUOTES TO USE}{cGreen}
+\begin{itemize}
+\item \nq{``The lanthanoids resemble one another more closely than do the members of ordinary transition elements in any series.''}
+\item \nq{``The decrease in atomic radii is not quite regular as it is regular in M$^{3+}$ ions.''}
+\item \nq{``Eu$^{2+}$ is a strong reducing agent changing to the common +3 state.''}
+\item \nq{``The hydroxides are definite compounds, not just hydrated oxides.''}
+\item \nq{``The maximum oxidation state increases from +4 in Th to +5, +6 and +7 respectively in Pa, U and Np but decreases in succeeding elements.''}
+\item \nq{``5f electrons can participate in bonding to a far greater extent.''}
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{TRAPS \& ONE-LINERS}{cOrange}
+\begin{itemize}
+\item Lanthanoids are \kw{not} all $4f$ in the atom: La, Ce, Gd, Lu have a 5d electron.
+\item Ln$^{3+}$ is always $4f^n$; Ce$^{4+}$ is $f^0$, not $f^1$.
+\item ``Lanthanoid'' includes La; ``actinoid'' includes Ac for discussion.
+\item Eu is the \kw{atomic-radius outlier} (199 pm), not a smooth point.
+\item +4 oxides: PrO$_2$, NdO$_2$, TbO$_2$, DyO$_2$ --- oxides only.
+\item Eu$^{2+}$/Yb$^{2+}$ reduce; Tb$^{4+}$/Ce$^{4+}$ oxidise.
+\item All actinoids are radioactive; not all have short half-lives.
+\item 5f orbitals are \emph{less} buried than 4f --- the opposite of the usual ``inner orbital'' intuition.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  NUMBERS
+% ======================================================================
+\begin{note}{NUMBERS TO REMEMBER}{cBlue}
+{\fontsize{6.35}{7.45}\selectfont
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Quantity & \cellcolor{cBlue}\color{white}\bfseries Value & \cellcolor{cBlue}\color{white}\bfseries Note\\
+\rowcolor{gray!8}Ln IE$_1$ & $\sim$600 kJ mol$^{-1}$ & Ca-like\\
+\rowcolor{gray!8}E$^\circ$(Ln$^{3+}$/Ln) & $-2.2$ to $-2.4$ V & Eu $-2.0$ V\\
+E$^\circ$(Ce$^{4+}$/Ce$^{3+}$) & +1.74 V & strong but slow oxidant\\
+\rowcolor{gray!8}La$^{3+}\to$Lu$^{3+}$ & 106 $\to$ 86 pm & contraction\\
+Zr / Hf radius & 160 / 159 pm & almost identical\\
+\rowcolor{gray!8}Mischmetall & 95\% Ln + 5\% Fe & alloy\\
+\end{tabularx}}
+\end{note}
+
+% ======================================================================
+%  COMPOUND & ION INDEX
+% ======================================================================
+{\fontsize{6.55}{7.65}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.2mm,before skip=1.4mm]
+{\fontsize{7.7}{9}\selectfont\bfseries\color{cGrey}COMPOUND \& ION INDEX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}everything named in these notes, with its one-line role}
+
+\vspace{0.7mm}
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}X>{\raggedright\arraybackslash}p{0.17\linewidth}X@{}}
+\cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role & \cellcolor{cGrey}\color{white}\bfseries Formula & \cellcolor{cGrey}\color{white}\bfseries Name / role\\
+\ch{Ln2O3} & normal lanthanoid oxide & \ch{Ln(OH)3} & basic hydroxide\\
+\ch{Ln2S3} & sulphide & \ch{LnX3} & halide\\
+\ch{LnN} & nitride & \ch{Ln3C}, \ch{Ln2C3}, \ch{LnC2} & carbides (2773 K)\\
+\ch{Ce^4+} & $4f^0$; strong, slow oxidant & \ch{Ce^4+/Ce^3+} & $E^\circ=+1.74$ V\\
+\ch{Eu^2+} & $4f^7$; strong reductant & \ch{Yb^2+} & $4f^{14}$; reductant\\
+\ch{Tb^4+} & $4f^7$; oxidant & \ch{Sm^2+/Sm^3+} & both states\\
+\ch{MO2} & +4 oxides (Pr, Nd, Tb, Dy) & Mischmetall & 95\% Ln alloy\\
+\ch{Am} & \ch{[Rn]5f^7 7s^2} & \ch{Cm} & \ch{[Rn]5f^7 6d^1 7s^2}\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=white,colframe={cRed},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.2mm,before skip=2.2mm]
+{\fontsize{7.7}{9}\selectfont\bfseries\color{cRed}RAPID-FIRE \textperiodcentered\ 14 ONE-LINERS}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}say the answer before you read it}
+\vspace{0.6mm}
+{\fontsize{6.45}{7.55}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}X@{}}
+\hline
+\bfseries Question & \bfseries Answer & \bfseries Question & \bfseries Answer\\
+\hline
+Last electron enters which orbital? & $(n-2)f$ & All Ln$^{3+}$ configuration? & $4f^n$\\
+Most common Ln state & +3 & Most common An state & +3\\
+Ce$^{4+}$ configuration & $4f^0$ & Eu$^{2+}$ configuration & $4f^7$\\
+Yb$^{2+}$ configuration & $4f^{14}$ & Tb$^{4+}$ behaviour & oxidant\\
+Eu$^{2+}$ behaviour & reductant & Colourless Ln$^{3+}$ & La$^{3+}$, Lu$^{3+}$\\
+Lanthanoid contraction cause & poor 4f shielding & Zr/Hf radii & 160 / 159 pm\\
+Maximum An OS & +7 (Np, Pu) & Only An without +3 & Th\\
+\hline
+\end{tabularx}}
+\end{tcolorbox}
+
+\end{document}
