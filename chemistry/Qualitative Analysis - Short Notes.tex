@@ -1,0 +1,1592 @@
+% ======================================================================
+%  QUALITATIVE ANALYSIS (SALT ANALYSIS)  |  JEE Main short notes
+%  Source of truth: NCERT Laboratory Manual, Chemistry, Unit 7
+%  Compile:  lualatex "Qualitative Analysis - Short Notes.tex"  (twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+
+\usepackage[a4paper,left=9mm,right=9mm,top=13mm,bottom=9mm,headsep=2.5mm,footskip=4mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Scale=0.90]
+\setsansfont{Noto Sans}[Scale=0.90]
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{multicol}
+\usepackage{array,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{navy}{HTML}{12304A}
+\definecolor{cGreen}{HTML}{2E7D4F}
+\definecolor{cBlue}{HTML}{1F5FA8}
+\definecolor{cOrange}{HTML}{C2410C}
+\definecolor{cPurple}{HTML}{6D28A8}
+\definecolor{cTeal}{HTML}{0F766E}
+\definecolor{cRed}{HTML}{B3261E}
+\definecolor{cGrey}{HTML}{4B5563}
+\definecolor{ncgreen}{HTML}{256B45}
+\definecolor{valblue}{HTML}{0B4A8F}
+\definecolor{rxncol}{HTML}{8A3B12}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55mm}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{0.5mm}
+\RaggedRight
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=2.6mm,itemsep=0.35mm,topsep=0.5mm,parsep=0mm,partopsep=0mm,label=\textcolor{muted}{\scriptsize$\blacktriangleright$}}
+\setlist[enumerate]{leftmargin=3.2mm,itemsep=0.3mm,topsep=0.4mm,parsep=0mm,partopsep=0mm}
+
+\newcommand{\ch}[1]{\ensuremath{\ce{#1}}}
+\newcommand{\rx}[1]{\par\vspace{0.15mm}\noindent{\color{rxncol}\ch{#1}}\par}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\val}[1]{{\bfseries\color{valblue}#1}}
+\newcommand{\nq}[1]{{\itshape\color{ncgreen}#1}}
+\newcommand{\sub}[1]{\par\vspace{0.7mm}{\fontsize{7.3}{8.6}\selectfont\bfseries\color{ink}#1}\par}
+\newcommand{\sechead}[3]{%
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0.7mm,boxrule=0pt,
+  left=2.2mm,right=2.2mm,top=0.7mm,bottom=0.8mm,before skip=0mm,after skip=1.8mm]
+{\color{white}\bfseries\fontsize{8.4}{9.6}\selectfont #1\enspace\textperiodcentered\enspace #2}\hfill
+{\color{white!70}\fontsize{6.3}{7}\selectfont #3}
+\end{tcolorbox}}
+
+\newtcolorbox{note}[2]{enhanced,
+  colback=white,colframe=#2,boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.7mm,right=1.4mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont,
+  title={#1},fonttitle=\bfseries\fontsize{7.7}{9}\selectfont,
+  colbacktitle=#2,coltitle=white,
+  toptitle=0.45mm,bottomtitle=0.6mm,titlerule=0pt}
+
+\newtcolorbox{plainbox}[1]{enhanced,
+  colback=#1!4,colframe=#1,boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.8mm,right=1.6mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{7}{8}\selectfont\bfseries\color{navy}QUALITATIVE ANALYSIS \textperiodcentered\ SALT ANALYSIS}
+\fancyhead[R]{\fontsize{7}{8}\selectfont\color{muted}JEE Main revision \textperiodcentered\ NCERT Lab Manual, Unit 7}
+\fancyfoot[C]{\fontsize{6.6}{7}\selectfont\color{muted}\thepage\ / \pageref{LastPage}}
+
+\tikzset{
+  gbox/.style={draw=navy!60,fill=navy!4,rounded corners=0.6mm,inner sep=1.3mm,
+    font=\fontsize{6.6}{7.7}\selectfont,align=left,text width=68mm},
+  spine/.style={draw=cGrey!70,fill=white,rounded corners=0.6mm,inner sep=1.2mm,
+    font=\fontsize{6.8}{7.8}\selectfont,align=center,minimum width=26mm},
+  fl/.style={-{Latex[length=1.1mm]},draw=cGrey!80,line width=0.5pt},
+  tag/.style={font=\fontsize{6.0}{6.9}\selectfont,text=muted,fill=white,inner sep=0.4mm},
+  stp/.style={draw=cGrey!55,fill=white,rounded corners=0.8mm,inner sep=1.2mm,
+    font=\fontsize{5.9}{6.9}\selectfont,align=center,text width=25mm},
+}
+
+\begin{document}
+
+% ======================================================================
+%  TITLE
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0mm,boxrule=0pt,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm]
+{\color{white}\fontsize{20}{22}\selectfont\bfseries Qualitative Analysis}\hspace{2.5mm}%
+{\color{white!85}\fontsize{12}{14}\selectfont Salt analysis, explained once}\hfill
+{\color{white!75}\fontsize{6.6}{8}\selectfont\bfseries SHORT NOTES \textperiodcentered\ JEE MAIN\\[0.3mm]
+NCERT Lab Manual, Unit 7 \textperiodcentered\ concept first, tests second}
+\end{tcolorbox}
+\vspace{-0.4mm}
+{\fontsize{6.6}{7.6}\selectfont\color{muted}\textbf{13 cations} \textperiodcentered\ \textbf{12 anions} \quad$\vert$\quad
+every separation is \textbf{one} idea: control the ion that does the precipitating \quad$\vert$\quad
+\textit{the scheme is not 40 reactions --- it is 6 tap settings}}
+
+\vspace{1.2mm}
+
+% ======================================================================
+%  PAGE 1
+% ======================================================================
+\sechead{01}{THE ONE IDEA}{$K_{sp}$ is the guest list; the group reagent is the bouncer}
+
+\begin{plainbox}{cRed}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cRed}READ THIS TWICE}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}if you understand this box, the rest is bookkeeping}
+
+\vspace{0.5mm}
+{\fontsize{7.15}{8.75}\selectfont
+A salt is a locked box holding one cation and one anion. You cannot open the box. You can only
+\emph{provoke} it: add something that makes one ion reveal itself as a \kw{gas}, a
+\kw{precipitate}, or a \kw{colour}.\\[0.6mm]
+Whether a precipitate appears is arithmetic, not magic:
+\[
+\text{ionic product } Q \;>\; K_{sp}\ \Rightarrow\ \text{precipitate},\qquad
+Q \;<\; K_{sp}\ \Rightarrow\ \text{nothing}.
+\]
+You cannot change $K_{sp}$ --- it belongs to the solid. What you \emph{can} change is the
+\kw{concentration of the precipitating ion} you are pouring in (\ch{S^2-}, \ch{OH-},
+\ch{CO3^2-}, \ch{Cl-}).\\[0.6mm]
+So a \kw{group reagent} is a tap. Set the tap to a fixed concentration and only the ions whose
+$K_{sp}$ is small enough to be beaten by that concentration fall out. Open the tap wider and the
+next tier falls. That is the entire scheme. Nothing else is happening.}
+
+\vspace{0.4mm}
+{\fontsize{6.6}{7.5}\selectfont\color{cRed}\bfseries The whole chapter in one sentence:}
+{\fontsize{6.6}{7.5}\selectfont\color{ink} \emph{change the concentration of one ion, and you change who is insoluble.}}
+\end{plainbox}
+
+\vspace{0.5mm}
+{\fontsize{7.2}{8.4}\selectfont\bfseries\color{navy}THE TAP SETTING --- six lines you should be able to recite}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}NCERT Table 7.11, with the reason attached}
+
+{\fontsize{6.3}{7.3}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\dimexpr\linewidth\relax}{@{}>{\raggedright\arraybackslash}p{0.040\linewidth}
+ >{\raggedright\arraybackslash}p{0.135\linewidth}
+ >{\raggedright\arraybackslash}p{0.145\linewidth}
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}p{0.195\linewidth}@{}}
+\hline
+{\bfseries\color{navy}\#} & {\bfseries\color{navy}Group} & {\bfseries\color{navy}Reagent} &
+{\bfseries\color{navy}What the reagent really does} & {\bfseries\color{navy}Falls out}\\
+\hline
+0 & \ch{NH4+} & NaOH, warm & adds \ch{OH-}: liberates the only gaseous cation & \ch{NH3} gas\\
+I & \ch{Pb^2+} & dil.\ HCl & \ch{Cl-} is high, so even a \emph{sparingly} soluble chloride dies & \ch{PbCl2} white\\
+II & \ch{Pb^2+}, \ch{Cu^2+}, \ch{As^3+} & \ch{H2S} + dil.\ HCl &
+acid keeps \ch{[S^2-]} near $10^{-19}$ M --- only the \emph{very} insoluble sulphides & \ch{CuS}, \ch{PbS} black; \ch{As2S3} yellow\\
+III & \ch{Al^3+}, \ch{Fe^3+} & \ch{NH4OH} + \ch{NH4Cl} &
+\ch{NH4+} (common ion) suppresses \ch{OH-} to about $10^{-5}$ M & \ch{Fe(OH)3} brown; \ch{Al(OH)3} white\\
+IV & \ch{Co^2+}, \ch{Ni^2+}, \ch{Mn^2+}, \ch{Zn^2+} & \ch{H2S} + \ch{NH4OH} &
+alkali removes \ch{H+}, so \ch{[S^2-]} jumps by $\sim 10^{16}$ & \ch{ZnS} white; \ch{MnS} flesh; \ch{NiS}/\ch{CoS} black\\
+V & \ch{Ba^2+}, \ch{Sr^2+}, \ch{Ca^2+} & \ch{(NH4)2CO3} + \ch{NH4OH} & supplies a large, steady \ch{[CO3^2-]} & all three carbonates white\\
+VI & \ch{Mg^2+} & none & survives every tap above --- that is the point & \ch{MgNH4PO4} white, on demand\\
+\hline
+\end{tabularx}}
+
+\vspace{1.0mm}
+\begin{multicols}{2}
+
+\begin{note}{WHY THIS ORDER IS FORCED (not arbitrary)}{cBlue}
+\begin{itemize}
+\item \kw{Group II before III.} In group III the medium is alkaline. In alkali, \ch{H2S} gives a
+large \ch{[S^2-]} and would precipitate the group IV sulphides too --- a mixed mess. Remove the
+acid-insoluble sulphides while the solution is still acidic, \emph{then} raise the pH.
+\item \kw{Group I before II.} \ch{PbCl2} is only sparingly soluble. Skip dil.\ HCl and lead simply
+reports to group II with the sulphides, and the clean split is lost.
+\item \kw{Group V after IV.} \ch{(NH4)2CO3} also precipitates \ch{Co^2+}, \ch{Ni^2+},
+\ch{Mn^2+}, \ch{Zn^2+} as carbonates. Remove them first or group V is contaminated.
+\item \kw{Group VI is what is left.} \ch{Mg^2+} survives I--V because \ch{Mg(OH)2} and
+\ch{MgCO3} are too soluble, and \ch{NH4+} keeps \ch{[CO3^2-]} too low. Being last is not an
+insult --- it is the definition.
+\end{itemize}
+\end{note}
+
+\begin{note}{THE TWO RULES BEHIND EVERY REAGENT}{cTeal}
+\sub{1. Never add the precipitating ion alone}
+Every group reagent is a \emph{pair}: the precipitating ion \textbf{plus} the thing that sets its
+concentration.
+\begin{itemize}
+\item \ch{H2S} \textbf{+ dil.\ HCl} --- acid fixes \ch{[S^2-]}
+\item \ch{NH4OH} \textbf{+ NH4Cl} --- ammonium fixes \ch{[OH-]}
+\item \ch{H2S} \textbf{+ NH4OH} --- base raises \ch{[S^2-]}
+\item \ch{(NH4)2CO3} \textbf{+ NH4OH} --- base keeps \ch{[CO3^2-]} high
+\end{itemize}
+\sub{2. A group reagent is a filter, not a test}
+Passing a group reagent tells you \emph{which group} is present. It never tells you \emph{which ion}
+inside the group. That is what the confirmatory tests are for --- and that is why the second half of
+this chapter is only colours.
+\end{note}
+
+\end{multicols}
+
+\vspace{0.6mm}
+\begin{plainbox}{cOrange}
+{\fontsize{7.4}{8.5}\selectfont\bfseries\color{cOrange}THE STORY IN SEVEN LINES}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}cover the right-hand half and recite it}
+
+\vspace{0.5mm}
+{\fontsize{6.9}{8}\selectfont
+\noindent\begin{minipage}[t]{0.485\linewidth}
+\begin{enumerate}[leftmargin=3.6mm,itemsep=0.2mm,topsep=0mm,parsep=0mm]
+\item Test \ch{NH4+} on the \emph{solid} with NaOH --- before any reagent adds ammonium.
+\item Add dil.\ HCl. Only \ch{Pb^2+} falls, as white \ch{PbCl2}.
+\item Bubble \ch{H2S} through the \emph{acidic} filtrate. The black sulphides and yellow \ch{As2S3} fall.
+\item Add \ch{NH4OH} \emph{with} \ch{NH4Cl}. The two very insoluble hydroxides fall: brown and white.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{enumerate}[start=5,leftmargin=3.6mm,itemsep=0.2mm,topsep=0mm,parsep=0mm]
+\item Bubble \ch{H2S} through the \emph{alkaline} filtrate. The merely-insoluble sulphides fall: white, flesh, black.
+\item Add \ch{(NH4)2CO3} in ammonia. The three white carbonates fall.
+\item What is still dissolved is \ch{Mg^2+}. Confirm it as \ch{MgNH4PO4}.
+\end{enumerate}
+\end{minipage}}
+\end{plainbox}
+
+\vspace{0.5mm}
+\begin{note}{DO THE ARITHMETIC ONCE --- then you never have to trust the list}{cPurple}
+{\fontsize{6.9}{8}\selectfont
+Take two invented ions, each at 0.1 M: \textbf{X} with $K_{sp}=10^{-30}$ and \textbf{Y} with
+$K_{sp}=10^{-15}$.
+\begin{itemize}
+\item \kw{At pH 1}, saturated \ch{H2S} gives \ch{[S^2-]} $\approx 10^{-20}$ M, so
+$Q = 0.1\times10^{-20}=10^{-21}$.
+\textbf{X} precipitates ($10^{-21}>10^{-30}$); \textbf{Y} does not ($10^{-21}<10^{-15}$).
+\item \kw{At pH 9}, \ch{[S^2-]} $\approx 10^{-4}$ M, so $Q = 10^{-5}$.
+Now \textbf{Y} also precipitates ($10^{-5}>10^{-15}$).
+\end{itemize}
+\kw{Neither ion changed. The tap changed.} That is the whole of group II versus group IV, and it is
+the reason the pH in the procedure is not a detail you can skip.
+{\fontsize{6.3}{7.3}\selectfont\color{muted}\emph{(These numbers are illustrative --- chosen to make the
+arithmetic clean, not taken from a $K_{sp}$ table.)}}}
+\end{note}
+
+\vspace{0.5mm}
+\begin{note}{``GROUP'' HERE DOES NOT MEAN PERIODIC TABLE GROUP}{cGreen}
+The analytical groups are \kw{solubility classes}, invented long before the periodic table was
+sorted out. One periodic group scatters across three analytical groups, and one analytical group
+collects elements from four different periodic groups.
+
+\vspace{0.3mm}
+{\fontsize{6.6}{7.6}\selectfont
+\setlength{\tabcolsep}{1.6mm}%
+\begin{tabular}{@{}lcc@{\hspace{10mm}}lcc@{}}
+\hline
+{\bfseries\color{navy}Ion} & {\bfseries\color{navy}Period} & {\bfseries\color{navy}Anal.\ group} &
+{\bfseries\color{navy}Ion} & {\bfseries\color{navy}Period} & {\bfseries\color{navy}Anal.\ group}\\
+\hline
+\ch{Cu^2+} & 11 & II & \ch{Zn^2+} & 12 & IV\\
+\ch{Pb^2+} & 14 & I and II & \ch{Mg^2+} & 2 & VI\\
+\ch{Al^3+} & 13 & III & \ch{Ca^2+} & 2 & V\\
+\ch{Fe^3+} & 8 & III & \ch{Ba^2+} & 2 & V\\
+\ch{As^3+} & 15 & II & \ch{Ni^2+} & 10 & IV\\
+\hline
+\end{tabular}}
+
+\vspace{0.5mm}
+{\fontsize{6.6}{7.6}\selectfont
+Read the top row: copper and zinc are \emph{neighbours} in the periodic table, yet they land two
+analytical groups apart, because \ch{CuS} is roughly $10^{12}$ times less soluble than \ch{ZnS}.
+Read the left column: \ch{Mg^2+}, \ch{Ca^2+} and \ch{Ba^2+} all belong to the same periodic group,
+yet they are analytical VI, V and V. Nothing in the periodic table predicts any of this. The
+analytical group is decided by \kw{one number: $K_{sp}$}.}
+
+\vspace{0.4mm}
+{\fontsize{6.8}{7.8}\selectfont\color{cGreen}\bfseries So when a paper says ``group II'', it means
+``the acid-insoluble sulphides'' --- not ``the alkaline earths''.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{plainbox}{cRed}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{cRed}$K_{sp}$ IS NOT THE SAME AS SOLUBILITY}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}the one comparison error that ruins the arithmetic}
+
+\vspace{0.4mm}
+{\fontsize{6.7}{7.8}\selectfont
+\ch{AgCl} has $K_{sp}=1.8\times10^{-10}$ and a solubility of about $1.3\times10^{-5}$ M.
+\ch{Ag2CrO4} has $K_{sp}=1.1\times10^{-12}$ --- \emph{smaller} --- and yet dissolves about
+$6.5\times10^{-5}$ M, five times \emph{more}. The reason is stoichiometry: $K_{sp}$ of a 2:1 salt
+carries a squared term, so the numbers are not on the same scale.\\[0.3mm]
+\kw{Consequence for this chapter:} you may only compare $K_{sp}$ values of salts with the
+\emph{same} formula type --- sulphide with sulphide, hydroxide with hydroxide, chloride with
+chloride. Fortunately the scheme never asks you to do anything else.}
+\end{plainbox}
+
+\newpage
+
+% ======================================================================
+%  PAGE 2
+% ======================================================================
+\sechead{02}{FOUR KNOBS THAT CONTROL EVERY SEPARATION}{acid, common ion, complex, amphoterism}
+
+{\fontsize{6.9}{8}\selectfont\color{muted}Every trick in salt analysis is one of these four. Learn the knob, not the reaction.}
+
+\vspace{0.8mm}
+\begin{multicols}{2}
+
+\begin{note}{KNOB 1 --- ACID CONTROLS SULPHIDE}{cBlue}
+\ch{H2S <=> H+ + HS-} \hfill \ch{HS- <=> H+ + S^2-}\\[0.3mm]
+Add them:
+\[
+\ch{H2S <=> 2H+ + S^2-},\qquad K = K_{a1}K_{a2}\approx 10^{-20}
+\]
+\[
+\ch{[S^2-]} = \frac{K\,\ch{[H2S]}}{\ch{[H+]}^2}
+\]
+\begin{itemize}
+\item \kw{Acid (group II).} \ch{H+} is large, so \ch{[S^2-]} is tiny ($\sim 10^{-19}$ M). Only
+sulphides with a ferociously small $K_{sp}$ can form: \ch{CuS} ($\sim 10^{-36}$),
+\ch{PbS} ($\sim 10^{-28}$), \ch{As2S3}.
+\item \kw{Alkali (group IV).} \ch{NH4OH} eats \ch{H+}, so \ch{[S^2-]} rises by about sixteen
+orders of magnitude. Now the merely-insoluble sulphides also form: \ch{ZnS}, \ch{MnS},
+\ch{NiS}, \ch{CoS}.
+\end{itemize}
+{\fontsize{6.5}{7.5}\selectfont\color{ncgreen}\emph{Same gas. Two pH values. Two different reagents.
+This single sentence is worth more than memorising group II and group IV separately.}}
+\end{note}
+
+\begin{note}{KNOB 2 --- \ch{NH4Cl} CONTROLS HYDROXIDE}{cTeal}
+\ch{NH4OH <=> NH4+ + OH-}\\[0.4mm]
+\ch{NH4Cl} is a strong electrolyte: it dumps \ch{NH4+} into the solution. By the common ion effect
+the equilibrium above is pushed \emph{left}, and \ch{[OH-]} collapses to roughly $10^{-5}$ M.\\[0.4mm]
+That is low enough to precipitate only the hydroxides with very small $K_{sp}$:
+\ch{Fe(OH)3} ($\sim 10^{-38}$) and \ch{Al(OH)3} ($\sim 10^{-33}$).\\[0.4mm]
+It is \emph{not} low enough for \ch{Zn(OH)2} ($\sim 10^{-17}$), \ch{Mn(OH)2} ($\sim 10^{-13}$) or
+\ch{Mg(OH)2} ($\sim 10^{-11}$). They stay dissolved --- deliberately, so that groups IV and VI
+still have something to find.\\[0.4mm]
+{\fontsize{6.5}{7.5}\selectfont\color{cRed}\bfseries So \ch{NH4Cl} is not a formality. Without it,
+group III would swallow groups IV and VI.}
+\end{note}
+
+\begin{note}{KNOB 3 --- COMPLEXATION UNDOES A PRECIPITATE}{cPurple}
+A precipitate dissolves if you can \emph{hide} its ion inside a complex, because that drops the free
+ion concentration below what $K_{sp}$ demands.
+{\fontsize{6.4}{7.4}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Solid} & {\bfseries\color{navy}Hidden as}\\
+\hline
+\ch{AgCl} + \ch{NH3} & \ch{[Ag(NH3)2]+} --- the halide ladder's discriminator\\
+\ch{PbSO4} + acetate & \ch{[Pb(CH3COO)4]^2-}\\
+\ch{Cu(OH)2} + excess \ch{NH3} & \ch{[Cu(NH3)4]^2+}, deep blue\\
+\ch{As2S3} + yellow \ch{(NH4)2S} & thioarsenite --- the IIA/IIB split\\
+\ch{CrO4^2-} + \ch{H2O2} & \ch{CrO5}, blue, into amyl alcohol\\
+\hline
+\end{tabularx}}
+\par\vspace{0.4mm}
+{\fontsize{6.6}{7.6}\selectfont
+Note the pattern: \kw{a complex is a solubility trick, not a new kind of chemistry}. If a precipitate
+vanishes in excess reagent, an ion is being hidden.}
+\end{note}
+
+\begin{note}{KNOB 4 --- AMPHOTERISM IS THE OTHER ESCAPE}{cOrange}
+Some hydroxides dissolve in \emph{excess} strong base because they can act as acids:
+\rx{Al(OH)3 + NaOH -> NaAlO2 + 2H2O}
+\rx{Zn(OH)2 + 2NaOH -> Na2ZnO2 + 2H2O}
+\ch{Al(OH)3} and \ch{Zn(OH)2} both do this --- and both are white, which is why they are the classic
+pair to confuse.\\[0.4mm]
+\kw{How to tell them apart:} \ch{Al^3+} gives the \kw{lake test} (adsorbs blue litmus, leaving a
+blue floating mass) and no ferrocyanide precipitate; \ch{Zn^2+} gives \kw{bluish-white}
+\ch{Zn2[Fe(CN)6]} with ferrocyanide.\\[0.4mm]
+{\fontsize{6.5}{7.5}\selectfont\color{ncgreen}\emph{Excess NaOH dissolving a white precipitate is
+not a failure --- it is a positive identification.}}
+\end{note}
+
+\end{multicols}
+
+\vspace{0.4mm}
+\begin{note}{THE FOUR ESCAPE ROUTES --- every confirmatory test is one of these}{cRed}
+{\fontsize{6.9}{8}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}
+>{\raggedright\arraybackslash}p{0.26\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Route} & {\bfseries\color{navy}You observe} & {\bfseries\color{navy}Examples in this chapter}\\
+\hline
+\textbf{Gas} & a smell, fumes, a paper changing colour & \ch{CO2}, \ch{SO2}, \ch{H2S}, \ch{NO2}, \ch{Cl2}, \ch{NH3}\\
+\textbf{Precipitate} & a colour appearing (or vanishing) & \ch{PbI2} yellow, \ch{Fe(OH)3} brown, \ch{AgI} yellow\\
+\textbf{Colour in solution} & a complex or a redox colour & Prussian blue, blood red, purple, iodine--starch blue\\
+\textbf{Flame} & a colour in a non-luminous flame & Ba apple green, Sr crimson, Ca brick red, Cu green\\
+\hline
+\end{tabularx}}
+\par\vspace{0.4mm}
+{\fontsize{6.7}{7.7}\selectfont
+\kw{Diagnostic habit:} before you memorise a test, name its route. If you cannot say which of the
+four it is, you have memorised a sentence, not a test --- and it will not survive exam pressure.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.4}{8.5}\selectfont\bfseries\color{navy}SPOT THE ERROR}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}four statements, four wrong ideas --- fix each one out loud}
+
+\vspace{0.5mm}
+{\fontsize{6.75}{7.9}\selectfont
+\begin{multicols}{2}
+\textbf{1.} ``Group III is precipitated with \ch{NH4OH} alone.''\\
+\kw{Wrong.} Without \ch{NH4Cl}, \ch{[OH-]} is too high and \ch{Zn^2+}, \ch{Mn^2+}, \ch{Mg^2+} fall
+too.
+
+\textbf{2.} ``Groups II and IV both use \ch{H2S}, so it is the same test.''\\
+\kw{Wrong.} The reagent is not \ch{H2S}; the reagent is the \emph{pH}. Acid and alkali are two
+different taps.
+
+\columnbreak
+
+\textbf{3.} ``Lead is a group I cation, full stop.''\\
+\kw{Wrong.} \ch{PbCl2} dissolves in hot water. If it stays in solution it appears in group II ---
+lead is the only ion that can show up twice.
+
+\textbf{4.} ``Magnesium is group VI because it is a metal that resists reagents.''\\
+\kw{Wrong.} It is group VI because \ch{Mg(OH)2} and \ch{MgCO3} are simply too soluble. Nothing
+mysterious is happening.
+\end{multicols}}
+\end{plainbox}
+
+\vspace{0.4mm}
+\begin{note}{NAME THE KNOB --- six statements, one knob each}{cBlue}
+{\fontsize{6.6}{7.7}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.50\linewidth}
+>{\raggedright\arraybackslash}p{0.14\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Statement} & {\bfseries\color{navy}Knob} & {\bfseries\color{navy}Why}\\
+\hline
+``\ch{ZnS} does not precipitate in group II'' & 1 & acid keeps \ch{[S^2-]} too low\\
+``Group III is done in \ch{NH4OH} \emph{plus} \ch{NH4Cl}'' & 2 & common ion lowers \ch{[OH-]}\\
+``\ch{AgCl} dissolves in ammonia'' & 3 & \ch{Ag+} hidden as \ch{[Ag(NH3)2]+}\\
+``\ch{Al(OH)3} dissolves in excess NaOH'' & 4 & amphoterism: it acts as an acid\\
+``\ch{PbSO4} dissolves in ammonium acetate'' & 3 & \ch{Pb^2+} hidden as \ch{[Pb(CH3COO)4]^2-}\\
+``\ch{Mg^2+} is never precipitated as carbonate'' & 2 & \ch{NH4+} suppresses \ch{[CO3^2-]}\\
+\hline
+\end{tabularx}}
+\end{note}
+
+\vspace{0.5mm}
+\begin{note}{``EXCESS'' IS A REAGENT, NOT SLOPPINESS}{cOrange}
+Every separation here works inside a narrow window of reagent concentration. Too little and the ion
+you want never comes down; too much and it goes straight back into solution. The same bottle does
+both jobs, and the exam asks about both.
+
+\vspace{0.3mm}
+{\fontsize{6.45}{7.45}\selectfont
+\setlength{\tabcolsep}{0.8mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.105\linewidth}
+>{\raggedright\arraybackslash}p{0.41\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Reagent} & {\bfseries\color{navy}Too little} & {\bfseries\color{navy}Too much}\\
+\hline
+\ch{NH4OH} & \ch{AgCl} does not dissolve; no deep blue \ch{[Cu(NH3)4]^2+} & dissolves \ch{AgCl}, \ch{Cu(OH)2}, \ch{Zn(OH)2} as ammines\\
+NaOH & \ch{Al(OH)3} and \ch{Zn(OH)2} precipitate & both redissolve as \ch{AlO2-}, \ch{ZnO2^2-} --- amphoterism\\
+HCl & \ch{PbCl2} is incompletely thrown down and leaks into group II & concentrated HCl redissolves it as \ch{[PbCl4]^2-}\\
+\ch{NH4Cl} & \ch{[OH-]} stays high and group IV falls with group III & \ch{[OH-]} is so low that \ch{Fe(OH)3} may not come down at all\\
+\hline
+\end{tabularx}}
+\par\vspace{0.4mm}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{Diagnostic habit:} whenever a test says ``excess'', decide \emph{which} excess --- excess of the
+\emph{precipitating} ion (more precipitate) or excess of a \emph{complexing ligand} (less
+precipitate). Same word, opposite effects.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{plainbox}{cBlue}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{cBlue}ONE MIXTURE, ALL FOUR KNOBS --- separate \ch{Cu^2+} from \ch{Zn^2+}}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}the scheme is not a list; it is these four moves in sequence}
+
+\vspace{0.5mm}
+{\fontsize{6.7}{7.8}\selectfont
+\noindent\begin{minipage}[t]{0.485\linewidth}
+\textbf{1.} Add dil.\ HCl. Nothing falls --- both chlorides are soluble. \emph{(Group I ruled out.)}\\[0.3mm]
+\textbf{2.} Pass \ch{H2S} through the acid solution. \kw{Black \ch{CuS} falls}; \ch{Zn^2+} stays
+because \ch{[S^2-]} is too low to beat its $K_{sp}$. \emph{(Knob 1.)}\\[0.3mm]
+\textbf{3.} Filter. Boil off \ch{H2S}, then add \ch{NH4Cl} and excess \ch{NH4OH}. \kw{Nothing
+falls}: \ch{[OH-]} is held too low, and any \ch{Zn(OH)2} redissolves as \ch{[Zn(NH3)4]^2+}.
+\emph{(Knobs 2 and 3.)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\textbf{4.} Pass \ch{H2S} through the ammoniacal filtrate. \kw{White \ch{ZnS} falls} --- the same gas
+that caught copper now catches zinc. \emph{(Knob 1 again.)}\\[0.3mm]
+\textbf{5.} Dissolve the \ch{ZnS} in dil.\ HCl, add \ch{K4[Fe(CN)6]}:
+\kw{bluish-white} \ch{Zn2[Fe(CN)6]}.\\[0.5mm]
+\kw{Notice:} copper and zinc never needed different chemistry --- only a different position on the
+same staircase. One mixture, one gas, four knobs.
+\end{minipage}}
+\end{plainbox}
+
+\newpage
+
+% ======================================================================
+%  PAGE 3
+% ======================================================================
+\sechead{03}{ANIONS I --- TWO ACID GATES}{a strong non-volatile acid makes weak volatile acids speak}
+
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}THE LOGIC OF THE ANION SCHEME}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}why dil.\ \ch{H2SO4}, then conc.\ \ch{H2SO4}, then nothing}
+
+\vspace{0.5mm}
+{\fontsize{7.05}{8.6}\selectfont
+Anions cannot be separated by precipitation the way cations are --- too many of them form soluble
+salts. So the scheme works by \kw{forcing them to leave as a gas}, and the acid you choose decides
+who is allowed to speak.\\[0.5mm]
+\kw{Gate 1: dilute \ch{H2SO4}.} Only anions that are the conjugate base of a \emph{weak, volatile}
+acid. A strong non-volatile acid displaces a weak volatile one from its salt.\\[0.3mm]
+\kw{Gate 2: concentrated \ch{H2SO4}.} Everything else that can be pushed out, oxidised, or
+dehydrated. Conc.\ \ch{H2SO4} is simultaneously a strong acid, an oxidant and a dehydrating agent ---
+three jobs from one bottle.\\[0.3mm]
+\kw{Gate 3: no gas at all.} \ch{SO4^2-} and \ch{PO4^3-} are tested last, by precipitation, because
+there is nothing to smell.\\[0.5mm]
+\kw{Why dilute \ch{H2SO4} and not dilute HCl?} Chemically HCl would work --- but HCl is itself
+volatile, so its own fumes fog the test, and it would add \ch{Cl-} to a solution you are about to
+test for chloride. \ch{H2SO4} is non-volatile: any gas you see genuinely came from the salt.}
+\end{plainbox}
+
+\vspace{0.6mm}
+{\fontsize{7.2}{8.4}\selectfont\bfseries\color{navy}GATE 1 --- the five gases with dilute \ch{H2SO4}}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}NCERT Table 7.1 \textperiodcentered\ room temperature, then warm}
+
+{\fontsize{6.4}{7.4}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\dimexpr\linewidth\relax}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}
+>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.135\linewidth}
+>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\hline
+{\bfseries\color{navy}Gas} & {\bfseries\color{navy}How you know it} & {\bfseries\color{navy}Anion} & {\bfseries\color{navy}The reaction that makes it}\\
+\hline
+\ch{CO2} & colourless, odourless, brisk effervescence; lime water milky, clears in excess & \ch{CO3^2-} & \ch{CO3^2- + 2H+ -> H2O + CO2}\\
+\ch{H2S} & rotten eggs; lead acetate paper turns \textbf{black} & \ch{S^2-} & \ch{S^2- + 2H+ -> H2S}\\
+\ch{SO2} & burning-sulphur smell; acidified \ch{K2Cr2O7} paper turns \textbf{green} & \ch{SO3^2-} & \ch{SO3^2- + 2H+ -> H2O + SO2}\\
+\ch{NO2} & brown fumes; KI + starch paper turns \textbf{blue} & \ch{NO2-} & \ch{2NO2- + 2H+ -> NO + NO2 + H2O}\\
+\ch{CH3COOH} & vinegar smell; blue litmus turns red & \ch{CH3COO-} & \ch{CH3COO- + H+ -> CH3COOH}\\
+\hline
+\end{tabularx}}
+
+\vspace{0.5mm}
+{\fontsize{6.7}{7.7}\selectfont
+\kw{The nose is a reagent.} Two of the five are identified by smell alone (\ch{H2S} rotten eggs,
+\ch{SO2} burning sulphur), and \ch{CH3COOH} by vinegar. Do not despise this --- in a 60-second exam
+question it is the fastest route.}
+
+\vspace{0.8mm}
+{\fontsize{7.2}{8.4}\selectfont\bfseries\color{navy}GATE 2 --- the five that need concentrated \ch{H2SO4}}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}NCERT Table 7.3 \textperiodcentered\ cold, then heat}
+
+{\fontsize{6.4}{7.4}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\dimexpr\linewidth\relax}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}
+>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.135\linewidth}
+>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\hline
+{\bfseries\color{navy}Gas} & {\bfseries\color{navy}How you know it} & {\bfseries\color{navy}Anion} & {\bfseries\color{navy}Why this needs conc.\ acid}\\
+\hline
+\ch{HCl} & colourless, pungent; dense \textbf{white fumes} with an \ch{NH3} rod & \ch{Cl-} & strong acid displaces a volatile strong acid\\
+\ch{Br2} & red-brown fumes, deepen on adding \ch{MnO2} & \ch{Br-} & \ch{Br-} must be \emph{oxidised}\\
+\ch{I2} & violet vapours, starch paper blue, violet sublimate & \ch{I-} & \ch{I-} must be \emph{oxidised}\\
+\ch{NO2} & brown fumes, denser with Cu turnings; solution turns blue & \ch{NO3-} & \ch{HNO3} distils, then decomposes\\
+\ch{CO} + \ch{CO2} & \ch{CO2} turns lime water milky; escaping gas burns blue & \ch{C2O4^2-} & oxalic acid is \emph{dehydrated}\\
+\hline
+\end{tabularx}}
+
+\vspace{0.5mm}
+{\fontsize{6.7}{7.7}\selectfont
+\kw{Why concentrated and not dilute?} Because these five are not simple weak acids. \ch{Br-} and
+\ch{I-} need to be oxidised; oxalate needs to be dehydrated; \ch{Cl-} and \ch{NO3-} need a strong
+acid to displace a strong volatile acid. Dilute acid does none of these.}
+
+\vspace{0.4mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{navy}THE ANION DECISION TREE}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}ask these three questions in order --- never guess}
+
+\vspace{0.8mm}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.north)]
+\node[stp,text width=30mm] (q) at (0,0) {\textbf{Add dil.}\\ \ch{H2SO4}};
+\node[stp,text width=46mm,draw=cRed!55,fill=cRed!4] (g1) at (44,0) {Gas? $\Rightarrow$ \ch{CO3^2-}, \ch{S^2-}, \ch{SO3^2-}, \ch{NO2-}, \ch{CH3COO-}};
+\draw[fl] (q.east)--(g1.west);
+\node[stp,text width=30mm] (q2) at (0,-13) {\textbf{No gas:} add conc.\ \ch{H2SO4}, heat};
+\node[stp,text width=46mm,draw=cOrange!55,fill=cOrange!4] (g2) at (44,-13) {Gas? $\Rightarrow$ \ch{Cl-}, \ch{Br-}, \ch{I-}, \ch{NO3-}, \ch{C2O4^2-}};
+\draw[fl] (q.south)--(q2.north); \draw[fl] (q2.east)--(g2.west);
+\node[stp,text width=30mm] (q3) at (0,-26) {\textbf{No gas:} precipitation tests};
+\node[stp,text width=46mm,draw=cTeal!55,fill=cTeal!4] (g3) at (44,-26) {\ch{BaCl2} $\to$ \ch{SO4^2-}; molybdate $\to$ \ch{PO4^3-}};
+\draw[fl] (q2.south)--(q3.north); \draw[fl] (q3.east)--(g3.west);
+\end{tikzpicture}
+\par\vspace{0.3mm}
+{\fontsize{6.5}{7.5}\selectfont\color{muted}\emph{Only the first gas test is done on the solid; after that, work on the water extract or the sodium carbonate extract.}}
+\end{plainbox}
+
+\vspace{0.9mm}
+\begin{multicols}{2}
+
+\begin{note}{THE \ch{CO2} vs \ch{SO2} TRAP}{cRed}
+Both are colourless and both turn lime water milky. The discriminator is not lime water --- it is
+\kw{smell plus dichromate paper}. \ch{SO2} smells of burning sulphur and turns acidified
+\ch{K2Cr2O7} green; \ch{CO2} is odourless and does nothing to dichromate.
+\rx{CO3^2- + 2H+ -> H2O + CO2}
+\rx{SO3^2- + 2H+ -> H2O + SO2}
+\rx{K2Cr2O7 + H2SO4 + 3SO2 -> K2SO4 + Cr2(SO4)3 + H2O}
+{\fontsize{6.5}{7.5}\selectfont\color{ncgreen}\emph{Green chromium(III) is the fingerprint.}}
+\end{note}
+
+\begin{note}{SODIUM CARBONATE EXTRACT}{cTeal}
+Some salts will not dissolve in water. You still need their anion in solution, so you boil the salt
+with solid \ch{Na2CO3}:
+\rx{MSO4 + Na2CO3 -> MCO3 + Na2SO4}
+The insoluble salt swaps its anion for carbonate; the anion you want is now in solution as its
+\emph{sodium} salt. Filter, and use the filtrate.\\[0.4mm]
+\kw{Two consequences you must remember:}
+\begin{itemize}
+\item \ch{CO3^2-} can \emph{never} be tested in this extract --- the extract is carbonate. Test
+carbonate on the solid salt or a water extract.
+\item Acidify the extract before adding \ch{AgNO3} or \ch{BaCl2}, or the excess carbonate will
+precipitate as well and fake a positive.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\vspace{0.5mm}
+\begin{note}{THE ANION BENCH, IN ORDER --- and the order is not arbitrary}{cBlue}
+{\fontsize{6.5}{7.5}\selectfont
+\setlength{\tabcolsep}{0.7mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.035\linewidth}
+>{\raggedright\arraybackslash}p{0.235\linewidth}
+>{\raggedright\arraybackslash}p{0.30\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}\#} & {\bfseries\color{navy}You do} & {\bfseries\color{navy}Who answers} & {\bfseries\color{navy}Who stays silent}\\
+\hline
+1 & look, smell, heat the dry salt & colour, \ch{NH3}, water vapour, \ch{CO2} & everything else --- but write it down\\
+2 & warm with dilute \ch{H2SO4} & \ch{CO3^2-}, \ch{S^2-}, \ch{SO3^2-}, \ch{NO2-}, \ch{CH3COO-} & \ch{Cl-}, \ch{Br-}, \ch{I-}, \ch{NO3-}, \ch{C2O4^2-}, \ch{SO4^2-}, \ch{PO4^3-}\\
+3 & heat with concentrated \ch{H2SO4} & \ch{Cl-}, \ch{Br-}, \ch{I-}, \ch{NO3-}, \ch{C2O4^2-} & \ch{SO4^2-}, \ch{PO4^3-} --- no gas is possible\\
+4 & water extract: \ch{BaCl2}, molybdate, \ch{AgNO3} & \ch{SO4^2-}, \ch{PO4^3-}, halides & nothing --- these are precipitation tests\\
+5 & sodium carbonate extract & anions of water-insoluble salts & \ch{CO3^2-} --- never test it here\\
+\hline
+\end{tabularx}}
+\par\vspace{0.4mm}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{The bench is ordered by violence.} Dilute acid is a polite question. Concentrated acid is
+simultaneously an acid, an oxidant and a dehydrating agent. Fusion with \ch{Na2CO3} is a solid-state
+reaction at $800^\circ$C. Each step is harsher because it must break a stronger bond --- a weak
+acid's conjugate base is easy to displace, a strong acid's needs an oxidant, an insoluble salt needs
+fusion. That is the entire logic of the sequence.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{plainbox}{cRed}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{cRed}SPOT THE ERROR --- THREE ANION MISTAKES}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}say the correction out loud}
+
+\vspace{0.5mm}
+{\fontsize{6.7}{7.8}\selectfont
+\begin{multicols}{3}
+\textbf{1.} ``Lime water went milky, so the anion is carbonate.''\\
+\kw{Wrong.} \ch{SO2} turns lime water milky too. Smell and dichromate paper separate them.
+
+\columnbreak
+
+\textbf{2.} ``\ch{AgNO3} gave a white precipitate, so chloride.''\\
+\kw{Wrong.} Acidify first --- carbonate, sulphate and phosphate all give white silver salts.
+
+\columnbreak
+
+\textbf{3.} ``I found carbonate in the soda extract.''\\
+\kw{Wrong.} The extract is sodium carbonate; you would always get a positive.
+\end{multicols}}
+\end{plainbox}
+
+\newpage
+
+% ======================================================================
+%  PAGE 4
+% ======================================================================
+\sechead{04}{ANIONS II --- CONFIRMING WHAT CAME OUT}{one table, then three ideas worth more than the table}
+
+{\fontsize{6.3}{7.3}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\dimexpr\linewidth\relax}{@{}>{\raggedright\arraybackslash}p{0.095\linewidth}
+>{\raggedright\arraybackslash}p{0.255\linewidth}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}p{0.325\linewidth}@{}}
+\hline
+{\bfseries\color{navy}Anion} & {\bfseries\color{navy}Reagent} &
+{\bfseries\color{navy}What you see} & {\bfseries\color{navy}Chemistry (the line to quote)}\\
+\hline
+\ch{CO3^2-} & dil.\ \ch{H2SO4}, gas into lime water & brisk effervescence; milky, clears in excess & \ch{Ca(OH)2 + CO2 -> CaCO3 + H2O}; \ch{CaCO3 + CO2 + H2O -> Ca(HCO3)2}\\
+\ch{S^2-} & sodium nitroprusside, alkaline & \textbf{purple / violet} colouration & \ch{Na2S + Na2[Fe(CN)5NO] -> Na4[Fe(CN)5NOS]}\\
+\ch{SO3^2-} & \ch{BaCl2}, then dil.\ HCl & white ppt; dissolves in HCl with \ch{SO2}; decolourises \ch{KMnO4} & \ch{BaSO3 + 2HCl -> BaCl2 + H2O + SO2}\\
+\ch{NO2-} & KI + starch, acidified with acetic acid & \textbf{blue} (iodine + starch) & \ch{2HNO2 + 2KI + 2CH3COOH -> 2CH3COOK + 2H2O + 2NO + I2}\\
+\ch{NO2-} & sulphanilic acid + 1-naphthylamine (Griess) & \textbf{red} azo dye & diazotisation, then coupling\\
+\ch{CH3COO-} & ethanol + conc.\ \ch{H2SO4}, heat & \textbf{fruity} smell (ethyl acetate) & \ch{CH3COOH + C2H5OH -> CH3COOC2H5 + H2O}\\
+\ch{CH3COO-} & neutral \ch{FeCl3} & deep \textbf{red}, brown-red ppt on boiling & \ch{[Fe3(OH)2(CH3COO)6]+} complex\\
+\ch{Cl-} & \ch{AgNO3}, acidified with dil.\ \ch{HNO3} & \textbf{curdy white}, soluble in \ch{NH4OH} & \ch{AgCl + 2NH4OH -> [Ag(NH3)2]Cl + 2H2O}\\
+\ch{Br-} & \ch{AgNO3} & \textbf{pale yellow}, dissolves with difficulty in \ch{NH4OH} & \ch{AgBr}, $K_{sp}\approx 5\times10^{-13}$\\
+\ch{I-} & \ch{AgNO3} & \textbf{yellow}, insoluble in \ch{NH4OH} & \ch{AgI}, $K_{sp}\approx 8\times10^{-17}$\\
+\ch{NO3-} & \ch{FeSO4} + conc.\ \ch{H2SO4}, cool & \textbf{brown ring} at the junction & \ch{FeSO4 + NO -> [Fe(NO)]SO4}\\
+\ch{C2O4^2-} & \ch{CaCl2} in acetic acid & white ppt, \emph{insoluble} in oxalic acid / ammonium oxalate & \ch{CaCl2 + Na2C2O4 -> CaC2O4 + 2NaCl}\\
+\ch{SO4^2-} & \ch{BaCl2} + dil.\ HCl & white ppt, \textbf{insoluble in conc.\ HCl/HNO3} & \ch{Na2SO4 + BaCl2 -> BaSO4 + 2NaCl}\\
+\ch{PO4^3-} & ammonium molybdate + conc.\ \ch{HNO3}, boil & \textbf{canary yellow} ppt & \ch{(NH4)3[P(Mo3O10)4]}\\
+\hline
+\end{tabularx}}
+
+\vspace{1.0mm}
+\begin{multicols}{2}
+
+\begin{note}{IDEA 1 --- THE HALIDE LADDER}{cPurple}
+Three silver halides, one reagent, one colour family. The only thing that separates them is
+\kw{how badly they want to stay solid}:
+{\fontsize{6.6}{7.6}\selectfont
+\begin{tabular}{@{}lccc@{}}
+\hline
+ & \ch{AgCl} & \ch{AgBr} & \ch{AgI}\\
+\hline
+colour & white & pale yellow & yellow\\
+$K_{sp}$ & $1.8\times10^{-10}$ & $5\times10^{-13}$ & $8\times10^{-17}$\\
+in \ch{NH4OH} & dissolves & with difficulty & insoluble\\
+\hline
+\end{tabular}}
+\par\vspace{0.4mm}
+{\fontsize{6.6}{7.6}\selectfont
+Ammonia works by hiding \ch{Ag+} as \ch{[Ag(NH3)2]+}. That can pull \ch{[Ag+]} low enough to
+dissolve \ch{AgCl}, barely enough for \ch{AgBr}, and not at all for \ch{AgI}.\\[0.3mm]
+{\color{ncgreen}\emph{The staircase white $\to$ cream $\to$ yellow is a $K_{sp}$ staircase in
+disguise.}}}
+\end{note}
+
+\begin{note}{IDEA 2 --- THE LAYER TEST}{cTeal}
+Neutralise the extract with dil.\ HCl, add \ch{CHCl3}/\ch{CCl4}, then \kw{excess} chlorine water
+dropwise and shake.
+\rx{2NaBr + Cl2 -> 2NaCl + Br2}
+\rx{2NaI + Cl2 -> 2NaCl + I2}
+\begin{itemize}
+\item \ch{Br2} in the organic layer $\to$ \textbf{orange-brown}
+\item \ch{I2} in the organic layer $\to$ \textbf{violet}
+\end{itemize}
+{\fontsize{6.5}{7.5}\selectfont
+The halogen is oxidised and then \emph{extracted} into the non-polar layer, where its colour is
+concentrated and easy to see. Add chlorine dropwise: a large excess can oxidise \ch{I2} further to
+iodate and bleach the colour.}
+\end{note}
+
+\end{multicols}
+
+\vspace{0.2mm}
+\begin{note}{IDEA 3 --- THREE TESTS WITH A STORY}{cOrange}
+\begin{multicols}{3}
+\sub{Chromyl chloride --- specific for \ch{Cl-}}
+Solid salt + \ch{K2Cr2O7} + conc.\ \ch{H2SO4}, heat $\to$ red \ch{CrO2Cl2} vapour:
+\rx{4NaCl + K2Cr2O7 + 6H2SO4 -> 2KHSO4 + 2CrO2Cl2 + 4NaHSO4 + 3H2O}
+Pass into NaOH $\to$ yellow \ch{Na2CrO4}; split it: lead acetate gives \textbf{yellow} \ch{PbCrO4};
+dil.\ \ch{H2SO4} + amyl alcohol + \ch{H2O2} gives a \textbf{blue} \ch{CrO5} layer.
+{\fontsize{6.4}{7.4}\selectfont Why only chloride? \ch{CrO2Cl2} is volatile and stable; the bromide
+and iodide analogues are not --- the test is genuinely specific.}
+
+\columnbreak
+\sub{Brown ring --- \ch{NO3-}}
+Fresh \ch{FeSO4}, then conc.\ \ch{H2SO4} down the side, \emph{cooled}. The ring forms only at the
+junction, where the acid is dilute enough for \ch{Fe^2+} to survive and reduce nitrate to \ch{NO}.
+{\fontsize{6.4}{7.4}\selectfont That is why you must not shake it, and why stale (oxidised)
+\ch{FeSO4} fails.}
+
+\columnbreak
+\sub{Oxalate vs carbonate}
+Both give a white calcium salt. The discriminator: \ch{CaC2O4} is \textbf{insoluble in oxalic acid
+and ammonium oxalate}, and decolourises \ch{KMnO4} on warming. \ch{CaCO3} would simply dissolve.
+\end{multicols}
+\end{note}
+
+\vspace{0.4mm}
+\begin{note}{ONE-LINE ANSWERS TO THE QUESTIONS TEACHERS ACTUALLY ASK}{cBlue}
+{\fontsize{6.65}{7.75}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Question} & {\bfseries\color{navy}Answer}\\
+\hline
+Why dilute \ch{H2SO4}, not dilute HCl? & HCl is volatile, so its own fumes fog the test; it would also add \ch{Cl-} to a chloride test.\\
+Why is \ch{AgNO3} kept in dark bottles? & Light decomposes it to black metallic silver.\\
+Why does iodine turn starch blue? & Iodine sits inside the amylose helix and forms a blue charge-transfer complex.\\
+Why only \ch{Cl-} gives the chromyl chloride test? & \ch{CrO2Cl2} is volatile and stable; the bromide and iodide analogues are not.\\
+Why a platinum wire for the flame test? & It is inert and gives no colour of its own; glass or nichrome would.\\
+\hline
+\end{tabularx}}
+\end{note}
+
+\vspace{0.4mm}
+\begin{plainbox}{cOrange}
+{\fontsize{7.3}{8.4}\selectfont\bfseries\color{cOrange}RAPID FIRE --- reagent $\to$ what it proves}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}twelve one-liners; cover the right side}
+
+\vspace{0.4mm}
+{\fontsize{6.8}{7.9}\selectfont
+\noindent\begin{minipage}[t]{0.32\linewidth}
+\textbf{lime water} $\to$ \ch{CO2}\\
+\textbf{lead acetate paper} $\to$ \ch{H2S}\\
+\textbf{acidified \ch{K2Cr2O7}} $\to$ \ch{SO2}\\
+\textbf{KI + starch} $\to$ \ch{NO2}, \ch{Cl2}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\textbf{neutral \ch{FeCl3}} $\to$ acetate\\
+\textbf{nitroprusside} $\to$ \ch{S^2-}\\
+\textbf{\ch{BaCl2}, acid-proof ppt} $\to$ \ch{SO4^2-}\\
+\textbf{ammonium molybdate} $\to$ \ch{PO4^3-}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\textbf{\ch{CaCl2} in acetic acid} $\to$ oxalate\\
+\textbf{\ch{AgNO3} + \ch{NH3}} $\to$ halides\\
+\textbf{chromyl chloride} $\to$ \ch{Cl-}\\
+\textbf{brown ring} $\to$ \ch{NO3-}
+\end{minipage}}
+\end{plainbox}
+
+\vspace{0.5mm}
+\begin{note}{WORKED EXAMPLE --- the marks are in the eliminations, not the answer}{cPurple}
+\textbf{The salt:} white. \quad \textbf{Dilute \ch{H2SO4}:} no gas. \quad \textbf{Concentrated
+\ch{H2SO4}:} colourless pungent fumes; a rod dipped in \ch{NH4OH} gives dense white fumes. \quad
+\textbf{Water extract + acidified \ch{AgNO3}:} curdy white precipitate, soluble in \ch{NH4OH}.
+
+\par\vspace{1.2mm}
+{\fontsize{6.45}{7.45}\selectfont
+\setlength{\tabcolsep}{0.7mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Observation} & {\bfseries\color{navy}What it eliminates}\\
+\hline
+white salt & \ch{Cu^2+}, \ch{Fe^2+}, \ch{Fe^3+}, \ch{Ni^2+}, \ch{Co^2+}, \ch{Mn^2+} unlikely\\
+no gas with dilute acid & \ch{CO3^2-}, \ch{S^2-}, \ch{SO3^2-}, \ch{NO2-}, \ch{CH3COO-} absent\\
+pungent fumes, white fumes with \ch{NH3} & the gas is \ch{HCl}, so \ch{Cl-} is present\\
+curdy white, soluble in \ch{NH4OH} & \ch{AgCl} --- not \ch{AgBr} or \ch{AgI}\\
+\hline
+\end{tabularx}}
+\par\vspace{1.0mm}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{Answer:} chloride. But notice what earned the marks --- three eliminations and one confirmation,
+each narrowing the field. \emph{Write the eliminations down}; an empty inference line is a lost mark
+even when your final answer is right.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{note}{THREE PAIRS THAT LOOK IDENTICAL --- and the one test that splits each}{cTeal}
+{\fontsize{6.45}{7.45}\selectfont
+\setlength{\tabcolsep}{0.7mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}
+>{\raggedright\arraybackslash}p{0.34\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Pair} & {\bfseries\color{navy}What is identical} & {\bfseries\color{navy}The splitter}\\
+\hline
+\ch{SO3^2-} / \ch{SO4^2-} & both give white \ch{BaSO3}, \ch{BaSO4} with \ch{BaCl2} & sulphite dissolves in dil.\ HCl giving \ch{SO2} and decolourises \ch{KMnO4}; sulphate is acid-proof\\
+\ch{NO2-} / \ch{NO3-} & both give brown \ch{NO2} fumes with acid & nitrite answers to \emph{dilute} acid and to KI + starch (blue); nitrate needs conc.\ acid + \ch{FeSO4} (brown ring)\\
+\ch{C2O4^2-} / \ch{CO3^2-} & both give a white calcium salt & oxalate is insoluble in oxalic acid and decolourises \ch{KMnO4}; carbonate dissolves with effervescence\\
+\hline
+\end{tabularx}}
+\par\vspace{1.3mm}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{The pattern:} when two anions give the same \emph{precipitate}, the discriminator is always
+either \emph{a gas} (one of them decomposes) or \emph{a redox colour} (one of them is oxidised) ---
+never a second precipitation.}
+\end{note}
+
+\newpage
+
+% ======================================================================
+%  PAGE 5
+% ======================================================================
+\sechead{05}{CATIONS --- THE MASTER FLOW}{one staircase, six taps, and the order is forced}
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,baseline=(current bounding box.north)]
+\node[spine] (os) at (0,0) {Original\\solution};
+\node[spine] (r1) at (0,-16) {+ dil.\ HCl};
+\node[spine] (r2) at (0,-32) {+ \ch{H2S}\\ + dil.\ HCl};
+\node[spine] (r3) at (0,-48) {+ \ch{NH4OH}\\ + \ch{NH4Cl}};
+\node[spine] (r4) at (0,-64) {+ \ch{H2S}\\ + \ch{NH4OH}};
+\node[spine] (r5) at (0,-80) {+ \ch{(NH4)2CO3}\\ + \ch{NH4OH}};
+\node[spine] (r6) at (0,-96) {filtrate};
+
+\draw[fl] (os)--(r1) node[tag,midway,right] {test \ch{NH4+} first (G0)};
+\draw[fl] (r1)--(r2) node[tag,midway,right] {no ppt};
+\draw[fl] (r2)--(r3) node[tag,midway,right] {no ppt};
+\draw[fl] (r3)--(r4) node[tag,midway,right] {no ppt};
+\draw[fl] (r4)--(r5) node[tag,midway,right] {no ppt};
+\draw[fl] (r5)--(r6) node[tag,midway,right] {no ppt};
+
+\node[gbox,anchor=west] (g1) at (24,-16)
+  {\textbf{\color{cBlue}Group I} \ch{Pb^2+} $\to$ \ch{PbCl2} \textbf{white}; soluble in hot water,
+   so it may leak into group II.};
+\node[gbox,anchor=west] (g2) at (24,-32)
+  {\textbf{\color{cOrange}Group II} \ch{CuS} \textbf{black}, \ch{PbS} \textbf{black},
+   \ch{As2S3} \textbf{yellow}. Yellow \ch{(NH4)2S} splits IIA (insoluble) from IIB (As).};
+\node[gbox,anchor=west] (g3) at (24,-48)
+  {\textbf{\color{cGreen}Group III} \ch{Fe(OH)3} \textbf{brown}, \ch{Al(OH)3} \textbf{white
+   gelatinous}. Colour alone is 90\% of the answer.};
+\node[gbox,anchor=west] (g4) at (24,-64)
+  {\textbf{\color{cPurple}Group IV} \ch{ZnS} \textbf{white}, \ch{MnS} \textbf{flesh},
+   \ch{NiS}/\ch{CoS} \textbf{black}. The only flesh colour in the scheme.};
+\node[gbox,anchor=west] (g5) at (24,-80)
+  {\textbf{\color{cTeal}Group V} all three carbonates \textbf{white} --- then a solubility ladder:
+   chromate $\to$ Ba, sulphate $\to$ Sr, oxalate $\to$ Ca.};
+\node[gbox,anchor=west,draw=cRed!60,fill=cRed!4] (g6) at (24,-96)
+  {\textbf{\color{cRed}Group VI} \ch{Mg^2+} survives everything. Confirm with \ch{Na2HPO4}:
+   \ch{MgNH4PO4} \textbf{white}.};
+\draw[fl] (r1.east) -- (g1.west);
+\draw[fl] (r2.east) -- (g2.west);
+\draw[fl] (r3.east) -- (g3.west);
+\draw[fl] (r4.east) -- (g4.west);
+\draw[fl] (r5.east) -- (g5.west);
+\draw[fl] (r6.east) -- (g6.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2mm}
+\begin{multicols}{2}
+
+\begin{note}{ORIGINAL SOLUTION --- the ladder}{cBlue}
+Try in this order, moving on only if the salt refuses:
+\begin{enumerate}
+\item cold water, then hot water
+\item dilute \ch{HCl}, cold then hot
+\item concentrated \ch{HCl}, hot
+\item dilute \ch{HNO3}
+\item aqua regia (\ch{HCl}:\ch{HNO3} = 3:1)
+\end{enumerate}
+A salt insoluble in aqua regia is called insoluble and is excluded.\\[0.4mm]
+\kw{Why not conc.\ \ch{H2SO4}?} It would precipitate \ch{Pb^2+}, \ch{Ba^2+}, \ch{Sr^2+},
+\ch{Ca^2+} as sulphates \emph{before the analysis begins} --- you would destroy groups I and V.\\[0.4mm]
+\kw{Why not conc.\ \ch{HNO3}?} It is an oxidant: it would oxidise \ch{Fe^2+} to \ch{Fe^3+} and
+\ch{S^2-} to sulphur, changing the very ions you are trying to identify.
+\end{note}
+
+\begin{note}{THE TWO INTERFERENCES YOU MUST EXPLAIN}{cRed}
+\sub{Boil off \ch{H2S} before group III}
+Leftover \ch{H2S} meets \ch{NH4OH}. The alkali converts it to \ch{S^2-}, and group IV sulphides
+precipitate \emph{together with} the group III hydroxides. You would report a group III cation and
+miss a group IV one. Heating expels \ch{H2S} and stops this.
+
+\sub{Oxidise with conc.\ \ch{HNO3} before group III}
+\ch{Fe^2+} is not precipitated by the low \ch{[OH-]} of group III. It must be oxidised to
+\ch{Fe^3+} first, or iron is missed entirely:
+\rx{Fe^2+ ->[HNO3] Fe^3+}
+The same acid also destroys residual \ch{H2S}.
+
+\sub{Why \ch{NH4Cl} before \ch{NH4OH}}
+Common ion effect (Knob 2). Without it, \ch{Zn^2+}, \ch{Mn^2+} and \ch{Mg^2+} would fall as
+hydroxides and groups IV and VI would be empty.
+\end{note}
+
+\end{multicols}
+
+\vspace{0.4mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{navy}HOW TO WRITE IT IN THE EXAM}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}NCERT specimen record, compressed --- observation then inference, never the other way}
+
+\vspace{0.5mm}
+{\fontsize{6.35}{7.35}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.045\linewidth}
+>{\raggedright\arraybackslash}p{0.30\linewidth}
+>{\raggedright\arraybackslash}p{0.26\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}\#} & {\bfseries\color{navy}Experiment} & {\bfseries\color{navy}Observation} & {\bfseries\color{navy}Inference}\\
+\hline
+1 & noted colour of salt & white & \ch{Cu^2+}, \ch{Fe^2+}, \ch{Fe^3+}, \ch{Ni^2+}, \ch{Co^2+}, \ch{Mn^2+} absent\\
+2 & heated 0.1 g salt dry & no gas; residue same colour hot and cold & \ch{CO3^2-}, \ch{NO3-}, \ch{NO2-}, \ch{Br-} may be absent; \ch{Zn^2+} may be absent\\
+3 & flame test & no distinct colour & \ch{Ca^2+}, \ch{Sr^2+}, \ch{Ba^2+}, \ch{Cu^2+} absent\\
+4 & + dil.\ \ch{H2SO4} and warm & no effervescence & \ch{CO3^2-}, \ch{SO3^2-}, \ch{S^2-}, \ch{NO2-}, \ch{CH3COO-} absent\\
+5 & + conc.\ \ch{H2SO4} and heat & no gas & \ch{Cl-}, \ch{Br-}, \ch{I-}, \ch{NO3-}, \ch{C2O4^2-} absent\\
+6 & \ch{BaCl2} + dil.\ HCl in water extract & white ppt, insoluble in conc.\ acids & \ch{SO4^2-} present\\
+7 & + dil.\ HCl to solution & no ppt & group I absent\\
+8 & \ch{H2S} through that solution & no ppt & group II absent\\
+9 & \ch{NH4Cl} + excess \ch{NH4OH} & no ppt & group III absent\\
+10 & \ch{H2S} through the ammoniacal solution & no ppt & group IV absent\\
+11 & \ch{(NH4)2CO3} in \ch{NH4OH} & no ppt & group V absent\\
+12 & \ch{Na2HPO4} + \ch{NH4OH}, scratched & white ppt & \ch{Mg^2+} present\\
+\hline
+\end{tabularx}}
+\par\vspace{0.4mm}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{Write the inference as an elimination, not a guess.} ``Group I absent'' is a valid, markable
+statement --- and it is exactly how the specimen record above earns its marks.}
+\end{plainbox}
+
+\vspace{0.4mm}
+\begin{note}{WHAT THE FILTRATE STILL CONTAINS --- the scheme destroys information}{cBlue}
+Each group reagent removes a tier permanently. That is why the order cannot be shuffled: once the
+sulphides are down, you can never ask that solution about them again. Test \ch{NH4+} on the
+\emph{solid} before you start, because every later reagent carries ammonium.
+
+\vspace{0.3mm}
+{\fontsize{6.45}{7.45}\selectfont
+\setlength{\tabcolsep}{0.7mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}
+>{\raggedright\arraybackslash}p{0.24\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}After} & {\bfseries\color{navy}Filtrate still holds} & {\bfseries\color{navy}The reminder that saves the marks}\\
+\hline
+dil.\ HCl & groups II--VI & \ch{PbCl2} may have redissolved in hot water --- lead can appear twice\\
+\ch{H2S} in acid & groups III--VI & boil off the excess \ch{H2S}, or group IV contaminates group III\\
+\ch{NH4Cl} + \ch{NH4OH} & groups IV--VI & zinc is still dissolved, partly as \ch{[Zn(NH3)4]^2+}\\
+\ch{H2S} in ammonia & groups V--VI & the sulphide tap is now wide open --- everything left falls\\
+\ch{(NH4)2CO3} & group VI only & \ch{Mg^2+} is the definition of ``what is left''\\
+\hline
+\end{tabularx}}
+\par\vspace{0.4mm}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{Read the right-hand column as a checklist.} Every line is a separate exam question, and every
+one of them is a place where a careless candidate loses the group below.}
+\end{note}
+
+\newpage
+
+% ======================================================================
+%  PAGE 6
+% ======================================================================
+\sechead{06}{GROUPS 0--III}{the first three are colour tests; learn the colours and you are done}
+
+\begin{multicols}{2}
+
+\begin{note}{GROUP 0 --- \ch{NH4+}}{cGrey}
+\kw{Test:} warm the \emph{solid salt} with NaOH. Smell ammonia; a glass rod dipped in \ch{HCl} gives
+dense white fumes; Nessler's reagent gives a brown precipitate.
+\rx{(NH4)2SO4 + 2NaOH -> Na2SO4 + 2NH3 + 2H2O}
+\rx{NH3 + HCl -> NH4Cl}
+\rx{2K2HgI4 + NH3 + 3KOH -> HgO.Hg(NH2)I + 7KI + 2H2O}
+{\fontsize{6.5}{7.5}\selectfont
+\kw{Why first?} Because every reagent that follows contains ammonium (\ch{NH4Cl}, \ch{NH4OH},
+\ch{(NH4)2CO3}). Test it on the solid at the start, or you can never tell whether the ammonium came
+from the salt or from your own bottle.}
+\end{note}
+
+\begin{note}{GROUP I --- \ch{Pb^2+} (a one-man group)}{cBlue}
+\ch{PbCl2} is the only sparingly soluble chloride in the syllabus --- that is the entire reason
+group I exists.
+\rx{Pb^2+ + 2Cl- -> PbCl2}
+\kw{It dissolves in hot water} and crystallises as shining needles on cooling. That property is both
+a confirmatory test and the reason lead can leak into group II.\\[0.4mm]
+{\fontsize{6.45}{7.45}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Add} & {\bfseries\color{navy}See}\\
+\hline
+\ch{KI} & \textbf{yellow} \ch{PbI2}; soluble in boiling water, reappears on cooling\\
+\ch{K2CrO4} & \textbf{yellow} \ch{PbCrO4}; soluble in hot NaOH\\
+alcohol + dil.\ \ch{H2SO4} & \textbf{white} \ch{PbSO4}; soluble in ammonium acetate\\
+\hline
+\end{tabularx}}
+\par\vspace{0.3mm}
+\rx{PbCrO4 + 4NaOH -> Na2[Pb(OH)4] + Na2CrO4}
+\rx{PbSO4 + 4CH3COONH4 -> (NH4)2[Pb(CH3COO)4] + (NH4)2SO4}
+\end{note}
+
+\begin{note}{GROUP II --- \ch{Pb^2+}, \ch{Cu^2+}, \ch{As^3+}}{cOrange}
+\ch{H2S} in dil.\ HCl. Colour first:
+\begin{itemize}
+\item \textbf{black} $\to$ \ch{CuS} or \ch{PbS}
+\item \textbf{yellow} $\to$ \ch{As2S3}
+\end{itemize}
+\sub{The IIA / IIB split}
+Boil the precipitate with \kw{yellow ammonium sulphide}:
+\begin{itemize}
+\item \textbf{insoluble} $\to$ IIA (copper group: Cu, Pb)
+\item \textbf{soluble} $\to$ IIB (arsenic group)
+\end{itemize}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{Why it works:} \ch{As2S3} is an \emph{acidic} sulphide --- the sulphur analogue of arsenious
+acid. An acidic sulphide dissolves in a sulphide solution to form a thiosalt. \ch{CuS} and \ch{PbS}
+are not acidic, so they stay. This is acid--base chemistry, not a solubility accident.}
+\rx{As2S3 + 3(NH4)2S2 -> 2(NH4)3AsS4 + S}
+\end{note}
+
+\columnbreak
+
+\begin{note}{GROUP II --- confirming Cu and Pb}{cOrange}
+\sub{Copper --- the deep blue is the giveaway}
+\ch{CuS} black, boiled with conc.\ \ch{HNO3}, gives a blue solution; add excess \ch{NH4OH}:
+\rx{Cu^2+ + 4NH3 -> [Cu(NH3)4]^2+}
+\kw{deep blue}. Acidify with acetic acid, add \ch{K4[Fe(CN)6]}:
+\rx{2CuSO4 + K4[Fe(CN)6] -> Cu2[Fe(CN)6] + 2K2SO4}
+\kw{chocolate-brown} precipitate.\\[0.4mm]
+{\fontsize{6.5}{7.5}\selectfont
+Two different colours for one ion: deep blue in ammonia (complex), chocolate with ferrocyanide.
+Examiners love the pair because students remember only one.}
+
+\sub{Lead --- white sulphate, then the group I tests again}
+Dissolve \ch{PbS} in dil.\ \ch{HNO3}, add alcohol + dil.\ \ch{H2SO4}:
+\rx{Pb(NO3)2 + H2SO4 -> PbSO4 + 2HNO3}
+\kw{white} \ch{PbSO4}. Then repeat the group I confirmations (chromate yellow, iodide yellow).
+\end{note}
+
+\begin{note}{GROUP IIB --- arsenic}{cOrange}
+Yellow \ch{As2S3} dissolves in yellow \ch{(NH4)2S}; acidify with dil.\ HCl:
+\rx{2(NH4)3AsS4 + 6HCl -> As2S5 + 3H2S + 6NH4Cl}
+\kw{yellow} \ch{As2S5}. Heat with conc.\ \ch{HNO3} to arsenic acid, add ammonium molybdate:
+\kw{canary yellow} ammonium arsinomolybdate.\\[0.4mm]
+{\fontsize{6.5}{7.5}\selectfont
+Note the echo: arsenic and phosphate both give a canary-yellow molybdate precipitate. Same reagent,
+same colour --- different element.}
+\end{note}
+
+\begin{note}{GROUP III --- \ch{Fe^3+}, \ch{Al^3+}}{cGreen}
+\ch{NH4OH} + \ch{NH4Cl}. Read the colour of the precipitate first:
+\begin{itemize}
+\item \textbf{brown} $\to$ \ch{Fe(OH)3}
+\item \textbf{white, gelatinous} $\to$ \ch{Al(OH)3}
+\end{itemize}
+\sub{Iron --- two colours, both famous}
+Dissolve in dil.\ \ch{HCl}, split:
+\rx{4FeCl3 + 3K4[Fe(CN)6] -> Fe4[Fe(CN)6]3 + 12KCl}
+\kw{Prussian blue}. And with thiocyanate:
+\rx{Fe^3+ + SCN- -> [Fe(SCN)]^2+}
+\kw{blood red}.\\[0.4mm]
+\sub{Aluminium --- the lake test}
+Dissolve the white precipitate in dil.\ \ch{HCl}, add NaOH: white gelatinous \ch{Al(OH)3},
+\kw{soluble in excess} NaOH:
+\rx{Al(OH)3 + NaOH -> NaAlO2 + 2H2O}
+Add blue litmus, then \ch{NH4OH} dropwise: the gelatinous precipitate \kw{adsorbs the dye}, leaving a
+blue floating mass in a colourless solution --- the \kw{lake}.
+\end{note}
+
+\end{multicols}
+
+\vspace{0.4mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{navy}THE ONE THING THAT MAKES GROUPS 0--III EASY}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}a colour is a hypothesis, not a proof}
+
+\vspace{0.4mm}
+{\fontsize{6.9}{8}\selectfont
+For every ion in these four groups, the first observation is a \kw{colour}, and the colour narrows
+you to one or two candidates. The confirmatory test does not \emph{find} the ion --- it \emph{rules
+out} the other candidate. Read the chapter that way and the equations stop being a list: brown means
+``iron, unless it is manganese''; white gelatinous means ``aluminium, unless it is zinc''. The
+confirmatory reagent is simply the tie-breaker.}
+\end{plainbox}
+
+\vspace{0.4mm}
+\begin{note}{GROUPS 0--III IN ONE GRID --- this entire page, compressed}{cBlue}
+{\fontsize{6.4}{7.4}\selectfont
+\setlength{\tabcolsep}{0.6mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.065\linewidth}
+>{\raggedright\arraybackslash}p{0.135\linewidth}
+>{\raggedright\arraybackslash}p{0.155\linewidth}
+>{\raggedright\arraybackslash}p{0.235\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Ion} & {\bfseries\color{navy}Group reagent} & {\bfseries\color{navy}Falls as} &
+{\bfseries\color{navy}Confirm with} & {\bfseries\color{navy}Positive sign}\\
+\hline
+\ch{NH4+} & NaOH, warm & no precipitate --- a gas & Nessler's reagent; \ch{HCl} rod & brown ppt; dense white fumes\\
+\ch{Pb^2+} & dil.\ HCl & \ch{PbCl2} white & \ch{KI}; \ch{K2CrO4} & yellow \ch{PbI2}; yellow \ch{PbCrO4}\\
+\ch{Cu^2+} & \ch{H2S} + HCl & \ch{CuS} black & excess \ch{NH4OH}; ferrocyanide & deep blue; chocolate brown\\
+\ch{As^3+} & \ch{H2S} + HCl & \ch{As2S3} yellow & yellow \ch{(NH4)2S}, then acidify & yellow \ch{As2S5}\\
+\ch{Fe^3+} & \ch{NH4OH} + \ch{NH4Cl} & \ch{Fe(OH)3} brown & ferrocyanide; thiocyanate & Prussian blue; blood red\\
+\ch{Al^3+} & \ch{NH4OH} + \ch{NH4Cl} & \ch{Al(OH)3} white & lake test & blue lake on the precipitate\\
+\hline
+\end{tabularx}}
+\par\vspace{0.4mm}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{Use it in both directions.} Cover the last two columns and recite them from the precipitate
+colour; then cover the colour and recite it from the ion. A grid you can run backwards is worth ten
+pages of prose.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{note}{WHY SOME PRECIPITATES ARE COLOURED AND SOME ARE WHITE}{cGreen}
+This is not random, and it explains a pattern you would otherwise memorise blindly.
+\begin{itemize}
+\item \kw{Partly filled d shell} $\to$ the ion absorbs some visible wavelengths and reflects the
+rest: \ch{Cu^2+} ($d^9$) black \ch{CuS}, \ch{Fe^3+} ($d^5$) brown \ch{Fe(OH)3}, \ch{Ni^2+} ($d^8$)
+black \ch{NiS}, \ch{Co^2+} ($d^7$) black \ch{CoS}, \ch{Mn^2+} ($d^5$) flesh \ch{MnS}.
+\item \kw{Empty or full d shell} $\to$ nothing to absorb visible light, so the precipitate is white:
+\ch{Mg^2+}, \ch{Ca^2+}, \ch{Sr^2+}, \ch{Ba^2+}, \ch{Al^3+}, \ch{Zn^2+}. That one sentence explains
+why all of group V is white, and why \ch{ZnS} is the only white sulphide in group IV.
+\end{itemize}
+{\fontsize{6.5}{7.5}\selectfont
+\kw{The exception worth knowing:} \ch{As2S3} is yellow although \ch{As^3+} is $d^{10}$. That yellow is
+a \emph{charge-transfer} colour (sulphide $\to$ arsenic), not a d--d colour --- the same reason
+\ch{CdS} is yellow (cadmium yellow) and \ch{HgS} is red (vermilion).}
+\end{note}
+
+\vspace{0.4mm}
+\begin{plainbox}{cTeal}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{cTeal}WHY \ch{Zn^2+} ESCAPES GROUP III --- TWO REASONS, NOT ONE}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}``\ch{Zn(OH)2} is too soluble'' is only half the answer}
+
+\vspace{0.4mm}
+{\fontsize{6.65}{7.7}\selectfont
+\kw{First}, the concentration is wrong for it: \ch{NH4Cl} holds \ch{[OH-]} down near $10^{-5}$ M,
+below what \ch{Zn(OH)2} needs to stay out of solution. \kw{Second}, and more importantly, ammonia
+hides it: in excess \ch{NH4OH}, zinc forms the soluble ammine \ch{[Zn(NH3)4]^2+}, so even the
+\ch{Zn(OH)2} that does appear redissolves.\\[0.2mm]
+In group IV the sulphide concentration is finally high enough that \ch{ZnS} precipitates \emph{even
+though} most of the zinc is tied up in the ammine --- precipitation drains the complex, and the
+equilibrium keeps feeding it. Copper plays the same ammine trick but never escapes group II, because
+\ch{CuS} is insoluble enough to beat the complex. \emph{Solubility wins; complexation only rescues
+the borderline cases.}}
+\end{plainbox}
+
+\newpage
+
+% ======================================================================
+%  PAGE 7
+% ======================================================================
+\sechead{07}{GROUPS IV--VI + DRY TESTS}{colour first, confirm second, flame last}
+
+\begin{multicols}{2}
+
+\begin{note}{GROUP IV --- \ch{Co^2+}, \ch{Ni^2+}, \ch{Mn^2+}, \ch{Zn^2+}}{cPurple}
+\ch{H2S} in \ch{NH4OH}. Three colours, three branches:
+\begin{itemize}
+\item \textbf{white} \ch{ZnS}
+\item \textbf{flesh} \ch{MnS} --- the only flesh colour in the scheme
+\item \textbf{black} \ch{NiS} / \ch{CoS}
+\end{itemize}
+\sub{Zinc}
+Dissolve in dil.\ \ch{HCl}, add NaOH: white \ch{Zn(OH)2}, \kw{soluble in excess}:
+\rx{Zn(OH)2 + 2NaOH -> Na2ZnO2 + 2H2O}
+Or neutralise with \ch{NH4OH} and add ferrocyanide:
+\rx{2ZnCl2 + K4[Fe(CN)6] -> Zn2[Fe(CN)6] + 4KCl}
+\kw{bluish-white}.\\[0.4mm]
+\sub{Manganese}
+NaOH gives white \ch{Mn(OH)2} which \kw{turns brown on standing} (air oxidation to \ch{MnO(OH)2}).
+That slow colour change is the test.\\[0.4mm]
+\sub{Nickel}
+Make alkaline with \ch{NH4OH}, add \kw{dimethylglyoxime}: \kw{bright red} precipitate. The only red
+in group IV.\\[0.4mm]
+\sub{Cobalt}
+Neutralise with \ch{NH4OH}, acidify with acetic acid, add solid \ch{KNO2}: \kw{yellow}
+\ch{K3[Co(NO2)6]}.
+\end{note}
+
+\begin{note}{GROUP V --- the solubility ladder}{cTeal}
+All three carbonates are white, so precipitation identifies \emph{nothing} inside the group. You must
+climb a ladder of decreasing solubility:
+{\fontsize{6.4}{7.4}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}
+>{\raggedright\arraybackslash}p{0.28\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Reagent} & {\bfseries\color{navy}Catches} & {\bfseries\color{navy}Why only that one}\\
+\hline
+\ch{K2CrO4} & Ba: \textbf{yellow} \ch{BaCrO4} & Sr, Ca chromates are soluble\\
+\ch{(NH4)2SO4} & Sr: \textbf{white} \ch{SrSO4} & \ch{CaSO4} is soluble enough to stay\\
+ammonium oxalate & Ca: \textbf{white} \ch{CaC2O4} & by elimination\\
+\hline
+\end{tabularx}}
+\par\vspace{0.3mm}
+{\fontsize{6.6}{7.6}\selectfont
+\kw{Order matters.} Chromate first (Ba only), sulphate second (Sr only, now that Ba is gone), oxalate
+last (Ca). Test in any other order and the earlier reagents mask the later ions.\\[0.4mm]
+{\color{ncgreen}\emph{Say it as an alliteration: \textbf{C}hromate--\textbf{B}arium,
+\textbf{S}ulphate--\textbf{S}trontium, \textbf{O}xalate--\textbf{C}alcium.}}}
+\end{note}
+
+\begin{note}{GROUP VI --- \ch{Mg^2+}}{cRed}
+No group reagent. Magnesium is what is left when everything else has been removed.\\[0.4mm]
+Add \ch{NH4OH}, then \ch{Na2HPO4}, warm and \kw{scratch the tube}:
+\rx{Mg^2+ + Na2HPO4 + NH4OH -> MgNH4PO4 + 2Na+ + H2O}
+\kw{white crystalline} magnesium ammonium phosphate.\\[0.4mm]
+{\fontsize{6.5}{7.5}\selectfont
+\kw{Why doesn't it precipitate earlier?} \ch{Mg(OH)2} and \ch{MgCO3} are too soluble, and \ch{NH4+}
+suppresses \ch{CO3^2-} through \ch{NH4+ + CO3^2- <=> NH3 + HCO3-}. Magnesium is not ``last because it
+is rare'' --- it is last because it is soluble.}
+\end{note}
+
+\end{multicols}
+
+\vspace{0.4mm}
+\begin{plainbox}{cRed}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{cRed}IF THE SALT IS A MIXTURE}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}NCERT's flow chart is for one cation --- here is the adjustment}
+
+\vspace{0.4mm}
+{\fontsize{6.9}{8}\selectfont
+The scheme above assumes one cation per group. With two cations in the \emph{same} group, both
+precipitate together and you must separate them \emph{after} the group reagent, using the colour of
+the precipitate and the confirmatory tests as a splitter. With cations in \emph{different} groups,
+the scheme still works unchanged: each group reagent removes its own tier and the filtrate carries
+on. The one genuine complication is \ch{Pb^2+}, which can appear in both I and II --- always test
+the group I precipitate for lead even if you also find lead in group II.}
+\end{plainbox}
+
+\vspace{0.4mm}
+\begin{note}{BORAX BEAD --- the exact readings, and why the bead changes colour}{cOrange}
+Borax fuses to a glass of \ch{B2O3}; the metal salt dissolves in it and forms a metal metaborate. The
+bead is a \emph{tiny solvent}, and the colour is the metal's absorption inside that glass. In the
+oxidising (non-luminous) flame the metal stays high; in the reducing (luminous) flame it drops to a
+lower oxidation state --- which is exactly why the colour changes.
+
+{\fontsize{6.4}{7.4}\selectfont
+\renewcommand{\arraystretch}{1.16}%
+\setlength{\tabcolsep}{0.6mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}
+>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}
+>{\raggedright\arraybackslash}p{0.16\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Ion} & {\bfseries\color{navy}Oxidising, hot} & {\bfseries\color{navy}Oxidising, cold} &
+{\bfseries\color{navy}Reducing, hot} & {\bfseries\color{navy}Reducing, cold}\\
+\hline
+\ch{Cu^2+} & green & blue & colourless & red, opaque (metal)\\
+\ch{Ni^2+} & violet & reddish brown & grey & grey\\
+\ch{Mn^2+} & light violet & light violet & colourless & colourless\\
+\ch{Fe^3+} & yellowish brown & yellow & green & green\\
+\ch{Co^2+} & blue & blue & blue & blue\\
+\hline
+\end{tabularx}}
+\par\vspace{0.4mm}
+{\fontsize{6.55}{7.55}\selectfont
+\kw{The one to remember:} copper's bead is \emph{green hot, blue cold} in the oxidising flame and
+loses its colour completely in the reducing flame, because \ch{Cu^2+} is reduced to \ch{Cu+} and then
+to metal. Cobalt's bead refuses to change --- \ch{Co^2+} is already the stable state inside glass.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{note}{CHARCOAL CAVITY AND COBALT NITRATE --- the reducing flame as a reagent}{cPurple}
+The cavity is a miniature blast furnace. \ch{Na2CO3} converts the salt to a carbonate, the heat
+gives the oxide, and the carbon of the block reduces whatever it can:
+\rx{MCO3 -> MO + CO2}
+\rx{MO + C -> M + CO}
+{\fontsize{6.4}{7.4}\selectfont
+\renewcommand{\arraystretch}{1.16}%
+\setlength{\tabcolsep}{0.7mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}X@{}}
+\hline
+{\bfseries\color{navy}Residue in the cavity} & {\bfseries\color{navy}Ion}\\
+\hline
+yellow hot, grey metal cold & \ch{Pb^2+} --- the oxide is reduced all the way to lead\\
+white, with a \textbf{garlic} smell & \ch{As^3+} --- arsenic escapes as \ch{As2O3} vapour\\
+brown & \ch{Cd^2+}\\
+yellow hot, white cold & \ch{Zn^2+} --- \ch{ZnO} is yellow when hot and white when cold\\
+\hline
+\end{tabularx}}
+\par\vspace{1.0mm}
+{\fontsize{6.55}{7.55}\selectfont
+A white residue cannot separate \ch{Zn}, \ch{Al} and \ch{Mg}. So you paint it with \kw{cobalt nitrate}
+and heat it again: \ch{CoO} fuses with the oxide to give a coloured mixed oxide --- \ch{CoO.ZnO}
+\textbf{green} (Rinmann's green), \ch{CoO.MgO} \textbf{pink}, \ch{CoO.Al2O3} \textbf{blue}
+(Thenard's blue).}
+\end{note}
+
+\vspace{0.4mm}
+\begin{note}{BEFORE YOU DISSOLVE ANYTHING --- two free tests}{cGreen}
+\sub{Dry heating (Table 7.7)}
+A colour change on heating is worth recording even though it is not conclusive:
+\kw{blue $\to$ white} is \ch{Cu^2+} losing its water of crystallisation; \kw{green $\to$ dirty white}
+is \ch{Fe^2+} oxidising; \kw{white $\to$ yellow} is \ch{Zn^2+}; \kw{pink $\to$ blue} is \ch{Co^2+}.
+\sub{Flame test --- the technique is the test}
+Platinum loop, cleaned in conc.\ \ch{HCl} until it colours the flame not at all; a paste of salt with
+conc.\ \ch{HCl}; the \emph{oxidising} flame; look first with the naked eye, then through \kw{blue
+glass}, which absorbs the sodium yellow that contaminates every flame.
+
+\par\vspace{0.9mm}
+{\fontsize{6.5}{7.5}\selectfont
+\setlength{\tabcolsep}{2mm}%
+\begin{tabular}{@{}lll@{}}
+\hline
+{\bfseries\color{navy}Naked eye} & {\bfseries\color{navy}Through blue glass} & {\bfseries\color{navy}Ion}\\
+\hline
+green with blue centre & same & \ch{Cu^2+}\\
+crimson & purple & \ch{Sr^2+}\\
+apple green & bluish green & \ch{Ba^2+}\\
+brick red & green & \ch{Ca^2+}\\
+\hline
+\end{tabular}}
+\par\vspace{1.0mm}
+{\fontsize{6.55}{7.55}\selectfont
+\kw{Why it works:} the \emph{chloride} is volatile, so it carries the metal into the flame where the
+heat excites its electrons. That is why you make a chloride paste --- a sulphate would never
+vaporise, and you would see nothing.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.2}{8.3}\selectfont\bfseries\color{navy}THE DRY TESTS ARE A FILTER, NOT A PROOF}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}the manual itself says ``may not be taken as conclusive evidence''}
+
+\vspace{0.4mm}
+{\fontsize{6.7}{7.8}\selectfont
+Flame, bead and cavity only narrow the cation --- none of them proves it. Use them to decide what to
+look for, then go and prove it wet. The specimen record does exactly that: for a white salt it skips
+the borax bead altogether, because a white salt has no partly filled d shell to colour the bead, and
+it goes straight to the group scheme.\\[0.3mm]
+\kw{So read this page as a set of hints.} If the flame is apple green, you still have to precipitate
+and confirm barium; the flame only told you where to spend your confirmatory test.}
+\end{plainbox}
+
+\newpage
+
+% ======================================================================
+%  PAGE 8
+% ======================================================================
+\sechead{08}{MEMORY ENGINE}{one colour table, five mnemonics, six traps}
+
+{\fontsize{7.2}{8.4}\selectfont\bfseries\color{navy}COLOUR $\to$ ION --- the only table you must know cold}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}if you can read a colour, you can name an ion}
+
+{\fontsize{6.25}{7.25}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\dimexpr\linewidth\relax}{@{}>{\raggedright\arraybackslash}p{0.165\linewidth}
+>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.165\linewidth}
+>{\raggedright\arraybackslash}X@{}}
+\hline
+{\bfseries\color{navy}Colour} & {\bfseries\color{navy}Means} & {\bfseries\color{navy}Colour} & {\bfseries\color{navy}Means}\\
+\hline
+blue salt / solution & \ch{Cu^2+} & \textbf{black} ppt & \ch{CuS}, \ch{PbS}, \ch{NiS}, \ch{CoS}\\
+green salt & \ch{Fe^2+}, \ch{Ni^2+} & \textbf{flesh} ppt & \ch{MnS} --- the only one\\
+yellow / brown salt & \ch{Fe^3+} & \textbf{yellow} ppt & \ch{PbI2}, \ch{PbCrO4}, \ch{BaCrO4}, \ch{AgI}, \ch{As2S3}\\
+pink salt & \ch{Co^2+}, \ch{Mn^2+} (pale) & \textbf{white} ppt & \ch{PbCl2}, \ch{BaSO4}, \ch{SrSO4}, \ch{CaC2O4}, \ch{Al(OH)3}, \ch{Zn(OH)2}\\
+deep blue solution & \ch{[Cu(NH3)4]^2+} & \textbf{brown} ppt & \ch{Fe(OH)3}, Nessler, \ch{MnO(OH)2}\\
+blood red solution & \ch{[Fe(SCN)]^2+} & \textbf{Prussian} blue & \ch{Fe4[Fe(CN)6]3}\\
+purple / violet & \ch{Na4[Fe(CN)5NOS]} & \textbf{chocolate} & \ch{Cu2[Fe(CN)6]}\\
+canary yellow & ammonium phosphomolybdate & \textbf{bright red} ppt & Ni--DMG\\
+\hline
+\end{tabularx}}
+
+\vspace{1.0mm}
+\begin{multicols}{2}
+
+\begin{note}{FIVE MNEMONICS THAT ACTUALLY STICK}{cGreen}
+\sub{1. The reagent ladder}
+\kw{H}ot \kw{H}ot \kw{N}oodles \kw{H}ave \kw{C}hilli \kw{M}ayo\\
+= \textbf{H}Cl, \textbf{H}\(_2\)S (acid), \textbf{N}H\(_4\)OH, \textbf{H}\(_2\)S (base),
+\textbf{C}O\(_3^{2-}\), \textbf{M}g.
+
+\sub{2. The group V ladder}
+\textbf{C}hromate--\textbf{B}arium, \textbf{S}ulphate--\textbf{S}trontium,
+\textbf{O}xalate--\textbf{C}alcium.\\ Three alliterations; say them aloud three times.
+
+\sub{3. Flame colours}
+\kw{Ba} = \textbf{a}pple, \kw{Sr} = \textbf{s}trawberry, \kw{Ca} = \textbf{b}rick,
+\kw{Cu} = \textbf{c}opper patina.\\ Ba/Sr/Ca share a letter with their colour --- free.
+
+\sub{4. Group IV colours}
+\kw{W}hite \kw{F}lesh \kw{B}lack = \kw{W}hy \kw{F}ind \kw{B}etter?\\
+Zn white, Mn flesh, Ni/Co black.
+
+\sub{5. The one-man groups}
+Group I is lead alone (\ch{PbCl2}); group VI is magnesium alone (the survivor).
+\end{note}
+
+\begin{note}{SIX TRAPS THAT COST MARKS}{cRed}
+\sub{1. \ch{SO2} vs \ch{CO2}}
+Both turn lime water milky. Smell + dichromate paper decides.
+
+\sub{2. Lead is in two groups}
+\ch{PbCl2} is soluble in hot water. If it stays dissolved, lead appears in group II instead of I.
+
+\sub{3. \ch{ZnS} is group IV, not II}
+Students put zinc with the transition metals. Its $K_{sp}$ is too large for acidic \ch{H2S}; it
+needs the alkaline tap.
+
+\sub{4. \ch{NH4+} must be tested first}
+Every later reagent contains ammonium. Test the solid before you contaminate it.
+
+\sub{5. \ch{Al(OH)3} and \ch{Zn(OH)2} are both white and both amphoteric}
+Lake test for Al; ferrocyanide (bluish-white) for Zn.
+
+\sub{6. The brown ring needs cold and no shaking}
+The ring lives at the junction, where the acid is dilute enough for \ch{Fe^2+} to survive.
+\end{note}
+
+\end{multicols}
+
+\vspace{0.8mm}
+\begin{note}{SELF-CHECK --- answer out loud before reading the bold}{cBlue}
+{\fontsize{6.8}{7.9}\selectfont
+\begin{enumerate}
+\item Why is \ch{NH4Cl} added before \ch{NH4OH}? \quad
+\kw{Common ion suppresses \ch{OH-}, so only \ch{Fe(OH)3} and \ch{Al(OH)3} precipitate; Zn, Mn, Mg stay for later groups.}
+\item Why \ch{H2S} in acid for group II but in alkali for group IV? \quad
+\kw{\ch{[S^2-]} is set by \ch{[H+]}; acid gives $\sim10^{-19}$ M, alkali $\sim10^{-3}$ M.}
+\item Why does \ch{AgCl} dissolve in \ch{NH3} but \ch{AgI} does not? \quad
+\kw{\ch{AgI}'s $K_{sp}$ is too small; \ch{NH3} cannot pull \ch{[Ag+]} low enough.}
+\item Why Ba, then Sr, then Ca? \quad
+\kw{Chromate catches only Ba, sulphate only Sr, oxalate only Ca --- a solubility ladder.}
+\item Why can't \ch{CO3^2-} be tested in the sodium carbonate extract? \quad
+\kw{The extract is sodium carbonate; you would always get a positive.}
+\item Which anion smells fruity, and with what? \quad
+\kw{Acetate; ethanol + conc.\ \ch{H2SO4} gives ethyl acetate.}
+\end{enumerate}}
+\end{note}
+
+\vspace{0.6mm}
+\begin{note}{JEE-STYLE CHECK}{cPurple}
+{\fontsize{6.8}{7.9}\selectfont
+\begin{enumerate}
+\item A white salt gives a white precipitate with dil.\ HCl that dissolves in hot water; the hot
+solution gives a yellow precipitate with KI. The cation is \kw{\ch{Pb^2+}}.
+\item A black sulphide precipitate is insoluble in yellow ammonium sulphide. It belongs to
+\kw{group IIA (Cu, Pb)}.
+\item Which ion gives a canary-yellow precipitate with ammonium molybdate and conc.\ \ch{HNO3}?
+\kw{\ch{PO4^3-}} (and \ch{AsO4^3-}, by the same reaction).
+\item A salt gives a brown ring at the junction of two layers. The anion is \kw{\ch{NO3-}}.
+\item Which cation is \emph{not} precipitated in group III? \kw{\ch{Zn^2+}} --- its hydroxide is too
+soluble at the \ch{[OH-]} set by \ch{NH4Cl}.
+\end{enumerate}}
+\end{note}
+
+\vspace{0.6mm}
+\begin{plainbox}{cGrey}
+{\fontsize{7.3}{8.4}\selectfont\bfseries\color{navy}DEFINITION IN ONE LINE}\\[0.3mm]
+{\fontsize{7.2}{8.5}\selectfont
+\kw{Systematic qualitative analysis} is the identification of the cation and anion of a salt by
+precipitating them group by group, where each group reagent is chosen to set the concentration of one
+precipitating ion (\ch{S^2-}, \ch{OH-}, \ch{CO3^2-}) so that only ions with a sufficiently small
+$K_{sp}$ cross the solubility threshold.}
+\end{plainbox}
+
+\vspace{0.5mm}
+{\fontsize{6.2}{7.2}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\rowcolors{2}{gray!8}{white}
+\begin{tabularx}{\dimexpr\linewidth\relax}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}
+>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.20\linewidth}
+>{\raggedright\arraybackslash}X@{}}
+\hline
+{\bfseries\color{navy}Species} & {\bfseries\color{navy}One-line role} & {\bfseries\color{navy}Species} & {\bfseries\color{navy}One-line role}\\
+\hline
+dil.\ HCl & group I reagent; \ch{Cl-} source & \ch{NH4Cl} & common ion that lowers \ch{[OH-]} for group III\\
+\ch{H2S} & group II (acid) and IV (alkali) reagent & \ch{NH4OH} & sets \ch{[OH-]}; also a complexing ligand\\
+\ch{(NH4)2CO3} & group V reagent; \ch{CO3^2-} source & yellow \ch{(NH4)2S} & splits IIA (insoluble) from IIB (soluble)\\
+\ch{Na2CO3} extract & puts an insoluble salt's anion into solution & aqua regia & 3:1 \ch{HCl}:\ch{HNO3}; last-resort solvent\\
+\ch{K4[Fe(CN)6]} & ferrocyanide: Prussian blue (Fe), chocolate (Cu), bluish-white (Zn) & \ch{KSCN} & blood red with \ch{Fe^3+}\\
+DMG & bright red with \ch{Ni^2+} & Nessler's reagent & brown with \ch{NH3}\\
+\ch{Na2[Fe(CN)5NO]} & purple with \ch{S^2-} & \ch{K2Cr2O7} + conc.\ \ch{H2SO4} & chromyl chloride test for \ch{Cl-}\\
+\hline
+\end{tabularx}}
+
+\vspace{0.6mm}
+\begin{note}{THE 20-SECOND RECONSTRUCTION --- redraw the scheme from memory}{cGreen}
+Do not memorise the flow chart as a picture. Memorise the \emph{rule that generates it}: each step
+adds one reagent that lowers the concentration of the precipitating ion, so each step catches a
+slightly more soluble tier.
+\begin{enumerate}[leftmargin=5.2mm,labelsep=1.2mm,itemsep=0.3mm,topsep=0.4mm]
+\item Draw six boxes down the page and write the reagent in each: \ch{HCl}, \ch{H2S}/acid,
+\ch{NH4OH}/\ch{NH4Cl}, \ch{H2S}/base, \ch{(NH4)2CO3}, nothing.
+\item Write the one thing each box catches: chloride, acid-insoluble sulphide, very insoluble
+hydroxide, moderately insoluble sulphide, carbonate, magnesium.
+\item Check yourself against the forcing rules: II before III (pH), I before II (sparingly soluble
+chloride), V after IV (carbonate would catch group IV), VI is whatever survives.
+\end{enumerate}
+{\fontsize{6.55}{7.55}\selectfont
+If you can do this on a blank sheet in twenty seconds, you never need to revise the flow chart again
+--- you can rebuild it in the exam hall.}
+\end{note}
+
+\vspace{0.4mm}
+\begin{plainbox}{cRed}
+{\fontsize{7.3}{8.4}\selectfont\bfseries\color{cRed}IF YOU REMEMBER ONLY FIVE THINGS}\hfill
+{\fontsize{6.1}{7}\selectfont\color{muted}the minimum viable chapter}
+
+\vspace{0.7mm}
+{\fontsize{6.9}{8}\selectfont
+\noindent\begin{minipage}[t]{0.487\linewidth}
+\textbf{1.} A group reagent is a \emph{tap} that sets one ion's concentration; $Q>K_{sp}$ decides who
+falls.\\[1.2mm]
+\textbf{2.} \ch{H2S} in acid catches the very insoluble sulphides; in alkali it catches the merely
+insoluble ones. Same gas, different tap.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.487\linewidth}
+\textbf{3.} \ch{NH4Cl} exists to keep \ch{[OH-]} low --- without it, group III swallows IV and VI.\\[1.2mm]
+\textbf{4.} Colour first, confirmation second: every group is a short colour test plus one
+tie-breaker.\\[1.2mm]
+\textbf{5.} Lead is the only ion that can appear in two groups, because \ch{PbCl2} dissolves in hot
+water.
+\end{minipage}}
+\end{plainbox}
+
+\end{document}
