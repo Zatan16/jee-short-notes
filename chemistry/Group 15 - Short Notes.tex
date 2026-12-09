@@ -462,23 +462,42 @@ Oxide & \ch{N2O5} strongly acidic & \ch{P4O10} strongly acidic\\
 \end{note}
 
 
-\begin{note}{HYDRIDE BOND ANGLES: WHY THEY COLLAPSE}{cOrange}
+\begin{note}{HYDRIDE TRENDS: b.p., STABILITY, ANGLE}{cOrange}
 \begin{center}
-\begin{tikzpicture}[x=7.0mm,y=1.1mm,baseline=(current bounding box.center)]
-\draw[ax] (-0.3,0)--(3.4,0);
-\draw[tl,ptA] (0,10)--(1,6.27)--(2,4.63)--(3,3);
-\foreach \x/\y in {0/10,1/6.27,2/4.63,3/3} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
-\foreach \x/\l in {0/N,1/P,2/As,3/Sb} \node[font=\tiny,text=ink] at (\x,-1.4) {\l};
-\node[font=\tiny,text=ptB,above=0.4mm] at (0,10) {107.8};
-\node[font=\tiny,text=muted] at (1.5,-3.6) {H--E--H angle / $^\circ$};
+\begin{tikzpicture}[x=5.6mm,y=0.95mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (1,3)--(2,4.6)--(3,8.4)--(4,10);
+\foreach \x/\y in {1/3,2/4.6,3/8.4,4/10} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (0,6.8) circle[x radius=0.45mm,y radius=0.45mm];
+\draw[tl,ptB] (0,6.8)--(1,3);
+\node[font=\tiny,text=ptB,above=0.2mm] at (0,7.0) {238.5};
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-1.9) {\l};
+\node[font=\tiny,text=muted] at (2,-4.4) {b.p./K};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=5.6mm,y=0.95mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(4.5,0);
+\draw[tl,ptA] (0,3)--(1,4.7)--(2,6.1)--(3,7.9)--(4,10);
+\foreach \x/\y in {0/3,1/4.7,2/6.1,3/7.9,4/10} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb,4/Bi} \node[font=\tiny,text=ink] at (\x,-1.9) {\l};
+\node[font=\tiny,text=muted] at (2,-4.4) {$\Delta_fH$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=5.6mm,y=0.95mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(3.4,0);
+\draw[tl,ptA] (1,6.3)--(2,4.7)--(3,3);
+\foreach \x/\y in {1/6.3,2/4.7,3/3} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (0,10) circle[x radius=0.45mm,y radius=0.45mm];
+\draw[tl,ptB] (0,10)--(1,6.3);
+\node[font=\tiny,text=ptB,above=0.2mm] at (0,10.3) {107.8};
+\foreach \x/\l in {0/N,1/P,2/As,3/Sb} \node[font=\tiny,text=ink] at (\x,-1.9) {\l};
+\node[font=\tiny,text=muted] at (1.5,-4.4) {HEH/$^\circ$};
 \end{tikzpicture}
 \end{center}
-\vspace{-1.0mm}
+\vspace{-1.6mm}
 \begin{itemize}
-\item \ch{NH3}: \val{107.8$^\circ$} --- close to tetrahedral \val{109.5$^\circ$} ($sp^3$, one lone pair).
-\item \ch{PH3}, \ch{AsH3}, \ch{SbH3}: \val{93.6}, \val{91.8}, \val{91.3}$^\circ$ --- almost \val{90$^\circ$}.
-\item Why: heavy E uses mostly \kw{p orbitals} for E--H bonds (little $s$ mixing) $\Rightarrow$ pure p angles.
-\item Same reason: basicity and stability fall; \ch{PH3} is only feebly basic.
+\item \ch{NH3} alone is \kw{H-bonded}: b.p.\ \val{238.5 K}, far above \ch{PH3} (\val{185.5 K}) though lighter.
+\item Stability falls N $\to$ Bi ($\Delta_fH$ $-46.1 \to 278$ kJ\,mol$^{-1}$): \ch{BiH3} reduces best.
+\item Angles \val{107.8$^\circ$} $\to$ \val{93.6}, \val{91.8}, \val{91.3}$^\circ$: pure \kw{p} bonds, so basicity falls too.
+\item The heavy hydrides rise with mass: \ch{PH3} \val{185.5} $<$ \ch{AsH3} \val{210.6} $<$ \ch{SbH3} \val{254.6} $<$ \ch{BiH3} \val{290 K}.
 \end{itemize}
 \end{note}
 

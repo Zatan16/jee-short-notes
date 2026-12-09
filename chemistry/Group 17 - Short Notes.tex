@@ -490,7 +490,36 @@ Stability: \ch{I} $>$ \ch{Cl} $>$ \ch{Br}. The higher oxides are generally more 
 \item \kw{Acid strength:} HF $<$ HCl $<$ HBr $<$ HI, because the H--X bond is easier to break down the group.
 \end{itemize}
 These four trends are \kw{not} all in the same direction: HF is the most polar, highest-boiling, most stable, but the \emph{weakest} acid.
-\end{note}
+
+\vspace{0.7mm}
+\begin{center}
+\begin{tikzpicture}[x=6.0mm,y=0.95mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(3.5,0);
+\draw[tl,ptA] (1,3)--(2,4.8)--(3,6.9);
+\foreach \x/\y in {1/3,2/4.8,3/6.9} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (0,10) circle[x radius=0.45mm,y radius=0.45mm];
+\draw[tl,ptB] (0,10)--(1,3);
+\node[font=\tiny,text=ptB,above=0.2mm] at (0,10.3) {293};
+\foreach \x/\l in {0/F,1/Cl,2/Br,3/I} \node[font=\tiny,text=ink] at (\x,-1.9) {\l};
+\node[font=\tiny,text=muted] at (1.5,-4.4) {b.p./K};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=0.95mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(3.5,0);
+\draw[tl,ptA] (0,10)--(1,6.2)--(2,4.8)--(3,3);
+\foreach \x/\y in {0/10,1/6.2,2/4.8,3/3} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\foreach \x/\l in {0/F,1/Cl,2/Br,3/I} \node[font=\tiny,text=ink] at (\x,-1.9) {\l};
+\node[font=\tiny,text=muted] at (1.5,-4.4) {H--X bond};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.0mm,y=0.95mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(3.5,0);
+\draw[tl,ptA] (0,3)--(1,6.2)--(2,8.1)--(3,10);
+\foreach \x/\y in {0/3,1/6.2,2/8.1,3/10} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\foreach \x/\l in {0/F,1/Cl,2/Br,3/I} \node[font=\tiny,text=ink] at (\x,-1.9) {\l};
+\node[font=\tiny,text=muted] at (1.5,-4.4) {acid strength};
+\end{tikzpicture}
+\end{center}
+\vspace{-1.6mm}
+{\fontsize{6.3}{7.3}\selectfont \ch{HF} is the outlier on all three: H-bonding lifts b.p.\ (\val{293 K}), the strongest H--X bond makes it the most stable, and the same bond makes it the \kw{weakest} acid.\par}\end{note}
 
 \end{multicols}
 
