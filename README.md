@@ -26,7 +26,7 @@ Build in the source folder, then keep the PDF in `pdfs/<subject>/`;
 | Group 16 — The Oxygen Family | `chemistry/Group 16 - Short Notes.tex` | `pdfs/chemistry/Group 16 - Short Notes.pdf` | 6 |
 | Group 17 — The Halogens | `chemistry/Group 17 - Short Notes.tex` | `pdfs/chemistry/Group 17 - Short Notes.pdf` | 6 |
 | Group 18 — The Noble Gases | `chemistry/Group 18 - Short Notes.tex` | `pdfs/chemistry/Group 18 - Short Notes.pdf` | 4 |
-| d-Block — The Transition Elements | `chemistry/d-Block - Short Notes.tex` | `pdfs/chemistry/d-Block - Short Notes.pdf` | 7 |
+| d-Block — The Transition Elements | `chemistry/d-Block - Short Notes.tex` | `pdfs/chemistry/d-Block - Short Notes.pdf` | 8 |
 | f-Block — Lanthanoids & Actinoids | `chemistry/f-Block - Short Notes.tex` | `pdfs/chemistry/f-Block - Short Notes.pdf` | 4 |
 
 Each chemistry chapter: concept pages → "structures you must be able to draw"

@@ -367,6 +367,24 @@ The promotion energy is repaid by forming more bonds to small, highly electroneg
 \fml{\ch{Cl2 + 2X^- -> 2Cl^- + X2}\quad(\text{X = Br, I})}
 \fml{\ch{Br2 + 2I^- -> 2Br^- + I2}}
 \end{itemize}
+
+\sub{$E^\circ$(X$_2$/X$^-$): why the order is fixed}
+{\fontsize{6.5}{7.6}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=9.0mm,y=1.05mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(3.5,0);
+\draw[dashed,gray!80,line width=0.35pt] (-0.4,2.1)--(3.6,2.1);
+\node[font=\tiny,text=muted,above right] at (2.55,2.1) {$E^\circ=0$};
+\draw[tl,ptA] (0,10)--(1,5.46)--(2,4.65)--(3,3);
+\foreach \x/\y in {0/10,1/5.46,2/4.65,3/3} \fill[ptA] (\x,\y) circle[x radius=0.55mm,y radius=0.55mm];
+\fill[ptB] (0,10) circle[x radius=0.55mm,y radius=0.55mm];
+\foreach \x/\l in {0/F,1/Cl,2/Br,3/I} \node[font=\tiny,text=ink] at (\x,-1.9) {\l};
+\node[font=\tiny,text=ptB,below=0.4mm] at (0,10) {+2.87};
+\node[font=\tiny,text=muted] at (1.5,-3.6) {$E^\circ$(X$_2$/X$^-$) / V};
+\node[font=\tiny,text=muted] at (1.5,-5.2) {all positive; falls down};
+\end{tikzpicture}
+\end{center}}
+\noteunit{F$_2$ +2.87, Cl$_2$ +1.36, Br$_2$ +1.09, I$_2$ +0.54 V. Every value is above zero, so each halogen can displace every heavier halide; the fall down the group is the fall in oxidising power.}
 \end{note}
 
 % ======================================================================
