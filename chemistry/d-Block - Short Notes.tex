@@ -1,0 +1,1373 @@
+% ======================================================================
+%  d-BLOCK - THE TRANSITION ELEMENTS   |   JEE Main short notes from NCERT
+%  Source of truth: NCERT Chemistry Class XII, Part 1, Unit 8 (2020-21)
+%  Compile:  lualatex "d-Block - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+
+\usepackage[a4paper,left=9mm,right=9mm,top=13mm,bottom=9mm,headsep=2.5mm,footskip=4mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Scale=0.90]
+\setsansfont{Noto Sans}[Scale=0.90]
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{multicol}
+\usepackage{array,tabularx,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\definecolor{ink}{HTML}{1C1C1C}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{navy}{HTML}{12304A}
+\definecolor{cGreen}{HTML}{2E7D4F}
+\definecolor{cBlue}{HTML}{1F5FA8}
+\definecolor{cOrange}{HTML}{C2410C}
+\definecolor{cPurple}{HTML}{6D28A8}
+\definecolor{cTeal}{HTML}{0F766E}
+\definecolor{cRed}{HTML}{B3261E}
+\definecolor{cGrey}{HTML}{4B5563}
+\definecolor{ncgreen}{HTML}{256B45}
+\definecolor{valblue}{HTML}{0B4A8F}
+\definecolor{ptA}{HTML}{1F5FA8}
+\definecolor{ptB}{HTML}{B3261E}
+\definecolor{rxncol}{HTML}{8A3B12}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55mm}
+\RaggedRight
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlist[itemize]{leftmargin=2.6mm,itemsep=0.35mm,topsep=0.5mm,parsep=0mm,partopsep=0mm,label=\textcolor{muted}{\scriptsize$\blacktriangleright$}}
+\setlist[enumerate]{leftmargin=3.2mm,itemsep=0.3mm,topsep=0.4mm,parsep=0mm,partopsep=0mm}
+
+\newcommand{\ch}[1]{\ensuremath{\ce{#1}}}
+\newcommand{\rx}[1]{\par\vspace{0.15mm}\noindent{\color{rxncol}\ch{#1}}\par}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\val}[1]{{\bfseries\color{valblue}#1}}
+\newcommand{\fml}[1]{\par\vspace{0.45mm}\noindent{\color{valblue}\ensuremath{\displaystyle #1}}\par\vspace{0.35mm}}
+\newcommand{\nq}[1]{{\itshape\color{ncgreen}#1}}
+\newcommand{\noteunit}[1]{{\fontsize{6.2}{7}\selectfont\color{muted}#1}}
+\newcommand{\sub}[1]{\par\vspace{0.7mm}{\fontsize{7.3}{8.6}\selectfont\bfseries\color{ink}#1}\par}
+\newcommand{\cmark}{\textcolor{cGreen}{$\checkmark$}}
+\newcommand{\sechead}[3]{%
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0.7mm,boxrule=0pt,
+  left=2.2mm,right=2.2mm,top=0.7mm,bottom=0.8mm,before skip=0mm,after skip=1.8mm]
+{\color{white}\bfseries\fontsize{8.4}{9.6}\selectfont #1\enspace\textperiodcentered\enspace #2}\hfill
+{\color{white!70}\fontsize{6.3}{7}\selectfont #3}
+\end{tcolorbox}}
+
+\newtcolorbox{note}[2]{enhanced,
+  colback=white,colframe=#2,boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.7mm,right=1.4mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont\raggedright,
+  title={#1},fonttitle=\bfseries\fontsize{7.7}{9}\selectfont,
+  colbacktitle=#2,coltitle=white,
+  toptitle=0.45mm,bottomtitle=0.6mm,titlerule=0pt}
+
+\newtcolorbox{plainbox}[1]{enhanced,
+  colback=#1!4,colframe=#1,boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,
+  left=1.8mm,right=1.6mm,top=1.2mm,bottom=1.2mm,
+  before skip=1.6mm,after skip=0mm,
+  fontupper=\fontsize{7.05}{8.6}\selectfont\raggedright}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{7}{8}\selectfont\bfseries\color{navy}d-BLOCK \textperiodcentered\ THE TRANSITION ELEMENTS}
+\fancyhead[R]{\fontsize{7}{8}\selectfont\color{muted}JEE Main revision \textperiodcentered\ NCERT Class XII, Unit 8}
+\fancyfoot[C]{\fontsize{6.6}{7}\selectfont\color{muted}\thepage\ / \pageref{LastPage}}
+
+\tikzset{
+  ax/.style={draw=gray!55,line width=0.25pt},
+  tl/.style={line width=0.9pt,line cap=round,line join=round},
+}
+
+
+\begin{document}
+
+% ======================================================================
+%  TITLE
+% ======================================================================
+\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=0mm,boxrule=0pt,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm]
+{\color{white}\fontsize{20}{22}\selectfont\bfseries d-Block}\hspace{2.5mm}%
+{\color{white!85}\fontsize{12}{14}\selectfont The Transition Elements}\hfill
+{\color{white!75}\fontsize{6.6}{8}\selectfont\bfseries SHORT NOTES \textperiodcentered\ JEE MAIN\\[0.3mm]
+NCERT Unit 8 \S8.1--8.4 \textperiodcentered\ everything here is examinable}
+\end{tcolorbox}
+\vspace{-0.4mm}
+{\fontsize{6.6}{7.6}\selectfont\color{muted}\textbf{Sc}--\textbf{Zn} (3d) \textperiodcentered\ \textbf{Y}--\textbf{Cd} (4d) \textperiodcentered\ \textbf{La}, \textbf{Hf}--\textbf{Hg} (5d) \textperiodcentered\ \textbf{Ac}, \textbf{Rf}--\textbf{Cn} (6d)\quad$\vert$\quad
+general valence \ch{(n-1)d^{1-10}ns^{1-2}}\quad$\vert$\quad
+\textit{graphs show shape only --- never to scale; numbers are in the tables}}
+
+\vspace{1.2mm}
+
+% ======================================================================
+%  d-BLOCK FRAME
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{navy}THE d-BLOCK, IN ONE BOX}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}group frame \textperiodcentered\ JEE “general introduction”}
+
+\vspace{0.5mm}
+{\fontsize{6.85}{8.1}\selectfont
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Groups 3--12: the large middle block between s and p. Four rows: \kw{3d} (Sc--Zn), \kw{4d} (Y--Cd), \kw{5d} (La, Hf--Hg), \kw{6d} (Ac, Rf--Cn).
+&
+\textcolor{cGrey}{$\blacktriangleright$} General config \ch{(n-1)d^{1-10}ns^{1-2}}. The \ch{(n-1)d} and \ch{ns} levels are close in energy, so half-filled and filled d shells win: Cr \ch{3d^5 4s^1}, Cu \ch{3d^{10}4s^1}.\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Transition element} = partly filled d orbitals in the atom \emph{or} in a common oxidation state. Zn, Cd, Hg, Cn are \ch{d^{10}} always $\Rightarrow$ \kw{not} transition.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Partly filled d orbitals give the whole chapter: \kw{variable oxidation states}, \kw{coloured ions}, \kw{complexes}, \kw{paramagnetism}, \kw{catalysis}, \kw{interstitial compounds} and \kw{alloys}.\\
+\end{tabularx}}
+\end{plainbox}
+
+% ======================================================================
+%  TREND STRIP
+% ======================================================================
+\begin{plainbox}{cBlue}
+{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}TRENDS ACROSS THE 3d SERIES}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}points labelled with the element; the red dot is the fact to quote}
+
+\vspace{0.6mm}
+\begin{center}
+\begin{tikzpicture}[x=6.1mm,y=1.28mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(9.5,0);
+\draw[tl,ptA] (0,7.88)--(1,8.61)--(2,10)--(3,9.98)--(4,6.18)--(5,7.94)--(6,7.61)--(7,7.38)--(8,6.82)--(9,3);
+\foreach \x/\y in {0/7.88,1/8.61,2/10,3/9.98,4/6.18,5/7.94,6/7.61,7/7.38,8/6.82,9/3} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
+\fill[ptB] (4,6.18) circle[x radius=0.5mm,y radius=0.5mm];
+\node[font=\tiny,text=ptB,above=0.4mm] at (4,6.18) {1246};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (4.5,-4.5) {m.p.};
+\node[font=\tiny,text=muted] at (4.5,-5.9) {max near $d^5$; Mn low};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.1mm,y=1.28mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(9.5,0);
+\draw[tl,ptA] (0,6.66)--(1,9.45)--(2,10)--(3,8.01)--(4,5.68)--(5,8.32)--(6,8.48)--(7,8.57)--(8,6.92)--(9,3);
+\foreach \x/\y in {0/6.66,1/9.45,2/10,3/8.01,4/5.68,5/8.32,6/8.48,7/8.57,8/6.92,9/3} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
+\fill[ptB] (4,5.68) circle[x radius=0.5mm,y radius=0.5mm];
+\node[font=\tiny,text=ptB,above=0.4mm] at (4,5.68) {281};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (4.5,-4.5) {$\Delta_aH$};
+\node[font=\tiny,text=muted] at (4.5,-5.9) {max at V; Mn dip};
+\end{tikzpicture}
+
+\vspace{1.0mm}
+\begin{tikzpicture}[x=6.1mm,y=1.28mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(9.5,0);
+\draw[tl,ptA] (0,10)--(1,7.41)--(2,5.05)--(3,3.82)--(4,5.44)--(5,3.21)--(6,3)--(7,3)--(8,3.61)--(9,5.44);
+\foreach \x/\y in {0/10,1/7.41,2/5.05,3/3.82,4/5.44,5/3.21,6/3,7/3,8/3.61,9/5.44} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
+\fill[ptB] (7,3) circle[x radius=0.5mm,y radius=0.5mm];
+\node[font=\tiny,text=ptB,above=0.4mm] at (7,3) {125};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (4.5,-4.5) {atomic radius};
+\node[font=\tiny,text=muted] at (4.5,-5.9) {small fall; Ni minimum};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.1mm,y=1.28mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.4,0)--(9.5,0);
+\draw[tl,ptA] (1,3)--(2,5.19)--(3,6.39)--(4,5.19)--(5,8.13)--(6,8.72)--(7,8.85)--(8,10)--(9,4.52);
+\foreach \x/\y in {1/3,2/5.19,3/6.39,4/5.19,5/8.13,6/8.72,7/8.85,8/10,9/4.52} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
+\fill[ptB] (8,10) circle[x radius=0.5mm,y radius=0.5mm];
+\node[font=\tiny,text=ptB,below=0.4mm] at (8,10) {+0.34};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
+\node[font=\tiny,text=muted] at (4.5,-4.5) {$E^\circ$(M$^{2+}$/M)};
+\node[font=\tiny,text=muted] at (4.5,-5.9) {Cu positive; Zn low};
+\end{tikzpicture}
+\end{center}
+{\fontsize{6.0}{6.8}\selectfont\color{muted}Only nine points are plotted for $E^\circ$: NCERT gives no value for Sc. The $E^\circ$ axis runs from most negative (Ti) to positive (Cu); a higher point means a weaker reducing agent.}
+\end{plainbox}
+
+\vspace{0.6mm}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{ELECTRONIC CONFIGURATION}{cBlue}
+\begin{itemize}
+\item General: \ch{(n-1)d^{1-10}ns^{1-2}}. The \ch{(n-1)d} orbitals lie just above \ch{ns} in energy.
+\item 3d row: Sc \ch{3d^1 4s^2}, Ti \ch{3d^2 4s^2}, V \ch{3d^3 4s^2}, Cr \ch{3d^5 4s^1}, Mn \ch{3d^5 4s^2}, Fe \ch{3d^6 4s^2}, Co \ch{3d^7 4s^2}, Ni \ch{3d^8 4s^2}, Cu \ch{3d^{10}4s^1}, Zn \ch{3d^{10}4s^2}.
+\item \kw{Exceptions:} Cr and Cu prefer \ch{d^5} and \ch{d^{10}}. In the heavier rows: Nb \ch{4d^4 5s^1}, Mo \ch{4d^5 5s^1}, Ru \ch{4d^7 5s^1}, Rh \ch{4d^8 5s^1}, Pd \ch{4d^{10}5s^0}, Ag \ch{4d^{10}5s^1}; Pt \ch{5d^9 6s^1}, Au \ch{5d^{10}6s^1}.
+\item When a transition metal ionises, \kw{ns electrons leave first}; the remaining ion is \ch{d^n}.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{WHAT IS A TRANSITION ELEMENT?}{cPurple}
+\begin{itemize}
+\item A \kw{transition element} has partly filled d orbitals in its \kw{ground-state atom} or in a \kw{common oxidation state}.
+\item Sc (\ch{3d^1}) is a transition element; Zn (\ch{3d^{10}4s^2}, Zn$^{2+}$ \ch{3d^{10}}) is \kw{not}.
+\item Ag is \ch{4d^{10}5s^1} in the atom, but Ag$^{2+}$ is \ch{4d^9} $\Rightarrow$ it \kw{is} a transition element.
+\item Group 12 (Zn, Cd, Hg, Cn) is \ch{d^{10}} throughout $\Rightarrow$ \kw{not} transition elements, though they sit in the d-block.
+\item The d orbitals stick out to the periphery, so they interact strongly with ligands and neighbours: this is why transition metals are coloured, magnetic, catalytic and form complexes.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{USES YOU CAN QUOTE}{cGreen}
+{\fontsize{6.7}{7.8}\selectfont NCERT \S8.7 applications}
+\begin{itemize}
+\item Iron and steels: construction; alloyed with Cr, Mn, Ni (stainless steel).
+\item TiO$_2$ white pigment; MnO$_2$ in dry cells; Zn/Ni--Cd batteries.
+\item Coinage metals: Cu, Ag, Au.
+\item Catalysts: V$_2$O$_5$ (Contact, \ch{SO2 -> SO3}); Fe (Haber); Ni (hydrogenation of fats); TiCl$_4$ + Al(CH$_3$)$_3$ (Ziegler polythene); PdCl$_2$ (Wacker, ethyne $\to$ ethanal).
+\item AgBr: light-sensitive photography.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{PHYSICAL PROPERTIES}{cGreen}
+\begin{itemize}
+\item Nearly all are typical metals: high tensile strength, ductile, malleable, conducting, lustrous.
+\item Lattices: hcp (Sc, Ti, Co), bcc (V, Cr, Fe), ccp (Ni, Cu); Mn is complex; Zn, Cd, Hg are exceptions. Many show more than one structure.
+\item Hard, low volatility, high m.p./b.p. The m.p. rises to a maximum near \ch{d^5} (V/Cr), with \kw{Mn anomalously low}, then falls to Zn.
+\item High \kw{enthalpy of atomisation} $\Delta_aH$: the \ch{(n-1)d} electrons join the \ch{ns} electrons in metallic bonding. Maximum near the middle of the series (one unpaired electron per d orbital is ideal); Mn is low.
+\item 4d and 5d metals have higher $\Delta_aH$ than 3d $\Rightarrow$ stronger metal--metal bonding, more common in heavy transition compounds.
+\item Density rises from Ti (4.1) to Cu (8.9) as radius falls and mass rises.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ATOMIC \& IONIC RADII}{cOrange}
+\begin{itemize}
+\item Radii of the same charge fall across a series: nuclear charge rises by 1 each step and the extra d electron shields poorly.
+\item The fall is \kw{small}: the added electron goes into an inner \ch{(n-1)d} orbital, so the outer \ch{ns} electron feels only a modest extra pull.
+\item \kw{3d $<$ 4d}; but \kw{4d $\approx$ 5d} because the 4f shell fills just before the 5d row (lanthanoid contraction). Classic pair: Zr \val{160 pm}, Hf \val{159 pm}.
+\item Consequence: Zr and Hf occur together and are very difficult to separate; the 5d metals closely resemble the 4d metals.
+\item Ionic radii: M$^{3+}$ $<$ M$^{2+}$ $<$ M for the same element; higher charge pulls the electrons in.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{THE HEAVIER SERIES}{cTeal}
+\begin{itemize}
+\item 4d: Y--Cd; 5d: La, then Hf--Hg; 6d: Ac, then Rf--Cn. The 5d and 6d rows follow the lanthanoid and actinoid contractions.
+\item Heavier rows have larger $\Delta_aH$, higher m.p. and a greater tendency to show \kw{high oxidation states}.
+\item 4d and 5d metals are almost identical in size (Zr/Hf), so their chemistry is very similar.
+\item 6d elements are synthetic and radioactive, made atom-by-atom; only trends are examinable.
+\item Pt-group metals (Ru, Rh, Pd, Os, Ir, Pt) are inert and strongly catalytic; Ag and Au are the coinage metals.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+\begin{plainbox}{cGrey}
+{\fontsize{7.4}{8.4}\selectfont\bfseries\color{navy}FOUR IDEAS THAT EXPLAIN THE WHOLE d-BLOCK}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}every later page is one of these four}
+\vspace{0.5mm}
+
+{\fontsize{6.65}{7.7}\selectfont
+\begin{tabularx}{\linewidth}{@{}X X X X@{}}
+\textcolor{cBlue}{$\blacktriangleright$} \kw{Protruding d orbitals} interact with ligands and neighbours.
+&
+\textcolor{cBlue}{$\blacktriangleright$} \kw{Variable OS}: max $=$ group number up to Mn, then falls; states differ by 1.
+&
+\textcolor{cBlue}{$\blacktriangleright$} \kw{Complexes}: small, highly charged ions with vacant d orbitals; ligands split the d levels.
+&
+\textcolor{cBlue}{$\blacktriangleright$} \kw{Metallic bonding}: d electrons join the sea $\Rightarrow$ hard, high m.p., alloys, catalysis.\\
+\end{tabularx}}
+\end{plainbox}
+
+\newpage
+
+% ======================================================================
+%  PAGE 2 : DATA TABLE + IE + E°
+% ======================================================================
+\sechead{02}{3d DATA, IE, E$^\circ$ \& OXIDATION STATES}{configuration \textperiodcentered\ atomisation \textperiodcentered\ ionisation \textperiodcentered\ radii \textperiodcentered\ electrode potentials \textperiodcentered\ density \textperiodcentered\ variable OS}
+
+{\fontsize{5.95}{7.0}\selectfont
+\setlength{\tabcolsep}{0.28mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.135\linewidth}*{10}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries & \cellcolor{navy}\color{white}\bfseries Sc & \cellcolor{navy}\color{white}\bfseries Ti & \cellcolor{navy}\color{white}\bfseries V & \cellcolor{navy}\color{white}\bfseries Cr & \cellcolor{navy}\color{white}\bfseries Mn & \cellcolor{navy}\color{white}\bfseries Fe & \cellcolor{navy}\color{white}\bfseries Co & \cellcolor{navy}\color{white}\bfseries Ni & \cellcolor{navy}\color{white}\bfseries Cu & \cellcolor{navy}\color{white}\bfseries Zn\\
+\rowcolor{gray!9}\textbf{Z} & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30\\
+\textbf{M} & \ch{3d^1 4s^2} & \ch{3d^2 4s^2} & \ch{3d^3 4s^2} & \ch{3d^5 4s^1} & \ch{3d^5 4s^2} & \ch{3d^6 4s^2} & \ch{3d^7 4s^2} & \ch{3d^8 4s^2} & \ch{3d^{10}4s^1} & \ch{3d^{10}4s^2}\\
+\rowcolor{gray!9}\textbf{M$^{2+}$} & \ch{3d^1} & \ch{3d^2} & \ch{3d^3} & \ch{3d^4} & \ch{3d^5} & \ch{3d^6} & \ch{3d^7} & \ch{3d^8} & \ch{3d^9} & \ch{3d^{10}}\\
+\textbf{$\Delta_aH$} & 326 & 473 & 515 & 397 & 281 & 416 & 425 & 430 & 339 & 126\\
+\rowcolor{gray!9}\textbf{IE$_1$} & 631 & 656 & 650 & 653 & 717 & 762 & 758 & 736 & 745 & 906\\
+\textbf{IE$_2$} & 1235 & 1309 & 1414 & 1592 & 1509 & 1561 & 1644 & 1752 & 1958 & 1734\\
+\rowcolor{gray!9}\textbf{IE$_3$} & 2393 & 2657 & 2833 & 2990 & 3260 & 2962 & 3243 & 3402 & 3556 & 3837\\
+\textbf{r(M)} & 164 & 147 & 135 & 129 & 137 & 126 & 125 & 125 & 128 & 137\\
+\rowcolor{gray!9}\textbf{r(M$^{2+}$)} & -- & -- & 79 & 82 & 82 & 77 & 74 & 70 & 73 & 75\\
+\textbf{r(M$^{3+}$)} & 73 & 67 & 64 & 62 & 65 & 65 & 61 & 60 & -- & --\\
+\rowcolor{gray!9}\textbf{$E^\circ$(M$^{2+}$/M)} & -- & $-1.63$ & $-1.18$ & $-0.90$ & $-1.18$ & $-0.44$ & $-0.28$ & $-0.25$ & $+0.34$ & $-0.76$\\
+\textbf{$E^\circ$(M$^{3+}$/M$^{2+}$)} & -- & $-0.37$ & $-0.26$ & $-0.41$ & $+1.57$ & $+0.77$ & $+1.97$ & -- & -- & --\\
+\rowcolor{gray!9}\textbf{density} & 3.43 & 4.1 & 6.07 & 7.19 & 7.21 & 7.8 & 8.7 & 8.9 & 8.9 & 7.1\\
+\end{tabularx}}
+\noteunit{NCERT Table 8.2. $\Delta_aH$, IE in kJ mol$^{-1}$; radii in pm; density in g cm$^{-3}$; $E^\circ$ in V. ``--'' = not given. Mn$^{2+}$ \ch{d^5}, Fe$^{3+}$ \ch{d^5}, Cu$^+$ \ch{d^{10}}, Zn$^{2+}$ \ch{d^{10}} are the configurations behind the breaks.}
+
+\vspace{0.8mm}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{IONISATION ENTHALPY: WHY THE TREND IS FLAT}{cBlue}
+\begin{itemize}
+\item IE$_1$ rises only gently Sc $\to$ Zn: each extra proton is partly shielded by the extra \ch{3d} electron (d electrons shield better than outer s electrons shield each other).
+\item The rise is \kw{not} smooth. \kw{Breaks at \ch{d^5}:} Mn$^{2+}$ and Fe$^{3+}$ are extra stable, so Mn has a high IE$_2$ and Fe a low IE$_3$ (relative to neighbours).
+\item Exchange energy: parallel spins in degenerate orbitals stabilise the \ch{d^5} arrangement; removing an electron from \ch{d^5} costs more.
+\item IE$_3$ is very high for Mn (\ch{d^5}), Ni, Cu and Zn; that is why Ni, Cu, Zn do not readily go beyond +2.
+\item Successive IEs rise far less steeply than in the p-block: the added electron is inner d, not outer p.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{STANDARD ELECTRODE POTENTIALS}{cOrange}
+\begin{itemize}
+\item $E^\circ$(M$^{2+}$/M) becomes \kw{less negative} Sc $\to$ Cu: the metals become less reducing as IE$_1$ + IE$_2$ rises.
+\item \kw{Cu is positive} ($+0.34$ V): Cu \emph{cannot} displace H$_2$ from dilute acids. Only oxidising acids (HNO$_3$, hot conc. H$_2$SO$_4$) attack it. The high $\Delta_aH$ + IE$_1$ + IE$_2$ is not repaid by hydration enthalpy.
+\item \kw{Mn, Ni, Zn are more negative than the trend:} Mn$^{2+}$ (\ch{d^5}) and Zn$^{2+}$ (\ch{d^{10}}) are stable; Ni$^{2+}$ has the most negative hydration enthalpy.
+\item $E^\circ$(M$^{3+}$/M$^{2+}$): \kw{Mn$^{3+}$ and Co$^{3+}$ are the strongest oxidants}; Mn$^{3+}$ wants \ch{d^5}, Co$^{3+}$ wants \ch{d^6}. \kw{Ti$^{2+}$, V$^{2+}$, Cr$^{2+}$ are strong reductants}.
+\item Cr$^{2+}$ is reducing because \ch{d^4 -> d^3} gives a half-filled $t_{2g}$ set; Mn$^{3+}$ is oxidising because \ch{d^4 -> d^5} gives \ch{d^5}.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{WORKED EXAMPLES FROM NCERT}{cPurple}
+{\fontsize{6.8}{8.0}\selectfont
+\textbf{1. Why is Sc a transition element but Zn is not?}\\
+Sc has \ch{3d^1} in its ground state; Zn is \ch{3d^{10}4s^2} and Zn$^{2+}$ is \ch{3d^{10}}, so no partly filled d orbital.\\[1.0mm]
+\textbf{2. Why is the enthalpy of atomisation of Zn lowest?}\\
+Zn has \ch{3d^{10}4s^2}: all d electrons are paired, so there are no unpaired d electrons for strong metallic bonding. $\Delta_aH = 126$ kJ mol$^{-1}$.\\[1.0mm]
+\textbf{3. Why is Cr$^{2+}$ reducing but Mn$^{3+}$ oxidising?}\\
+Cr$^{2+}$ (\ch{d^4}) loses an electron to give Cr$^{3+}$ (\ch{d^3}, half-filled $t_{2g}$). Mn$^{3+}$ (\ch{d^4}) gains an electron to give Mn$^{2+}$ (\ch{d^5}, half-filled).\\[1.0mm]
+\textbf{4. Magnetic moment of M$^{2+}$ with $Z=25$:}\\
+Mn$^{2+}$ is \ch{3d^5}, $n=5$, $\mu=\sqrt{5(5+2)}=$ \val{5.92 BM}.\\[1.0mm]
+\textbf{5. Why is Cu$^+$ unstable in water?}\\
+Cu$^+$ (\ch{d^{10}}) disproportionates: \ch{2Cu^+ -> Cu^2+ + Cu}. Cu$^{2+}$ has a much more negative hydration enthalpy, which outweighs the second IE of Cu.
+}
+\end{note}
+
+% ======================================================================
+\begin{note}{TRAPS IN THE NUMBERS}{cRed}
+\begin{itemize}
+\item \ch{d^5} is not automatically \emph{the} most stable: Mn$^{2+}$ is stable, but Mn$^{3+}$ is a strong oxidant; Fe$^{3+}$ is stable, but Fe$^{2+}$ is easily oxidised.
+\item Cu$^+$ is \ch{d^{10}} but \kw{unstable in water}; Cu$^{2+}$ is \ch{d^9} and stable. Do not use ``\ch{d^{10}} = stable'' blindly.
+\item $E^\circ$ becomes less negative across the series, but Mn, Ni and Zn sit \emph{below} the trend line (more negative).
+\item Sc has no $E^\circ$(M$^{2+}$/M) in NCERT; do not invent one.
+\item 4d radii are larger than 3d; 5d radii are almost equal to 4d (lanthanoid contraction), not larger.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  TABLE 8.3 : OXIDATION STATES
+% ======================================================================
+{\fontsize{6.4}{7.5}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cPurple},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.1mm,bottom=1.2mm,before skip=0mm]
+{\fontsize{7.6}{8.8}\selectfont\bfseries\color{cPurple}TABLE 8.3 \textperiodcentered\ OXIDATION STATES OF THE 3d SERIES}\hfill
+{\fontsize{6.2}{7}\selectfont\color{muted}NCERT table; the most common states are in \textbf{bold}}
+
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.065\linewidth}*{10}{>{\centering\arraybackslash}X}@{}}
+\rowcolor{cPurple}\color{white}\bfseries OS & \color{white}\bfseries Sc & \color{white}\bfseries Ti & \color{white}\bfseries V & \color{white}\bfseries Cr & \color{white}\bfseries Mn & \color{white}\bfseries Fe & \color{white}\bfseries Co & \color{white}\bfseries Ni & \color{white}\bfseries Cu & \color{white}\bfseries Zn\\
++1 & & & & & & & & & +1 & \\
+\rowcolor{gray!8}+2 & & +2 & +2 & +2 & \textbf{+2} & \textbf{+2} & \textbf{+2} & \textbf{+2} & \textbf{+2} & \textbf{+2}\\
++3 & \textbf{+3} & +3 & +3 & \textbf{+3} & +3 & \textbf{+3} & \textbf{+3} & +3 & & \\
+\rowcolor{gray!8}+4 & & \textbf{+4} & +4 & +4 & \textbf{+4} & +4 & +4 & +4 & & \\
++5 & & & \textbf{+5} & +5 & +5 & & & & & \\
+\rowcolor{gray!8}+6 & & & & \textbf{+6} & +6 & +6 & & & & \\
++7 & & & & & \textbf{+7} & & & & & \\
+\end{tabularx}
+\end{tcolorbox}}
+
+\vspace{1.0mm}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{WHY SO MANY OXIDATION STATES?}{cPurple}
+\begin{itemize}
+\item The \ch{(n-1)d} and \ch{ns} orbitals are close in energy, so both sets of electrons can be lost or shared.
+\item The number of states is greatest \kw{near the middle}: Mn shows \val{+2} to \val{+7}.
+\item At the ends the range collapses: Sc is almost only +3, Zn only +2.
+\item Too few d electrons (Sc, Ti) or too many (Cu, Zn) prevent a large range.
+\item Successive states differ by \kw{one} (V: +2, +3, +4, +5), unlike the p-block where they differ by 2.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{MAXIMUM OS \& THE GROUP TREND}{cOrange}
+\begin{itemize}
+\item Up to Mn, the maximum OS equals the \kw{group number}: TiO$_2$, VO$_2^+$, CrO$_4^{2-}$, MnO$_4^-$.
+\item After Mn it falls abruptly: Fe(III), Co(III), Ni(II), Cu(II), Zn(II). No stable oxide above Fe$_2$O$_3$.
+\item Down a group, \kw{high OS becomes more stable}: Mo(VI) and W(VI) are stable, while Cr(VI) in \ch{Cr2O7^{2-}} is a strong oxidant.
+\item Low OS needs \kw{$\pi$-acceptor} ligands: Ni(CO)$_4$ (Ni 0), Fe(CO)$_5$ (Fe 0).
+\item Trap: ``maximum OS = group number'' holds only up to group 7 in the 3d row.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{HALIDES: WHICH OS SURVIVES?}{cTeal}
+\begin{itemize}
+\item Highest halides: TiX$_4$, VF$_5$, CrF$_6$. Mn(VII) is not a simple halide; it appears as \ch{MnO3F}.
+\item \kw{Fluorine stabilises high OS} (VF$_5$, CrF$_6$, CoF$_3$); the other halides hydrolyse, e.g. to VOX$_3$.
+\item Beyond Mn, only FeX$_3$ and CoF$_3$ are stable trihalides; Ni, Cu, Zn stop at +2 (Cu also +1).
+\item \ch{CuI2} does not exist: \ch{2Cu^{2+} + 4I^- -> Cu2I2 + I2}.
+\item Cu$^+$ disproportionates (\ch{2Cu^+ -> Cu^{2+} + Cu}); Cu$^{2+}$(aq) wins because its hydration enthalpy is far more negative.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{OXIDES: THE SAME PARABOLA}{cOrange}
+\begin{itemize}
+\item Maximum OS in oxides follows the group: Sc$_2$O$_3$ $\to$ TiO$_2$ $\to$ V$_2$O$_5$ $\to$ CrO$_3$ $\to$ Mn$_2$O$_7$.
+\item After Mn, no oxide above Fe$_2$O$_3$ is stable; ferrates(VI) form only in alkali and decompose.
+\item As OS rises, oxides become \kw{less ionic and more acidic}: Mn$_2$O$_7$/HMnO$_4$, CrO$_3$/H$_2$Cr$_2$O$_7$, amphoteric V$_2$O$_5$.
+\item Oxocations: TiO$^{2+}$ (Ti IV), VO$^{2+}$ (V IV), VO$_2^+$ (V V).
+\item Mn$_2$O$_7$ is a green covalent oil; V, Cr and Mn form tetrahedral [MO$_4$]$^{n-}$ ions.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 3 : HALIDES, OXIDES, AQUEOUS CHEMISTRY
+% ======================================================================
+\sechead{03}{HALIDES, OXIDES \& AQUEOUS CHEMISTRY}{F vs Cl \textperiodcentered\ highest oxides \textperiodcentered\ acids \textperiodcentered\ redox couples \textperiodcentered\ disproportionation}
+
+% ======================================================================
+%  TABLE 8.5 : HALIDES
+% ======================================================================
+{\fontsize{6.1}{7.1}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=1.0mm,bottom=1.1mm,before skip=0mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}TABLE 8.5 \textperiodcentered\ HALIDES BY OXIDATION STATE}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}NCERT, condensed \textperiodcentered\ X = F $\to$ I unless stated}
+
+\vspace{0.6mm}
+\setlength{\tabcolsep}{0.3mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.055\linewidth}*{9}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries OS & \cellcolor{navy}\color{white}\bfseries Ti & \cellcolor{navy}\color{white}\bfseries V & \cellcolor{navy}\color{white}\bfseries Cr & \cellcolor{navy}\color{white}\bfseries Mn & \cellcolor{navy}\color{white}\bfseries Fe & \cellcolor{navy}\color{white}\bfseries Co & \cellcolor{navy}\color{white}\bfseries Ni & \cellcolor{navy}\color{white}\bfseries Cu & \cellcolor{navy}\color{white}\bfseries Zn\\
+\rowcolor{gray!8}+6 & & & $\mathrm{CrF_6}$ & & & & & & \\
++5 & & $\mathrm{VF_5}$ & $\mathrm{CrF_5}$ & & & & & & \\
+\rowcolor{gray!8}+4 & $\mathrm{TiX_4}$ & $\mathrm{VX_4}$ & $\mathrm{CrX_4}$ & $\mathrm{MnF_4}$ & & & & & \\
++3 & $\mathrm{TiX_3}$ & $\mathrm{VX_3}$ & $\mathrm{CrX_3}$ & $\mathrm{MnF_3}$ & $\mathrm{FeX_3}$ & $\mathrm{CoF_3}$ & & & \\
+\rowcolor{gray!8}+2 & $\mathrm{TiX_2}$ & $\mathrm{VX_2}$ & $\mathrm{CrX_2}$ & $\mathrm{MnX_2}$ & $\mathrm{FeX_2}$ & $\mathrm{CoX_2}$ & $\mathrm{NiX_2}$ & $\mathrm{CuX_2}$ & $\mathrm{ZnX_2}$\\
++1 & & & & & & & & $\mathrm{CuX}$ & \\
+\end{tabularx}
+\vspace{0.3mm}
+\noteunit{Exceptions to ``X = F $\to$ I'': TiX$_2$ = Cl, Br, I; FeX$_3$ = F, Cl, Br; CuX$_2$ = F, Cl; CuX = Cl, Br, I. Sc forms only ScX$_3$; Mn(VII) is \ch{MnO3F}, not a simple halide.}
+\end{tcolorbox}}
+
+\vspace{1.0mm}
+
+% ======================================================================
+%  TABLE 8.6 : OXIDES
+% ======================================================================
+{\fontsize{5.95}{7.0}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.5mm,right=1.3mm,top=1.0mm,bottom=1.1mm,before skip=0mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}TABLE 8.6 \textperiodcentered\ OXIDES BY OXIDATION STATE}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}the highest oxide tracks the group number up to Mn}
+
+\vspace{0.6mm}
+\setlength{\tabcolsep}{0.22mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.05\linewidth}*{10}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries OS & \cellcolor{navy}\color{white}\bfseries Sc & \cellcolor{navy}\color{white}\bfseries Ti & \cellcolor{navy}\color{white}\bfseries V & \cellcolor{navy}\color{white}\bfseries Cr & \cellcolor{navy}\color{white}\bfseries Mn & \cellcolor{navy}\color{white}\bfseries Fe & \cellcolor{navy}\color{white}\bfseries Co & \cellcolor{navy}\color{white}\bfseries Ni & \cellcolor{navy}\color{white}\bfseries Cu & \cellcolor{navy}\color{white}\bfseries Zn\\
+\rowcolor{gray!8}+7 & & & & & $\mathrm{Mn_2O_7}$ & & & & & \\
++6 & & & & $\mathrm{CrO_3}$ & & & & & & \\
+\rowcolor{gray!8}+5 & & & $\mathrm{V_2O_5}$ & & & & & & & \\
++4 & & $\mathrm{TiO_2}$ & $\mathrm{V_2O_4}$ & $\mathrm{CrO_2}$ & $\mathrm{MnO_2}$ & & & & & \\
+\rowcolor{gray!8}+3 & $\mathrm{Sc_2O_3}$ & $\mathrm{Ti_2O_3}$ & $\mathrm{V_2O_3}$ & $\mathrm{Cr_2O_3}$ & $\mathrm{Mn_2O_3}$ & $\mathrm{Fe_2O_3}$ & & & & \\
+mixed & & & & & $\mathrm{Mn_3O_4}$ & $\mathrm{Fe_3O_4}$ & $\mathrm{Co_3O_4}$ & & & \\
+\rowcolor{gray!8}+2 & & $\mathrm{TiO}$ & $\mathrm{VO}$ & $\mathrm{CrO}$ & $\mathrm{MnO}$ & $\mathrm{FeO}$ & $\mathrm{CoO}$ & $\mathrm{NiO}$ & $\mathrm{CuO}$ & $\mathrm{ZnO}$\\
++1 & & & & & & & & & $\mathrm{Cu_2O}$ & \\
+\end{tabularx}
+\vspace{0.3mm}
+\noteunit{``mixed'' = two oxidation states in one oxide (Mn$_3$O$_4$ = Mn$^{II}$Mn$^{III}_2$O$_4$, Fe$_3$O$_4$ = Fe$^{II}$Fe$^{III}_2$O$_4$, Co$_3$O$_4$ = Co$^{II}$Co$^{III}_2$O$_4$).}
+\end{tcolorbox}}
+
+\vspace{1.0mm}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{METALS IN ACIDS}{cBlue}
+\begin{itemize}
+\item Every 3d metal except \kw{Cu} is oxidised by \val{1 M H$^+$} (thermodynamically); the rate may be slow.
+\item \kw{Ti and V are passive} to dilute non-oxidising acids at room temperature (protective oxide film).
+\item \kw{Cu} has $E^\circ =$ \val{+0.34 V}: it cannot displace H$_2$; only oxidising acids attack it.
+\fml{\ce{3Cu + 8HNO3 -> 3Cu(NO3)2 + 2NO + 4H2O}}
+\fml{\ce{Cu + 2H2SO4 -> CuSO4 + SO2 + 2H2O}}
+\item Mn and Zn are the most negative ($-1.18$, $-0.76$ V); Ni is unusually negative because of its very high hydration enthalpy.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{AQUEOUS ION STABILITY}{cRed}
+\begin{itemize}
+\item \kw{Mn$^{3+}$} ($E^\circ$ = +1.57 V) and \kw{Co$^{3+}$} (+1.97 V) are the strongest oxidants in water; Co$^{3+}$ oxidises water.
+\item \kw{Ti$^{2+}$, V$^{2+}$, Cr$^{2+}$} are strong reductants and liberate H$_2$:
+\fml{\ce{2Cr^{2+} + 2H^+ -> 2Cr^{3+} + H2}}
+\item Cr$^{2+}$ is reducing because $d^4$ $\rightarrow$ $d^3$ gives the half-filled $t_{2g}^3$ set; Mn$^{3+}$ is oxidising because $d^4$ $\rightarrow$ $d^5$.
+\item Stable ions: Cr$^{3+}$ ($d^3$), Mn$^{2+}$ ($d^5$), Zn$^{2+}$ ($d^{10}$). Fe$^{3+}$ ($d^5$) is more stable than Fe$^{2+}$ ($d^6$).
+\item Cu$^+$ is unstable in water: it disproportionates to Cu$^{2+}$ + Cu.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{DISPROPORTIONATION}{cOrange}
+\begin{itemize}
+\item \kw{Cu$^+$:} \ch{2Cu^+ -> Cu^{2+} + Cu}; Cu$^{2+}$(aq) is favoured by a much more negative hydration enthalpy.
+\item \kw{Manganate(VI)} in acid: \ch{3MnO4^{2-} + 4H^+ -> 2MnO4^- + MnO2 + 2H2O}; Mn(VI) $\to$ Mn(VII) + Mn(IV).
+\item Mn$^{3+}$ in acid also disproportionates to Mn$^{2+}$ + MnO$_2$; Mn$^{2+}$ ($d^5$) is the stable sink.
+\item Rule: an intermediate OS is unstable when the neighbouring states are \kw{$d^0$, $d^5$ or $d^{10}$} stabilised.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{STRUCTURE \& BONDING}{cTeal}
+\begin{itemize}
+\item V(V), Cr(VI), Mn(V/VI/VII) form \kw{tetrahedral} [MO$_4$]$^{n-}$ ions: VO$_4^{3-}$, CrO$_4^{2-}$, MnO$_4^-$.
+\item Mn$_2$O$_7$ = two tetrahedra sharing a corner (Mn--O--Mn bridge); covalent, green oil, explosive with organic matter.
+\item Oxocations keep the metal short of its highest oxide: TiO$^{2+}$, VO$^{2+}$ (V IV), VO$_2^+$ (V V).
+\item \kw{F$^-$ and O$^{2-}$ stabilise high OS} by lattice enthalpy (CoF$_3$) or multiple bonding (MnO$_4^-$, CrO$_3$); Cl$^-$, Br$^-$, I$^-$ cannot.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  WORKED OS + TRAPS (full width)
+% ======================================================================
+{\fontsize{6.35}{7.45}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cPurple},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.0mm,bottom=1.1mm,before skip=1.6mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cPurple}WORKED: READ THE OXIDATION STATE OFF THE FORMULA}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}sum of OS = charge; O = $-2$, H = $+1$, F = $-1$}
+
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\centering\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\centering\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\centering\arraybackslash}p{0.07\linewidth}X@{}}
+\ch{K2Cr2O7} & Cr \val{+6} & \ch{K2MnO4} & Mn \val{+6} & \ch{VOSO4} & V \val{+4} & \ch{VO2^+} $\Rightarrow$ V \val{+5}\\
+\ch{KMnO4} & Mn \val{+7} & \ch{MnO4^{2-}} & Mn \val{+6} & \ch{TiO2} & Ti \val{+4} & \ch{Cu2O} $\Rightarrow$ Cu \val{+1}\\
+\ch{Fe3O4} & Fe \val{+8/3} & \ch{Mn3O4} & Mn \val{+8/3} & \ch{CrO3} & Cr \val{+6} & \ch{CrO4^{2-}} $\Rightarrow$ Cr \val{+6}\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+{\fontsize{6.45}{7.55}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cOrange},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.0mm,bottom=1.1mm,before skip=1.4mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cOrange}TRAPS IN THIS PAGE}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}the examiner's favourite wrong answers}
+\vspace{0.5mm}
+\begin{itemize}
+\item \ch{CuI2} does not exist; Cu$^{2+}$ oxidises I$^-$ to I$_2$ and becomes Cu$^+$.
+\item CrO$_4^{2-} \rightleftharpoons$ Cr$_2$O$_7^{2-}$ on acidification is \kw{not} redox: Cr stays +6.
+\item ``Maximum OS = group number'' fails after Mn; Fe, Co, Ni, Cu, Zn never reach it.
+\item Mn$_2$O$_7$ is a \kw{covalent green oil}, not an ionic basic oxide; MnO is the basic one.
+\item Zn, Cd, Hg, Cn are \kw{not} transition elements: $d^{10}$ in the atom and in all common ions.
+\item Sc is only +3; Zn is only +2. Do not invent Sc(II) or Zn(III).
+\end{itemize}
+\end{tcolorbox}}
+
+% ======================================================================
+%  COMPLEXES TEASER (full width)
+% ======================================================================
+{\fontsize{6.7}{7.9}\selectfont
+\begin{tcolorbox}[enhanced,colback=cBlue!4,colframe={cBlue},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.0mm,bottom=1.1mm,before skip=1.6mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cBlue}COMPLEXES: THE OTHER d-BLOCK SUPERPOWER}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}small, highly charged ions + vacant d orbitals}
+
+\vspace{0.5mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} A \kw{complex} = metal ion + ligands (anions or neutral molecules) bonded by coordinate bonds.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Transition metal ions are small, highly charged and have vacant $d$ orbitals, so they form complexes readily.\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} Examples: [Fe(CN)$_6$]$^{3-}$ (Fe III), [Fe(CN)$_6$]$^{4-}$ (Fe II), [Cu(NH$_3$)$_4$]$^{2+}$ (deep blue), [PtCl$_4$]$^{2-}$ (square planar).
+&
+\textcolor{cGrey}{$\blacktriangleright$} Ligands donate a lone pair: CN$^-$, NH$_3$, Cl$^-$, H$_2$O, CO. Coordination number = donor atoms, not oxidation state.\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} Complex formation explains colour, catalysis, and why transition-metal ions stay in solution.
+&
+\textcolor{cGrey}{$\blacktriangleright$} The same metal in different ligands has different colour and reactivity --- the basis of nearly every d-block question.\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+%  NUMBERS STRIP (full width)
+% ======================================================================
+{\fontsize{6.2}{7.2}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.3}{8.5}\selectfont\bfseries\color{cGrey}NUMBERS THAT DECIDE THE ANSWER}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}quote the value, then the reason}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\val{+1.57 V} & \val{+1.97 V} & \val{+0.34 V} & \val{160 / 159 pm} & \val{1246 K} & \val{281 kJ mol$^{-1}$}\\
+Mn$^{3+}$/Mn$^{2+}$ & Co$^{3+}$/Co$^{2+}$ & Cu$^{2+}$/Cu & Zr / Hf radius & Mn m.p. & Mn $\Delta_aH$\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+%  FIVE-SECOND CHECK (full width)
+% ======================================================================
+{\fontsize{6.5}{7.7}\selectfont
+\begin{tcolorbox}[enhanced,colback=cGreen!4,colframe={cGreen},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cGreen}FIVE-SECOND CHECK}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}answer before you read the bold}
+\vspace{0.4mm}
+\begin{enumerate}[leftmargin=4mm,itemsep=0.2mm,topsep=0.2mm,parsep=0mm,label=\textbf{\color{cGreen}\arabic*.}]
+\item Highest oxide of Mn? \textbf{Mn$_2$O$_7$ (green covalent oil)}.
+\item Which copper halide does not exist? \textbf{CuI$_2$}.
+\item Why are Ti and V passive to dilute acids? \textbf{protective oxide film}.
+\item Sign and value of $E^\circ$(Cu$^{2+}$/Cu)? \textbf{positive, +0.34 V}.
+\item Why does Mn$^{3+}$ disproportionate? \textbf{Mn$^{2+}$ is $d^5$, extra stable}.
+\end{enumerate}
+\end{tcolorbox}}
+
+\newpage
+
+% ======================================================================
+%  PAGE 4 : MAGNETISM, COLOUR, CATALYSIS, MATERIALS
+% ======================================================================
+\sechead{04}{MAGNETISM, COLOUR, CATALYSIS \& MATERIALS}{spin-only moments \textperiodcentered\ d--d colour \textperiodcentered\ catalysts \textperiodcentered\ interstitial compounds \textperiodcentered\ alloys}
+
+% ======================================================================
+%  TABLE 8.7 : MAGNETIC MOMENTS
+% ======================================================================
+{\fontsize{6.2}{7.2}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.0mm,bottom=1.1mm,before skip=0mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}TABLE 8.7 \textperiodcentered\ MAGNETIC MOMENTS OF 3d IONS}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}$\mu=\sqrt{n(n+2)}$ BM \textperiodcentered\ $n$ = unpaired electrons}
+
+\vspace{0.6mm}
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}>{\centering\arraybackslash}p{0.15\linewidth}>{\centering\arraybackslash}X@{}}
+\cellcolor{navy}\color{white}\bfseries Ion & \cellcolor{navy}\color{white}\bfseries $d^n$ & \cellcolor{navy}\color{white}\bfseries $n$ & \cellcolor{navy}\color{white}\bfseries $\mu$ calc / BM & \cellcolor{navy}\color{white}\bfseries $\mu$ observed / BM\\
+\rowcolor{gray!8}Sc$^{3+}$ & $d^0$ & 0 & 0 & 0\\
+Ti$^{3+}$ & $d^1$ & 1 & 1.73 & 1.75\\
+\rowcolor{gray!8}Ti$^{2+}$ & $d^2$ & 2 & 2.84 & 2.76\\
+V$^{2+}$ & $d^3$ & 3 & 3.87 & 3.86\\
+\rowcolor{gray!8}Cr$^{2+}$ & $d^4$ & 4 & 4.90 & 4.80\\
+Mn$^{2+}$ & $d^5$ & 5 & 5.92 & 5.96\\
+\rowcolor{gray!8}Fe$^{2+}$ & $d^6$ & 4 & 4.90 & 5.3--5.5\\
+Co$^{2+}$ & $d^7$ & 3 & 3.87 & 4.4--5.2\\
+\rowcolor{gray!8}Ni$^{2+}$ & $d^8$ & 2 & 2.84 & 2.9--3.4\\
+Cu$^{2+}$ & $d^9$ & 1 & 1.73 & 1.8--2.2\\
+\rowcolor{gray!8}Zn$^{2+}$ & $d^{10}$ & 0 & 0 & 0\\
+\end{tabularx}
+\vspace{0.3mm}
+\noteunit{The spin-only formula ignores orbital contribution. For 3d ions this is largely quenched, so calculated and observed values are close; the deviation grows towards the end of the series.}
+\end{tcolorbox}}
+
+\vspace{1.0mm}
+
+% ======================================================================
+%  TABLE 8.8 : COLOURS
+% ======================================================================
+{\fontsize{6.2}{7.2}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.0mm,bottom=1.1mm,before skip=0mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}TABLE 8.8 \textperiodcentered\ COLOURS OF 3d IONS IN WATER}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}d--d absorption \textperiodcentered\ $d^0$ and $d^{10}$ are colourless}
+
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{minipage}[t]{0.49\linewidth}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Ion & \cellcolor{navy}\color{white}\bfseries $d^n$ & \cellcolor{navy}\color{white}\bfseries Colour\\
+\rowcolor{gray!8}Sc$^{3+}$ & $d^0$ & colourless\\
+Ti$^{4+}$ & $d^0$ & colourless\\
+\rowcolor{gray!8}Ti$^{3+}$ & $d^1$ & purple\\
+V$^{4+}$ & $d^1$ & blue\\
+\rowcolor{gray!8}V$^{3+}$ & $d^2$ & green\\
+V$^{2+}$ & $d^3$ & violet\\
+\rowcolor{gray!8}Cr$^{3+}$ & $d^3$ & violet\\
+Mn$^{3+}$ & $d^4$ & violet\\
+\rowcolor{gray!8}Cr$^{2+}$ & $d^4$ & blue\\
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Ion & \cellcolor{navy}\color{white}\bfseries $d^n$ & \cellcolor{navy}\color{white}\bfseries Colour\\
+\rowcolor{gray!8}Mn$^{2+}$ & $d^5$ & pink\\
+Fe$^{3+}$ & $d^5$ & yellow\\
+\rowcolor{gray!8}Fe$^{2+}$ & $d^6$ & green\\
+Co$^{3+}$ & $d^6$ & blue\\
+\rowcolor{gray!8}Co$^{2+}$ & $d^7$ & pink\\
+Ni$^{2+}$ & $d^8$ & green\\
+\rowcolor{gray!8}Cu$^{2+}$ & $d^9$ & blue\\
+Zn$^{2+}$ & $d^{10}$ & colourless\\
+& & \\
+\end{tabularx}
+\end{minipage}
+\end{tcolorbox}}
+
+\vspace{1.0mm}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{MAGNETISM: THE FORMULA}{cPurple}
+\begin{itemize}
+\item Paramagnetism needs \kw{unpaired electrons}; all paired = diamagnetic.
+\item Spin-only moment: $\mu=\sqrt{n(n+2)}$ BM. Learn: $n=1\to1.73$, $2\to2.84$, $3\to3.87$, $4\to4.90$, $5\to5.92$.
+\item $d^0$ (Sc$^{3+}$, Ti$^{4+}$) and $d^{10}$ (Zn$^{2+}$) are diamagnetic.
+\item $d^5$ Mn$^{2+}$ has the maximum moment, \val{5.92 BM}; Fe$^{3+}$ ($d^5$) is also high-spin.
+\item Observed moments exceed spin-only when orbital contribution is significant (heavier 4d/5d ions, Co$^{2+}$).
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{COLOUR: d--d TRANSITIONS}{cRed}
+\begin{itemize}
+\item An electron jumps between split $d$ levels; it absorbs a frequency from white light and the \kw{complementary colour} is seen.
+\item No $d$--$d$ transition without unpaired/available $d$ electrons: $d^0$ and $d^{10}$ ions are \kw{colourless}.
+\item The ligand changes the splitting, so the same ion has different colours in different complexes.
+\item 3d absorption bands are broad (unlike the narrow f--f bands).
+\item Colour is evidence for complex formation, not for oxidation state alone.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{THE $d$-COUNT COLOUR TEST}{cRed}
+\begin{itemize}
+\item Cu$^{2+}$ ($d^9$) is blue; Cu$^+$ ($d^{10}$) is colourless.
+\item Ti$^{3+}$ ($d^1$) is purple; Ti$^{4+}$ ($d^0$) is colourless.
+\item \kw{Colour means a partly filled $d$ shell} --- not a particular metal.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{CATALYSIS}{cGreen}
+\begin{itemize}
+\item Transition metals catalyse because they show \kw{variable OS} and form \kw{complexes/intermediates}.
+\item \kw{V$_2$O$_5$}: Contact process, \ch{SO2 -> SO3}.
+\item \kw{Fe}: Haber process, \ch{N2 + 3H2 -> 2NH3}.
+\item \kw{Ni}: hydrogenation of fats/oils.
+\item Surface adsorption holds reactants and weakens bonds, lowering $E_a$.
+\item \ch{Fe^{3+}} catalyses \ch{I^- + S2O8^{2-}}: \ch{2Fe^{3+} + 2I^- -> 2Fe^{2+} + I2}; \ch{2Fe^{2+} + S2O8^{2-} -> 2Fe^{3+} + 2SO4^{2-}}.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{INTERSTITIAL COMPOUNDS}{cTeal}
+\begin{itemize}
+\item Small atoms (\ch{H}, \ch{C}, \ch{N}) occupy \kw{interstitial} holes in the metal lattice.
+\item They are \kw{non-stoichiometric} and neither ionic nor covalent: TiC, Mn$_4$N, Fe$_3$H, VH$_{0.56}$, TiH$_{1.7}$.
+\item Properties: \kw{higher m.p.} than the pure metal, \kw{very hard} (borides near diamond), retain metallic conductivity, chemically inert.
+\item They are the reason steel can be hardened by carbon/nitrogen.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ALLOYS}{cOrange}
+\begin{itemize}
+\item Transition metals alloy readily because their atomic radii differ by less than about \val{15\%}.
+\item \kw{Ferrous}: Cr, V, W, Mo, Mn in steel; Cr + Ni gives stainless steel.
+\item \kw{Non-ferrous}: brass = Cu--Zn, bronze = Cu--Sn.
+\item Alloying changes hardness, corrosion resistance and magnetism without changing the metal's lattice type completely.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  APPLICATIONS (full width)
+% ======================================================================
+{\fontsize{6.5}{7.7}\selectfont
+\begin{tcolorbox}[enhanced,colback=cBlue!4,colframe={cBlue},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.0mm,bottom=1.1mm,before skip=1.4mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cBlue}APPLICATIONS YOU CAN NAME}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}one line each \textperiodcentered\ all from NCERT \S8.7}
+
+\vspace{0.5mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} \kw{TiO$_2$}: white pigment; \kw{MnO$_2$}: dry battery cells.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Cu, Ag, Au}: coinage metals; UK coins are Cu/Ni or copper-coated steel.\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{V$_2$O$_5$}: Contact process (SO$_2\to$SO$_3$); \kw{Fe}: Haber (NH$_3$).
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Ni}: hydrogenation of fats; \kw{PdCl$_2$}: Wacker process (ethyne $\to$ ethanal).\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{TiCl$_4$ + Al(CH$_3$)$_3$}: Ziegler catalyst for polythene.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{AgBr}: photography (light-sensitive decomposition).\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+%  WORKED d^n + TRAPS (full width)
+% ======================================================================
+{\fontsize{6.25}{7.35}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cPurple},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cPurple}WORKED: ION $\to d^n$ $\to$ UNPAIRED $\to$ MOMENT}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}count electrons after removing the charge}
+
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.35mm}%
+\begin{minipage}[t]{0.495\linewidth}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\centering\arraybackslash}p{0.22\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Ion & \cellcolor{navy}\color{white}\bfseries $e^-$ count & \cellcolor{navy}\color{white}\bfseries $d^n$ & \cellcolor{navy}\color{white}\bfseries $n$ & \cellcolor{navy}\color{white}\bfseries $\mu$ & \cellcolor{navy}\color{white}\bfseries Colour\\
+\rowcolor{gray!8}Fe$^{3+}$ & $26-3=23$ & $d^5$ & 5 & 5.92 & yellow\\
+Cu$^{2+}$ & $29-2=27$ & $d^9$ & 1 & 1.73 & blue\\
+\rowcolor{gray!8}Cr$^{3+}$ & $24-3=21$ & $d^3$ & 3 & 3.87 & violet\\
+Ni$^{2+}$ & $28-2=26$ & $d^8$ & 2 & 2.84 & green\\
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\linewidth}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\centering\arraybackslash}p{0.22\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Ion & \cellcolor{navy}\color{white}\bfseries $e^-$ count & \cellcolor{navy}\color{white}\bfseries $d^n$ & \cellcolor{navy}\color{white}\bfseries $n$ & \cellcolor{navy}\color{white}\bfseries $\mu$ & \cellcolor{navy}\color{white}\bfseries Colour\\
+\rowcolor{gray!8}Mn$^{2+}$ & $25-2=23$ & $d^5$ & 5 & 5.92 & pink\\
+Ti$^{4+}$ & $22-4=18$ & $d^0$ & 0 & 0 & colourless\\
+\rowcolor{gray!8}Zn$^{2+}$ & $30-2=28$ & $d^{10}$ & 0 & 0 & colourless\\
+Co$^{2+}$ & $27-2=25$ & $d^7$ & 3 & 3.87 & pink\\
+\end{tabularx}
+\end{minipage}
+\end{tcolorbox}}
+
+% ======================================================================
+{\fontsize{6.45}{7.55}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cOrange},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cOrange}TRAPS IN MAGNETISM \& COLOUR}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}moment depends on unpaired electrons, not total electrons}
+\vspace{0.4mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} $d^5$ does \kw{not} automatically mean 5 unpaired in every geometry; for the NCERT 3d ions use the high-spin count.
+&
+\textcolor{cGrey}{$\blacktriangleright$} $d^0$ and $d^{10}$ are \kw{colourless and diamagnetic} even inside a complex.\\[0.5mm]
+\textcolor{cGrey}{$\blacktriangleright$} Observed $\mu$ can be \kw{larger} than spin-only (orbital contribution), never treat the formula as exact.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Colour identifies the ion only loosely: Fe$^{3+}$ yellow, Fe$^{2+}$ green, Cu$^{2+}$ blue.
+\end{tabularx}
+\end{tcolorbox}}
+
+\newpage
+
+% ======================================================================
+%  PAGE 5 : K2Cr2O7
+% ======================================================================
+\sechead{05}{CHROMIUM \& MANGANESE COMPOUNDS}{K$_2$Cr$_2$O$_7$ from chromite \textperiodcentered\ chromate--dichromate \textperiodcentered\ oxidant \textperiodcentered\ KMnO$_4$ preparation \textperiodcentered\ acidic reactions}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{FROM CHROMITE ORE}{cOrange}
+\begin{itemize}
+\item Chromite \ch{FeCr2O4} is fused with \ch{Na2CO3} in air; Cr(III) oxidises to Cr(VI).
+\fml{\ce{4FeCr2O4 + 8Na2CO3 + 7O2 -> 8Na2CrO4 + 2Fe2O3 + 8CO2}}
+\item The yellow solution is filtered and acidified:
+\fml{\ce{2Na2CrO4 + 2H^+ -> Na2Cr2O7 + 2Na^+ + H2O}}
+\item Sodium dichromate is more soluble; KCl exchange gives orange \ch{K2Cr2O7}:
+\fml{\ce{Na2Cr2O7 + 2KCl -> K2Cr2O7 + 2NaCl}}
+\item \ch{Na2Cr2O7} is the cheaper oxidant for organic chemistry; \ch{K2Cr2O7} is the primary standard.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{CHROMATE $\rightleftharpoons$ DICHROMATE}{cBlue}
+\begin{itemize}
+\item In acid, yellow chromate turns orange dichromate:
+\fml{\ce{2CrO4^{2-} + 2H^+ -> Cr2O7^{2-} + H2O}}
+\item In alkali, orange dichromate turns yellow chromate:
+\fml{\ce{Cr2O7^{2-} + 2OH^- -> 2CrO4^{2-} + H2O}}
+\item Cr stays \val{+6} in both: this is \kw{not} a redox change, only a pH-dependent condensation.
+\item \ch{CrO4^{2-}} is \kw{tetrahedral}; \ch{Cr2O7^{2-}} is two tetrahedra sharing one corner, Cr--O--Cr angle \val{126$^\circ$}.
+\item Increasing pH shifts the equilibrium to \kw{chromate}; decreasing pH shifts it to \kw{dichromate}.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{K$_2$Cr$_2$O$_7$ AS AN OXIDANT}{cRed}
+\begin{itemize}
+\item Acidified dichromate is a strong oxidant:
+\fml{\ce{Cr2O7^{2-} + 14H^+ + 6e^- -> 2Cr^{3+} + 7H2O}}
+$E^\circ =$ \val{+1.33 V}; Cr(VI) $\to$ Cr(III), a \kw{3-electron} change per Cr.
+\item Oxidises \ch{I^-} to \ch{I2}, \ch{H2S} to S, \ch{Sn^{2+}} to \ch{Sn^{4+}}, \ch{Fe^{2+}} to \ch{Fe^{3+}}:
+\fml{\ce{Cr2O7^{2-} + 14H^+ + 6Fe^{2+} -> 2Cr^{3+} + 6Fe^{3+} + 7H2O}}
+\fml{\ce{Cr2O7^{2-} + 8H^+ + 3H2S -> 2Cr^{3+} + 3S + 7H2O}}
+\fml{\ce{Cr2O7^{2-} + 14H^+ + 3Sn^{2+} -> 2Cr^{3+} + 3Sn^{4+} + 7H2O}}
+\item \ch{MoO3} and \ch{WO3} are \kw{not} oxidants: high OS is more stable down group 6.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{USES \& HANDLING}{cGreen}
+\begin{itemize}
+\item Leather tanning; oxidant for making \kw{azo dyes} and many organic compounds.
+\item \kw{Primary standard} in volumetric analysis (stable, pure, high equivalent mass).
+\item Acidified dichromate cleaning solution removes organic grease from glassware.
+\item \kw{Toxic and carcinogenic} Cr(VI): handle with gloves; reduce to Cr(III) before disposal.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  STRUCTURES + WORKED (full width, two columns inside)
+% ======================================================================
+{\fontsize{6.6}{7.8}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cPurple},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=1.0mm,bottom=1.1mm,before skip=1.6mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cPurple}STRUCTURES \& A BALANCING DRILL}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}tetrahedra \textperiodcentered\ corner sharing \textperiodcentered\ 6-electron half-reaction}
+
+\vspace{0.5mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} \textbf{CrO$_4^{2-}$}: one Cr at the centre of a tetrahedron, four O at the corners; Cr--O bond order between 1 and 2 (multiple bonding).
+&
+\textcolor{cGrey}{$\blacktriangleright$} \textbf{Cr$_2$O$_7^{2-}$}: two such tetrahedra joined through one oxygen; the Cr--O--Cr bridge is bent (126$^\circ$), not linear.\\[0.8mm]
+\textcolor{cGrey}{$\blacktriangleright$} Balance Cr$_2$O$_7^{2-}$ + Fe$^{2+}$: Cr$^{6+}$ $\rightarrow$ Cr$^{3+}$ takes 3 $e^-$ per Cr, so 6 $e^-$ per dichromate; each Fe$^{2+}$ gives 1 $e^-$, so use 6 Fe$^{2+}$.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Balance O with H$_2$O, then H with H$^+$: 7 O on the left need 7 H$_2$O; that needs 14 H$^+$ on the left. Final: Cr$_2$O$_7^{2-}$ + 14H$^+$ + 6Fe$^{2+}$ $\rightarrow$ 2Cr$^{3+}$ + 6Fe$^{3+}$ + 7H$_2$O.
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+%  TRAPS (full width)
+% ======================================================================
+{\fontsize{6.45}{7.55}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cOrange},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cOrange}TRAPS: CHROMIUM}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}colour, pH and oxidation state are three different questions}
+\vspace{0.4mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Yellow = chromate \ch{CrO4^{2-}} (basic); orange = dichromate \ch{Cr2O7^{2-}} (acidic); \kw{Cr is +6 in both}.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Adding acid does \kw{not} oxidise Cr(VI); it only condenses chromate to dichromate.\\[0.5mm]
+\textcolor{cGrey}{$\blacktriangleright$} \ch{K2Cr2O7} is the \kw{primary standard}; \ch{Na2Cr2O7} is more soluble but not the standard.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Cr(VI) is a \kw{3 $e^-$ per Cr} oxidant, so one mole accepts \val{6 mol $e^-$}.
+\end{tabularx}
+\end{tcolorbox}}
+
+\vspace{1.2mm}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{KMnO$_4$: PREPARATION}{cPurple}
+\begin{itemize}
+\item \kw{Alkaline oxidative fusion} of pyrolusite with KOH and air/KNO$_3$ gives green manganate(VI):
+\fml{\ce{2MnO2 + 4KOH + O2 -> 2K2MnO4 + 2H2O}}
+\item Manganate disproportionates in neutral/acid solution:
+\fml{\ce{3MnO4^{2-} + 4H^+ -> 2MnO4^- + MnO2 + 2H2O}}
+\item \kw{Commercial:} fuse MnO$_2$ with KOH in air, then electrolytically oxidise manganate in alkaline solution.
+\item \kw{Laboratory:} oxidise Mn(II) with peroxodisulphate:
+\fml{\ce{2Mn^{2+} + 5S2O8^{2-} + 8H2O -> 2MnO4^- + 10SO4^{2-} + 16H^+}}
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{KMnO$_4$: PROPERTIES \& STRUCTURE}{cTeal}
+\begin{itemize}
+\item Dark purple (almost black) crystals, isostructural with \ch{KClO4}.
+\item Solubility \val{6.4 g / 100 g water} at 293 K; decomposes on heating at 513 K:
+\fml{\ce{2KMnO4 -> K2MnO4 + MnO2 + O2}}
+\item \ch{MnO4^-} is \kw{tetrahedral}; O $p$ orbitals overlap Mn $d$ orbitals ($\pi$ bonding).
+\item \ch{MnO4^-} is \kw{diamagnetic} ($d^0$); \ch{MnO4^{2-}} is \kw{green and paramagnetic} (one unpaired electron).
+\item The intense colour is \kw{not} a simple d--d transition (Mn(VII) is $d^0$); MO/charge-transfer explanation is beyond syllabus, but the colour is examinable.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{DICHROMATE vs PERMANGANATE}{cBlue}
+\begin{itemize}
+\item Colour: \ch{Cr2O7^{2-}} \kw{orange}; \ch{MnO4^-} \kw{purple}.
+\item Acidic $E^\circ$: dichromate \val{+1.33 V}; permanganate \val{+1.52 V} (to Mn$^{2+}$).
+\item Electrons per metal: Cr(VI) $\to$ Cr(III) = \val{3}; Mn(VII) $\to$ Mn(II) = \val{5}.
+\item \ch{K2Cr2O7} is a \kw{primary standard}; \ch{KMnO4} is not (it slowly decomposes).
+\item Both are pH-dependent: Cr gives chromate/dichromate; Mn gives Mn$^{2+}$/MnO$_2$/MnO$_4^{2-}$.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{WHY THE COLOURS?}{cOrange}
+\begin{itemize}
+\item \ch{CrO4^{2-}} yellow, \ch{Cr2O7^{2-}} orange: different Cr--O bonding, same Cr(VI).
+\item \ch{MnO4^-} purple, \ch{MnO4^{2-}} green: one extra electron changes the absorption completely.
+\item \ch{MnO4^-} ($d^0$) proves colour does \kw{not} require a partly filled d shell; charge transfer can colour an ion.
+\item Do not write ``d--d transition'' for permanganate: there are no d electrons to excite.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  KMnO4 ACIDIC REACTIONS (full width)
+% ======================================================================
+{\fontsize{6.35}{7.45}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cRed},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cRed}KMnO$_4$ IN ACID: SIX REACTIONS TO KNOW}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}MnO$_4^-$ $\to$ Mn$^{2+}$; Mn changes from +7 to +2 (5 electrons)}
+
+\vspace{0.5mm}
+\begin{minipage}[t]{0.49\linewidth}
+\fml{\ce{10I^- + 2MnO4^- + 16H^+ -> 2Mn^{2+} + 8H2O + 5I2}}
+\fml{\ce{5Fe^{2+} + MnO4^- + 8H^+ -> Mn^{2+} + 4H2O + 5Fe^{3+}}}
+\fml{\ce{5C2O4^{2-} + 2MnO4^- + 16H^+ -> 2Mn^{2+} + 8H2O + 10CO2}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\fml{\ce{5S^{2-} + 2MnO4^- + 16H^+ -> 2Mn^{2+} + 8H2O + 5S}}
+\fml{\ce{5SO3^{2-} + 2MnO4^- + 6H^+ -> 2Mn^{2+} + 3H2O + 5SO4^{2-}}}
+\fml{\ce{5NO2^- + 2MnO4^- + 6H^+ -> 2Mn^{2+} + 5NO3^- + 3H2O}}
+\end{minipage}
+\vspace{0.2mm}
+\noteunit{Oxalate titration is warmed to \val{333 K}; at room temperature it is too slow. The first permanent pink colour is the end point (KMnO$_4$ is its own indicator).}
+\end{tcolorbox}}
+
+% ======================================================================
+{\fontsize{6.5}{7.7}\selectfont
+\begin{tcolorbox}[enhanced,colback=cOrange!4,colframe={cOrange},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.8mm,bottom=0.9mm,before skip=1.2mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cOrange}TITRATION RULES}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}why HCl is forbidden}
+\vspace{0.3mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Use \kw{dilute H$_2$SO$_4$}, never HCl: HCl is oxidised to \ch{Cl2}, so extra KMnO$_4$ is consumed.
+&
+\textcolor{cGrey}{$\blacktriangleright$} KMnO$_4$ is \kw{not a primary standard} (it decomposes); standardise it against oxalate or Fe(II).
+\end{tabularx}
+\end{tcolorbox}}
+
+\newpage
+
+% ======================================================================
+%  PAGE 6 : KMnO4 MEDIA, TITRATIONS, USES
+% ======================================================================
+\sechead{06}{PERMANGANATE: MEDIA, TITRATIONS \& USES}{neutral/alkaline reactions \textperiodcentered\ E$^\circ$ \textperiodcentered\ n-factor \textperiodcentered\ worked titrations \textperiodcentered\ traps}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{NEUTRAL OR FAINTLY ALKALINE}{cGreen}
+\begin{itemize}
+\item In neutral/alkaline medium \ch{MnO4^-} is reduced only to \kw{brown \ch{MnO2}} (Mn +4), not to Mn$^{2+}$.
+\item Iodide is oxidised to \kw{iodate}, not iodine:
+\fml{\ce{2MnO4^- + H2O + I^- -> 2MnO2 + 2OH^- + IO3^-}}
+\item Thiosulphate is oxidised almost quantitatively to sulphate:
+\fml{\ce{8MnO4^- + 3S2O3^{2-} + H2O -> 8MnO2 + 6SO4^{2-} + 2OH^-}}
+\item Mn$^{2+}$ is oxidised to \ch{MnO2}; ZnSO$_4$/ZnO catalyses:
+\fml{\ce{2MnO4^- + 3Mn^{2+} + 2H2O -> 5MnO2 + 4H^+}}
+\item Visual change: purple $\to$ brown precipitate.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{HALF-REACTIONS \& $E^\circ$}{cBlue}
+\begin{itemize}
+\item Acidic (strongest, 5 e$^-$):
+\fml{\ce{MnO4^- + 8H^+ + 5e^- -> Mn^{2+} + 4H2O}}
+$E^\circ =$ \val{+1.52 V}.
+\item Neutral/alkaline (3 e$^-$):
+\fml{\ce{MnO4^- + 4H^+ + 3e^- -> MnO2 + 2H2O}}
+$E^\circ =$ \val{+1.69 V} (standard acid value; actual potential falls as H$^+$ falls).
+\item Alkaline (1 e$^-$):
+\fml{\ce{MnO4^- + e^- -> MnO4^{2-}}}
+$E^\circ =$ \val{+0.56 V}.
+\item \kw{More H$^+$ favours deeper reduction}: acid $\to$ Mn$^{2+}$, neutral $\to$ MnO$_2$, alkaline $\to$ MnO$_4^{2-}$.
+\end{itemize}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{EQUIVALENT MASS \& n-FACTOR}{cRed}
+\begin{itemize}
+\item $M(\ch{KMnO4}) = 39 + 55 + 4(16) =$ \val{158 g mol$^{-1}$}.
+\item Acidic: $n=5$, equivalent mass $=158/5=$ \val{31.6}.
+\item Neutral: $n=3$, equivalent mass $=158/3=$ \val{52.7}.
+\item Alkaline: $n=1$, equivalent mass $=158/1=$ \val{158}.
+\item The \kw{same reagent} has three different equivalent masses --- always read the medium first.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{WORKED: Fe$^{2+}$ TITRATION}{cTeal}
+\textbf{Q.} 25.0 mL of 0.100 M Fe$^{2+}$ is titrated with 0.0200 M \ch{KMnO4}. Volume?
+\begin{enumerate}[leftmargin=3.6mm,itemsep=0.15mm,topsep=0.2mm,parsep=0mm]
+\item Mol Fe$^{2+}=0.0250\times0.100=2.50\times10^{-3}$.
+\item \ch{MnO4^-} : Fe$^{2+}$ = 1 : 5, so mol \ch{MnO4^-} $=5.00\times10^{-4}$.
+\item $V=5.00\times10^{-4}/0.0200=0.0250$ L.
+\end{enumerate}
+\textbf{Answer:} \val{25.0 mL}.
+\end{note}
+
+% ======================================================================
+\begin{note}{WORKED: OXALATE TITRATION}{cOrange}
+\textbf{Q.} 25.0 mL of 0.0500 M \ch{C2O4^{2-}} is titrated with 0.0200 M \ch{KMnO4}. Volume?
+\begin{enumerate}[leftmargin=3.6mm,itemsep=0.15mm,topsep=0.2mm,parsep=0mm]
+\item Mol oxalate $=0.0250\times0.0500=1.25\times10^{-3}$.
+\item \ch{MnO4^-} : \ch{C2O4^{2-}} = 2 : 5, so mol \ch{MnO4^-} $=5.00\times10^{-4}$.
+\item $V=5.00\times10^{-4}/0.0200=0.0250$ L.
+\end{enumerate}
+\textbf{Answer:} \val{25.0 mL}; warm to 333 K.
+\end{note}
+
+% ======================================================================
+\begin{note}{USES OF KMnO$_4$}{cPurple}
+\begin{itemize}
+\item Analytical titrations (Fe$^{2+}$, oxalate, nitrite, iodide).
+\item Favoured oxidant in preparative organic chemistry.
+\item Bleaching wool, cotton, silk and other textile fibres.
+\item Decolourising oils.
+\end{itemize}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+{\fontsize{6.45}{7.55}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cOrange},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cOrange}TRAPS: PERMANGANATE}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}the medium decides the product, the electrons and the equivalent mass}
+\vspace{0.4mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} HCl cannot be used in KMnO$_4$ titrations: Cl$^-$ is oxidised to \ch{Cl2}, so more titrant is consumed.
+&
+\textcolor{cGrey}{$\blacktriangleright$} KMnO$_4$ is \kw{not a primary standard}; standardise against oxalate or Fe(II).\\[0.5mm]
+\textcolor{cGrey}{$\blacktriangleright$} Neutral KMnO$_4$ gives \kw{MnO$_2$} (brown), not Mn$^{2+}$ (colourless).
+&
+\textcolor{cGrey}{$\blacktriangleright$} n-factor is 5 (acid), 3 (neutral), 1 (alkaline); equivalent mass changes accordingly.
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+%  K2Cr2O7 vs KMnO4 (full width)
+% ======================================================================
+{\fontsize{6.25}{7.35}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}DICHROMATE vs PERMANGANATE: THE TABLE}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}both strong oxidants; the arithmetic is different}
+
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Property & \cellcolor{navy}\color{white}\bfseries K$_2$Cr$_2$O$_7$ & \cellcolor{navy}\color{white}\bfseries KMnO$_4$\\
+\rowcolor{gray!8}Colour & orange & purple (almost black solid)\\
+Metal oxidation state & Cr(VI) & Mn(VII)\\
+\rowcolor{gray!8}Acidic half-reaction & Cr$_2$O$_7^{2-}$ + 14H$^+$ + 6e$^-$ $\to$ 2Cr$^{3+}$ + 7H$_2$O & MnO$_4^-$ + 8H$^+$ + 5e$^-$ $\to$ Mn$^{2+}$ + 4H$_2$O\\
+\rowcolor{gray!8}$E^\circ$ (acid) & +1.33 V & +1.52 V\\
+Electrons per metal & 3 & 5\\
+\rowcolor{gray!8}n-factor of salt & 6 & 5 (acid), 3 (neutral), 1 (alkaline)\\
+Primary standard? & yes & no\\
+\rowcolor{gray!8}Other media & essentially acidic & acid / neutral / alkaline\\
+Typical use & leather, azo dyes, volumetric analysis & analysis, organic oxidant, bleaching\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+%  WORKED PURITY (full width)
+% ======================================================================
+{\fontsize{6.4}{7.5}\selectfont
+\begin{tcolorbox}[enhanced,colback=cGreen!4,colframe={cGreen},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cGreen}WORKED: PERCENTAGE PURITY}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}impure oxalic acid against standard KMnO$_4$}
+
+\vspace{0.4mm}
+\textbf{Q.} 0.200 g of impure oxalic acid dihydrate, \ch{H2C2O4.2H2O}, needs 25.0 mL of 0.0200 M \ch{KMnO4}. Find the percentage purity. ($M=126$ g mol$^{-1}$)
+
+\vspace{0.6mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Mol \ch{MnO4^-} $=0.0250\times0.0200=5.00\times10^{-4}$.
+&
+\textcolor{cGrey}{$\blacktriangleright$} Mol oxalic acid $=\frac{5}{2}\times5.00\times10^{-4}=1.25\times10^{-3}$.\\[0.5mm]
+\textcolor{cGrey}{$\blacktriangleright$} Mass pure $=1.25\times10^{-3}\times126=0.1575$ g.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \% purity $=\dfrac{0.1575}{0.200}\times100=$ \val{78.8\%}.
+\end{tabularx}
+\end{tcolorbox}}
+
+\newpage
+
+% ======================================================================
+%  PAGE 7 : DEFINITIONS, SELF-CHECK, INDEX
+% ======================================================================
+\sechead{07}{REVISION PAGE: DEFINITIONS, SELF-CHECK, INDEX}{terms to reproduce \textperiodcentered\ questions with answers \textperiodcentered\ numbers \textperiodcentered\ compounds \textperiodcentered\ rapid-fire}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{DEFINITIONS YOU MUST BE ABLE TO WRITE}{cBlue}
+{\fontsize{6.55}{7.7}\selectfont
+\textbf{d-block} --- groups 3--12; the (n--1)d shell fills across the row.\\[0.5mm]
+\textbf{Transition element} --- an element with a partly filled d subshell in its ground-state atom \emph{or} in one of its common oxidation states.\\[0.5mm]
+\textbf{Alloy} --- a homogeneous solid solution of two or more metals whose atomic radii differ by less than about 15\%.\\[0.5mm]
+\textbf{Interstitial compound} --- small H, C or N atoms trapped in the holes of a metal lattice; non-stoichiometric, hard, high melting, still conducting.\\[0.5mm]
+\textbf{Complex ion} --- a central metal ion bonded to ligands (anions or neutral molecules) by coordinate bonds; coordination number = number of donor atoms.\\[0.5mm]
+\textbf{Paramagnetism} --- attraction due to unpaired electrons; \textbf{diamagnetism} = all electrons paired. Spin-only moment $\mu=\sqrt{n(n+2)}$ BM.\\[0.5mm]
+\textbf{Disproportionation} --- one species is simultaneously oxidised and reduced (Cu$^+$, MnO$_4^{2-}$ in acid).\\[0.5mm]
+\textbf{Lanthanoid contraction} --- steady shrink of the 4f-block radii, which makes 4d $\approx$ 5d in size (Zr 160, Hf 159 pm).\\[0.5mm]
+\textbf{Chromate / dichromate} --- CrO$_4^{2-}$ (yellow, basic) and Cr$_2$O$_7^{2-}$ (orange, acidic); Cr is +6 in both.\\[0.5mm]
+\textbf{n-factor} --- electrons gained or lost per formula unit; equivalent mass $=M/n$.}
+\end{note}
+
+% ======================================================================
+\begin{note}{SELF-CHECK: TWELVE ONE-LINERS}{cGreen}
+{\fontsize{6.55}{7.7}\selectfont
+\textbf{1.} Why is Zn not a transition element? --- \textbf{Zn and Zn$^{2+}$ are $d^{10}$.}\\[0.4mm]
+\textbf{2.} Why is Cr $3d^5 4s^1$? --- \textbf{half-filled d shell is extra stable.}\\[0.4mm]
+\textbf{3.} Why are Zr and Hf so hard to separate? --- \textbf{lanthanoid contraction: 160 vs 159 pm.}\\[0.4mm]
+\textbf{4.} Why does Cu not displace H$_2$? --- \textbf{$E^\circ$ = +0.34 V $>$ 0.}\\[0.4mm]
+\textbf{5.} Why is Mn$^{3+}$ oxidising but Cr$^{2+}$ reducing? --- \textbf{$d^4\rightarrow d^5$ vs $d^4\rightarrow d^3$.}\\[0.4mm]
+\textbf{6.} Highest oxide of Mn? --- \textbf{Mn$_2$O$_7$, a green covalent oil.}\\[0.4mm]
+\textbf{7.} Why is Sc$^{3+}$ colourless? --- \textbf{$d^0$: no d--d transition.}\\[0.4mm]
+\textbf{8.} Moment of Mn$^{2+}$? --- \textbf{$d^5$, $n=5$, 5.92 BM.}\\[0.4mm]
+\textbf{9.} Why is CuI$_2$ unknown? --- \textbf{Cu$^{2+}$ oxidises I$^-$ to I$_2$, giving CuI.}\\[0.4mm]
+\textbf{10.} n-factor of KMnO$_4$? --- \textbf{5 (acid), 3 (neutral), 1 (alkaline).}\\[0.4mm]
+\textbf{11.} Why are Ti and V passive? --- \textbf{protective oxide film in dilute acid.}\\[0.4mm]
+\textbf{12.} Why is Mn's melting point low? --- \textbf{$d^5$: weak metal--metal bonding in the solid.}}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{JEE-STYLE CHECK}{cPurple}
+{\fontsize{6.55}{7.7}\selectfont
+\textbf{1.} Which ion is colourless? (a) Ti$^{3+}$ (b) V$^{3+}$ (c) Sc$^{3+}$ (d) Cr$^{3+}$\\
+\textbf{(c)} --- $d^0$.\\[0.6mm]
+\textbf{2.} Strongest oxidant in water: (a) Cr$^{3+}$ (b) Co$^{3+}$ (c) Fe$^{2+}$ (d) Ni$^{2+}$\\
+\textbf{(b)} --- $E^\circ$ = +1.97 V.\\[0.6mm]
+\textbf{3.} The oxide that is a covalent green oil: (a) CrO$_3$ (b) V$_2$O$_5$ (c) Mn$_2$O$_7$ (d) MnO\\
+\textbf{(c)} --- Mn(VII).\\[0.6mm]
+\textbf{4.} Number of unpaired electrons in Fe$^{3+}$: (a) 3 (b) 4 (c) 5 (d) 6\\
+\textbf{(c)} --- $d^5$.\\[0.6mm]
+\textbf{5.} Which pair has almost equal radii? (a) Ti/Zr (b) Zr/Hf (c) Cr/Mo (d) Sc/Y\\
+\textbf{(b)} --- 160 vs 159 pm.\\[0.6mm]
+\textbf{6.} In acidic KMnO$_4$, 1 mol accepts: (a) 1 (b) 3 (c) 5 (d) 6 mol $e^-$\\
+\textbf{(c)} --- Mn(VII) to Mn(II).}
+\end{note}
+
+% ======================================================================
+\begin{note}{TRAPS: THE ROUND-UP}{cRed}
+\begin{itemize}
+\item $d^{10}$ is \emph{not} a guarantee of stability: Cu$^+$ disproportionates.
+\item Acidifying chromate is \kw{not} a redox change; Cr stays +6.
+\item ``Maximum OS = group number'' fails after Mn.
+\item Zn, Cd, Hg, Cn sit in the d-block but are \kw{not} transition elements.
+\item Permanganate is coloured even though Mn(VII) is $d^0$ --- charge transfer, not d--d.
+\item KMnO$_4$ is not a primary standard; K$_2$Cr$_2$O$_7$ is.
+\item HCl is never the acid in a KMnO$_4$ titration.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{NCERT LINES WORTH QUOTING}{cTeal}
+{\fontsize{6.4}{7.5}\selectfont
+\nq{``The d-block occupies the large middle section of the periodic table flanked between s- and p-blocks.''}\\[0.5mm]
+\nq{``Zn, Cd and Hg are not regarded as transition elements because their d orbitals are completely filled.''}\\[0.5mm]
+\nq{``The decrease in metallic radius coupled with increase in atomic mass results in a general increase in the density.''}\\[0.5mm]
+\nq{``As the oxidation number of a metal increases, ionic character decreases.''}\\[0.5mm]
+\nq{``The ability of fluorine to stabilise the highest oxidation state is due to either higher lattice energy or higher bond enthalpy.''}}
+\end{note}
+
+\end{multicols}
+
+% ======================================================================
+%  NUMBERS + INDEX (full width)
+% ======================================================================
+{\fontsize{6.1}{7.1}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.6mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cGrey}NUMBERS THAT DECIDE THE ANSWER}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}quote the value first, then the reason}
+\vspace{0.4mm}
+\setlength{\tabcolsep}{0.3mm}%
+\begin{tabularx}{\linewidth}{@{}*{7}{>{\centering\arraybackslash}X}@{}}
+\val{1246 K} & \val{281} & \val{160/159 pm} & \val{+0.34 V} & \val{+1.33 V} & \val{+1.52 V} & \val{158}\\
+Mn m.p. & Mn $\Delta_aH$ /kJ mol$^{-1}$ & Zr/Hf radius & Cu$^{2+}$/Cu & Cr$_2$O$_7^{2-}$/Cr$^{3+}$ & MnO$_4^-$/Mn$^{2+}$ & $M$(KMnO$_4$) g mol$^{-1}$\\[0.6mm]
+\val{5.92 BM} & \val{6.4 g} & \val{513 K} & \val{333 K} & \val{126$^\circ$} & \val{15\%} & \val{78.8\%}\\
+Mn$^{2+}$ moment & KMnO$_4$ /100 g H$_2$O & KMnO$_4$ decomposes & oxalate titration & Cr--O--Cr angle & alloy radius rule & purity example\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+{\fontsize{6.1}{7.1}\selectfont
+\begin{tcolorbox}[enhanced,colback=cBlue!4,colframe={cBlue},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.2mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cBlue}COMPOUND INDEX}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}formula, oxidation state, one identifying fact}
+\vspace{0.4mm}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.115\linewidth}>{\centering\arraybackslash}p{0.045\linewidth}X>{\raggedright\arraybackslash}p{0.115\linewidth}>{\centering\arraybackslash}p{0.045\linewidth}X@{}}
+\ch{K2Cr2O7} & +6 & orange, primary standard & \ch{KMnO4} & +7 & purple, not a standard\\
+\ch{K2MnO4} & +6 & green, paramagnetic & \ch{Mn2O7} & +7 & green covalent oil\\
+\ch{CrO3} & +6 & acidic, gives H$_2$Cr$_2$O$_7$ & \ch{V2O5} & +5 & amphoteric, Contact catalyst\\
+\ch{TiO2} & +4 & white pigment, amphoteric & \ch{Cu2O} & +1 & red, basic\\
+\ch{Fe3O4} & +2/+3 & mixed oxide (magnetite) & \ch{Ni(CO)4} & 0 & $\pi$-acceptor ligand\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+{\fontsize{6.45}{7.55}\selectfont
+\begin{tcolorbox}[enhanced,colback=cGreen!4,colframe={cGreen},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.2mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cGreen}RAPID FIRE}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}cover the right half and recite}
+\vspace{0.3mm}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{0.135\linewidth}X>{\raggedright\arraybackslash\bfseries}p{0.135\linewidth}X@{}}
+Four series & 3d, 4d, 5d, 6d & Not transition & Zn, Cd, Hg, Cn\\[0.35mm]
+Half-filled & Cr, Cu; Mo, Ag; Au & Max m.p. & V/Cr; Mn lowest\\[0.35mm]
+Largest $\Delta_aH$ & V (515); Zn (126) & Most reducing & Ti ($-1.63$ V)\\[0.35mm]
+Positive $E^\circ$ & Cu (+0.34 V) & Strongest oxidants & Mn$^{3+}$, Co$^{3+}$\\[0.35mm]
+Coloured $d^0$ ion & MnO$_4^-$ (charge transfer) & Tetrahedral & CrO$_4^{2-}$, MnO$_4^-$\\[0.35mm]
+Cr(VI) electrons & 3 per Cr; 6 per Cr$_2$O$_7^{2-}$ & KMnO$_4$ in base & MnO$_2$ (brown)\\[0.35mm]
+Acid for KMnO$_4$ & dilute H$_2$SO$_4$ & Alloy rule & radii within 15\%\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ======================================================================
+%  EXAM TRIGGERS (full width)
+% ======================================================================
+{\fontsize{6.5}{7.7}\selectfont
+\begin{tcolorbox}[enhanced,colback=cOrange!4,colframe={cOrange},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cOrange}IF THE QUESTION SAYS \textellipsis\ ANSWER WITH \textellipsis}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}the trigger words and the phrase the examiner wants}
+\vspace{0.4mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Why coloured?''} $\rightarrow$ partly filled d shell; d--d absorption; the complementary colour is seen.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Why paramagnetic?''} $\rightarrow$ unpaired electrons; $\mu=\sqrt{n(n+2)}$ BM; $d^0$ and $d^{10}$ are diamagnetic.\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Stronger oxidant?''} $\rightarrow$ the more \emph{positive} $E^\circ$ (Mn$^{3+}$ > Cr$^{3+}$; Co$^{3+}$ strongest).
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Why not a transition element?''} $\rightarrow$ $d^{10}$ in the ground-state atom \emph{and} in its common ions (Zn, Cd, Hg, Cn).\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Why passive?''} $\rightarrow$ a protective oxide film; Ti and V in dilute non-oxidising acids.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Why is $\mu$ larger than spin-only?''} $\rightarrow$ orbital contribution, not quenched; Co$^{2+}$ and the heavier ions.\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Why is $d^5$ extra stable?''} $\rightarrow$ exchange energy between parallel spins in degenerate orbitals.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Why is high OS easier down a group?''} $\rightarrow$ heavier d metals stabilise high OS --- the \emph{opposite} of the p-block inert-pair effect.\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Which is a primary standard?''} $\rightarrow$ \ch{K2Cr2O7}; KMnO$_4$ decomposes, so it is standardised.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{``Which medium gives MnO$_2$?''} $\rightarrow$ neutral or faintly alkaline KMnO$_4$; acid goes all the way to Mn$^{2+}$.
+\end{tabularx}
+\end{tcolorbox}}
+
+\end{document}
