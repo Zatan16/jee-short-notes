@@ -131,71 +131,28 @@ general valence \ch{(n-1)d^{1-10}ns^{1-2}}\quad$\vert$\quad
 \end{tabularx}}
 \end{plainbox}
 
-% ======================================================================
-%  TREND STRIP
-% ======================================================================
-\begin{plainbox}{cBlue}
-{\fontsize{7.6}{8.6}\selectfont\bfseries\color{cBlue}TRENDS ACROSS THE 3d SERIES}\hfill
-{\fontsize{6.2}{7}\selectfont\color{muted}read the groups, not the heights: a step up means greater than}
+{\fontsize{6.5}{7.7}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cBlue},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=0.5mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cBlue}READING THE WALL}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}the shape, the configuration behind it, the sentence to write}
 
-\vspace{0.8mm}
-\begin{center}
-\begin{tikzpicture}[x=6.1mm,y=1.35mm,baseline=(current bounding box.north)]
-\fill[ptB!9,rounded corners=0.7mm] (4.5,0.0) rectangle (7.5,3.9);
-\draw[ax] (-0.6,0)--(9.6,0);
-\foreach \x/\y in {0/2.2,1/4.0,2/5.0,3/5.0,4/1.2,5/3.4,6/3.4,7/3.4,8/2.0,9/0.4}{
-  \draw[line width=0.55pt,ptA] (\x-0.5,\y)--(\x+0.5,\y);
-  \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];}
-\foreach \a/\ya/\yb in {0/2.2/4.0,1/4.0/5.0,2/5.0/5.0,3/5.0/1.2,4/1.2/3.4,5/3.4/3.4,6/3.4/3.4,7/3.4/2.0,8/2.0/0.4}{
-  \draw[line width=0.55pt,ptA] (\a+0.5,\ya)--(\a+0.5,\yb);}
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.0) {\l};
-\node[font=\tiny,text=ptB,above] at (5.5,3.9) {Fe--Ni};
-\node[font=\tiny,text=muted] at (4.5,-4.1) {m.p.};
-\node[font=\tiny,text=muted] at (4.5,-5.4) {rise to V--Cr; Mn dip; slow fall};
-\end{tikzpicture}\hfill
-\begin{tikzpicture}[x=6.1mm,y=1.35mm,baseline=(current bounding box.north)]
-\fill[ptB!9,rounded corners=0.7mm] (4.5,2.9) rectangle (7.5,3.9);
-\draw[ax] (-0.6,0)--(9.6,0);
-\foreach \x/\y in {0/1.4,1/3.2,2/4.2,3/2.6,4/0.6,5/3.2,6/3.4,7/3.6,8/1.5,9/0.0}{
-  \draw[line width=0.55pt,ptA] (\x-0.5,\y)--(\x+0.5,\y);
-  \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];}
-\foreach \a/\ya/\yb in {0/1.4/3.2,1/3.2/4.2,2/4.2/2.6,3/2.6/0.6,4/0.6/3.2,5/3.2/3.4,6/3.4/3.6,7/3.6/1.5,8/1.5/0.0}{
-  \draw[line width=0.55pt,ptA] (\a+0.5,\ya)--(\a+0.5,\yb);}
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.0) {\l};
-\node[font=\tiny,text=ptB,above] at (6.0,3.6) {Fe--Ni};
-\node[font=\tiny,text=muted] at (4.5,-4.1) {$\Delta_aH$};
-\node[font=\tiny,text=muted] at (4.5,-5.4) {max at V; Mn dip; Cu--Zn low};
-\end{tikzpicture}
-
-\vspace{1.0mm}
-\begin{tikzpicture}[x=6.1mm,y=1.35mm,baseline=(current bounding box.north)]
-\fill[ptB!9,rounded corners=0.7mm] (4.5,0.5) rectangle (7.5,1.8);
-\draw[ax] (-0.6,0)--(9.6,0);
-\foreach \x/\y in {0/5.0,1/4.0,2/3.0,3/2.2,4/1.5,5/1.2,6/1.0,7/1.0,8/1.6,9/2.6}{
-  \draw[line width=0.55pt,ptA] (\x-0.5,\y)--(\x+0.5,\y);
-  \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];}
-\foreach \a/\ya/\yb in {0/5.0/4.0,1/4.0/3.0,2/3.0/2.2,3/2.2/1.5,4/1.5/1.2,5/1.2/1.0,6/1.0/1.0,7/1.0/1.6,8/1.6/2.6}{
-  \draw[line width=0.55pt,ptA] (\a+0.5,\ya)--(\a+0.5,\yb);}
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.0) {\l};
-\node[font=\tiny,text=ptB,above] at (6.0,1.8) {Mn--Ni};
-\node[font=\tiny,text=muted] at (4.5,-4.1) {atomic radius};
-\node[font=\tiny,text=muted] at (4.5,-5.4) {fall Sc$\to$Cr; flat Mn--Ni; rise Cu, Zn};
-\end{tikzpicture}\hfill
-\begin{tikzpicture}[x=6.1mm,y=1.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.6,0)--(9.6,0);
-\foreach \x/\y in {1/0.8,2/2.0,3/2.8,4/2.0,5/3.4,6/3.4,7/3.6,8/4.8,9/1.2}{
-  \draw[line width=0.55pt,ptA] (\x-0.5,\y)--(\x+0.5,\y);
-  \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];}
-\foreach \a/\ya/\yb in {1/0.8/2.0,2/2.0/2.8,3/2.8/2.0,4/2.0/3.4,5/3.4/3.4,6/3.4/3.6,7/3.6/4.8,8/4.8/1.2}{
-  \draw[line width=0.55pt,ptA] (\a+0.5,\ya)--(\a+0.5,\yb);}
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.0) {\l};
-\node[font=\tiny,text=ptB,below] at (8,4.8) {Cu};
-\node[font=\tiny,text=muted] at (4.5,-4.1) {$E^\circ$(M$^{2+}$/M)};
-\node[font=\tiny,text=muted] at (4.5,-5.4) {Ti lowest; Cu only positive; Zn drops};
-\end{tikzpicture}
-\end{center}
-{\fontsize{6.0}{6.8}\selectfont\color{muted}Each tread is a group of elements with the same behaviour; a vertical jump means ``greater than''. Exact heights are deliberately suppressed. Sc has no $E^\circ$ value, so its column is blank in the fourth plot.}
-\end{plainbox}
+\vspace{0.5mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} \kw{IE$_1$} is almost flat Sc$\to$Ni and then jumps at \kw{Zn} (\val{906}): the 4s$^2$ pair is complete and the next electron comes out of a full 3d$^{10}$.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{IE$_2$} climbs and peaks at \kw{Cu} (\val{1958}): Cu$^+$ is $d^{10}$, so the second electron is taken from a completed shell.\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{IE$_3$} dips at \kw{Fe} (\val{2962}) because Fe$^{3+}$ is $d^5$; Mn$^{3+}$ ($d^4$) is the expensive one at \val{3260}.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{r(M$^{2+}$)} bottoms at \kw{Ni} (\val{70 pm}) and then rises: Zn$^{2+}$ is $d^{10}$, fully shielded, and larger again.\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{r(M$^{3+}$)} falls to \kw{Ni} (\val{60 pm}); Ni$^{3+}$ is the smallest 3d ion NCERT lists.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{E$^\circ$(M$^{3+}$/M$^{2+}$)} is negative for Ti--Cr (reductants) and jumps positive at \kw{Mn} (\val{+1.57 V}) and \kw{Co} (\val{+1.97 V}) --- the two strongest oxidants.\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Density} rises Sc$\to$Cu then falls at \kw{Zn} (\val{7.1}): mass rises while radius shrinks, until the $d^{10}$ expansion.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{$\mu$} is a bell, zero at $d^0$ (Sc$^{3+}$) and $d^{10}$ (Zn$^{2+}$), maximum at \kw{Mn$^{2+}$} ($d^5$, \val{5.92 BM}); a property of the ion, not the element.
+\end{tabularx}
+\end{tcolorbox}}
 
 \vspace{0.6mm}
 
@@ -454,109 +411,137 @@ Cu$^+$ (\ch{d^{10}}) disproportionates: \ch{2Cu^+ -> Cu^2+ + Cu}. Cu$^{2+}$ has 
 % ======================================================================
 \sechead{03}{THE 3d DATA AS PICTURES}{every numerical row of Table 8.2 \textperiodcentered\ ionisation enthalpies \textperiodcentered\ radii \textperiodcentered\ M$^{3+}$/M$^{2+}$ couple \textperiodcentered\ density \textperiodcentered\ magnetic moments}
 
-{\fontsize{6.7}{7.9}\selectfont\color{muted}Page 2 gave the numbers; here is the same data as shape. One point per element, Sc to Zn, except where NCERT gives no value (r(M$^{2+}$) starts at V, r(M$^{3+}$) ends at Ni, E$^\circ$(M$^{3+}$/M$^{2+}$) covers Ti--Co). Graphs are schematic, not to scale; only the red point carries a real number.}
+{\fontsize{6.7}{7.9}\selectfont\color{muted}Page 2 gave the numbers; here they are as shape. All twelve trend graphs live together so the whole pattern can be read at one glance. Each rising stretch is drawn at one constant slope and each falling stretch at one constant slope, so the eye follows direction, not decimal places. One point per element, Sc to Zn, except where NCERT gives no value (r(M$^{2+}$) starts at V, r(M$^{3+}$) ends at Ni, E$^\circ$(M$^{3+}$/M$^{2+}$) covers Ti--Co). Graphs are schematic, not to scale; only the red point carries a real number.}
 
-\vspace{1.2mm}
-\noindent\begin{minipage}[t]{0.49\linewidth}\centering\begin{tikzpicture}[x=6.1mm,y=2.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.4,0)--(9.5,0);
-\draw[tl,ptA] (0.00,3.00)--(1.00,5.10)--(2.00,3.70)--(3.00,4.40)--(4.00,5.80)--(5.00,8.60)--(6.00,7.90)--(7.00,6.50)--(8.00,7.20)--(9.00,10.00);
-\foreach \x/\y in {0/3.00,1/5.10,2/3.70,3/4.40,4/5.80,5/8.60,6/7.90,7/6.50,8/7.20,9/10.00} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
-\fill[ptB] (9,10.00) circle[x radius=0.5mm,y radius=0.5mm];
-\node[font=\tiny,text=ptB,above=0.4mm] at (9,10.0) {906};
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
-\node[font=\tiny,text=muted] at (4.5,-4.5) {IE$_1$};
-\node[font=\tiny,text=muted] at (4.5,-5.9) {flat, then Zn jumps};
-\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\centering\begin{tikzpicture}[x=6.1mm,y=2.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.4,0)--(9.5,0);
-\draw[tl,ptA] (0.00,3.00)--(1.00,3.72)--(2.00,4.73)--(3.00,7.05)--(4.00,5.65)--(5.00,6.35)--(6.00,7.75)--(7.00,9.15)--(8.00,10.00)--(9.00,8.45);
-\foreach \x/\y in {0/3.00,1/3.72,2/4.73,3/7.05,4/5.65,5/6.35,6/7.75,7/9.15,8/10.00,9/8.45} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
-\fill[ptB] (8,10.00) circle[x radius=0.5mm,y radius=0.5mm];
-\node[font=\tiny,text=ptB,above=0.4mm] at (8,10.0) {1958};
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
-\node[font=\tiny,text=muted] at (4.5,-4.5) {IE$_2$};
-\node[font=\tiny,text=muted] at (4.5,-5.9) {peak at Cu ($d^{10}$)};
-\end{tikzpicture}\end{minipage}\par\vspace{2.4mm}\noindent\begin{minipage}[t]{0.49\linewidth}\centering\begin{tikzpicture}[x=6.1mm,y=2.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.4,0)--(9.5,0);
-\draw[tl,ptA] (0.00,3.00)--(1.00,4.27)--(2.00,5.12)--(3.00,6.51)--(4.00,7.91)--(5.00,5.82)--(6.00,7.21)--(7.00,8.61)--(8.00,9.30)--(9.00,10.00);
-\foreach \x/\y in {0/3.00,1/4.27,2/5.12,3/6.51,4/7.91,5/5.82,6/7.21,7/8.61,8/9.30,9/10.00} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
-\fill[ptB] (5,5.82) circle[x radius=0.5mm,y radius=0.5mm];
-\node[font=\tiny,text=ptB,above=0.4mm] at (5,5.76) {2962};
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
-\node[font=\tiny,text=muted] at (4.5,-4.5) {IE$_3$};
-\node[font=\tiny,text=muted] at (4.5,-5.9) {Fe dip; Mn high};
-\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\centering\begin{tikzpicture}[x=6.1mm,y=2.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.4,0)--(9.5,0);
-\draw[tl,ptA] (2.00,8.95)--(3.00,10.00)--(4.00,10.00)--(5.00,7.90)--(6.00,5.80)--(7.00,3.00)--(8.00,4.75)--(9.00,6.85);
-\foreach \x/\y in {2/8.95,3/10.00,4/10.00,5/7.90,6/5.80,7/3.00,8/4.75,9/6.85} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
-\fill[ptB] (7,3.00) circle[x radius=0.5mm,y radius=0.5mm];
-\node[font=\tiny,text=ptB,above=0.4mm] at (7,3.0) {70};
-\foreach \x/\l in {2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
-\node[font=\tiny,text=muted] at (4.5,-4.5) {r(M$^{2+}$)};
-\node[font=\tiny,text=muted] at (4.5,-5.9) {minimum at Ni};
-\end{tikzpicture}\end{minipage}\par\vspace{2.4mm}\noindent\begin{minipage}[t]{0.49\linewidth}\centering\begin{tikzpicture}[x=6.1mm,y=2.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.4,0)--(9.5,0);
-\draw[tl,ptA] (0.00,10.00)--(1.00,8.25)--(2.00,6.15)--(3.00,5.10)--(4.00,7.20)--(5.00,7.20)--(6.00,4.05)--(7.00,3.00);
-\foreach \x/\y in {0/10.00,1/8.25,2/6.15,3/5.10,4/7.20,5/7.20,6/4.05,7/3.00} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
-\fill[ptB] (7,3.00) circle[x radius=0.5mm,y radius=0.5mm];
-\node[font=\tiny,text=ptB,above=0.4mm] at (7,3.0) {60};
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
-\node[font=\tiny,text=muted] at (4.5,-4.5) {r(M$^{3+}$)};
-\node[font=\tiny,text=muted] at (4.5,-5.9) {falls to Ni};
-\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\centering\begin{tikzpicture}[x=6.1mm,y=2.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.4,0)--(9.5,0);
-\draw[tl,ptA] (1.00,4.25)--(2.00,5.49)--(3.00,3.00)--(4.00,8.75)--(5.00,6.74)--(6.00,10.00);
-\foreach \x/\y in {1/4.25,2/5.49,3/3.00,4/8.75,5/6.74,6/10.00} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
-\fill[ptB] (6,10.00) circle[x radius=0.5mm,y radius=0.5mm];
-\node[font=\tiny,text=ptB,above=0.4mm] at (6,10.0) {+1.97};
-\foreach \x/\l in {1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
-\draw[dashed,gray!80,line width=0.35pt] (-0.4,4.21)--(9.6,4.21);
-\node[font=\tiny,text=muted,above right] at (4.4,4.21) {$0$};
-\node[font=\tiny,text=muted] at (3.5,-4.5) {E$^\circ$(M$^{3+}$/M$^{2+}$)};
-\node[font=\tiny,text=muted] at (3.5,-5.9) {Mn, Co strongly $+$};
-\end{tikzpicture}\end{minipage}\par\vspace{2.4mm}\noindent\begin{minipage}[t]{0.49\linewidth}\centering\begin{tikzpicture}[x=6.1mm,y=2.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.4,0)--(9.5,0);
-\draw[tl,ptA] (0.00,3.00)--(1.00,3.70)--(2.00,5.74)--(3.00,7.45)--(4.00,8.09)--(5.00,8.72)--(6.00,9.36)--(7.00,10.00)--(8.00,10.00)--(9.00,6.81);
-\foreach \x/\y in {0/3.00,1/3.70,2/5.74,3/7.45,4/8.09,5/8.72,6/9.36,7/10.00,8/10.00,9/6.81} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
-\fill[ptB] (9,6.81) circle[x radius=0.5mm,y radius=0.5mm];
-\node[font=\tiny,text=ptB,above=0.4mm] at (9,7.7) {7.1};
-\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
-\node[font=\tiny,text=muted] at (4.5,-4.5) {density};
-\node[font=\tiny,text=muted] at (4.5,-5.9) {rise; Zn drops};
-\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\centering\begin{tikzpicture}[x=6.1mm,y=2.35mm,baseline=(current bounding box.north)]
-\draw[ax] (-0.4,0)--(10.5,0);
-\draw[tl,ptA] (0.00,3.00)--(1.00,5.01)--(2.00,6.29)--(3.00,7.53)--(4.00,8.76)--(5.00,10.00)--(6.00,8.76)--(7.00,7.53)--(8.00,6.29)--(9.00,5.01)--(10.00,3.00);
-\foreach \x/\y in {0/3.00,1/5.01,2/6.29,3/7.53,4/8.76,5/10.00,6/8.76,7/7.53,8/6.29,9/5.01,10/3.00} \fill[ptA] (\x,\y) circle[x radius=0.5mm,y radius=0.5mm];
-\fill[ptB] (5,10.00) circle[x radius=0.5mm,y radius=0.5mm];
-\node[font=\tiny,text=ptB,above=0.4mm] at (5,10.0) {5.92};
-\foreach \x/\l in {0/Sc$^{3+}$,1/Ti$^{3+}$,2/Ti$^{2+}$,3/V$^{2+}$,4/Cr$^{2+}$,5/Mn$^{2+}$,6/Fe$^{2+}$,7/Co$^{2+}$,8/Ni$^{2+}$,9/Cu$^{2+}$,10/Zn$^{2+}$} \node[font=\tiny,text=ink] at (\x,-2.3) {\l};
-\node[font=\tiny,text=muted] at (5.0,-4.5) {$\mu$ / BM};
-\node[font=\tiny,text=muted] at (5.0,-5.9) {bell: max Mn$^{2+}$};
-\end{tikzpicture}\end{minipage}\par\vspace{2.4mm}
-% ======================================================================
-{\fontsize{6.5}{7.7}\selectfont
-\begin{tcolorbox}[enhanced,colback=white,colframe={cBlue},boxrule=0.45pt,leftrule=2.2pt,
-  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=0.5mm]
-{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cBlue}READING THE WALL}\hfill
-{\fontsize{6.1}{6.9}\selectfont\color{muted}the shape, the configuration behind it, the sentence to write}
+\vspace{0.8mm}
+\noindent\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(9.60,0);
+\draw[tl,ptA] (0.00,7.20)--(1.00,8.60)--(2.00,10.00)--(3.00,8.60)--(4.00,7.20)--(5.00,8.60)--(6.00,7.20)--(7.00,5.80)--(8.00,4.40)--(9.00,3.00);
+\foreach \x/\y in {0.00/7.20,1.00/8.60,2.00/10.00,3.00/8.60,4.00/7.20,5.00/8.60,6.00/7.20,7.00/5.80,8.00/4.40,9.00/3.00} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (4.00,7.20) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,below=0.8mm] at (4.00,7.20) {1246};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (4.5,-2.75) {m.p.};
+\node[font=\tiny,text=muted] at (4.5,-3.65) {max V; Mn dip};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(9.60,0);
+\draw[tl,ptA] (0.00,3.00)--(1.00,5.33)--(2.00,7.67)--(3.00,5.33)--(4.00,3.00)--(5.00,5.33)--(6.00,7.67)--(7.00,10.00)--(8.00,7.67)--(9.00,5.33);
+\foreach \x/\y in {0.00/3.00,1.00/5.33,2.00/7.67,3.00/5.33,4.00/3.00,5.00/5.33,6.00/7.67,7.00/10.00,8.00/7.67,9.00/5.33} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (4.00,3.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,below=0.8mm] at (4.00,3.00) {281};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (4.5,-2.75) {$\Delta_aH$};
+\node[font=\tiny,text=muted] at (4.5,-3.65) {max V; Mn dip};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(9.60,0);
+\draw[tl,ptA] (0.00,10.00)--(1.00,9.00)--(2.00,8.00)--(3.00,7.00)--(4.00,6.00)--(5.00,5.00)--(6.00,4.00)--(7.00,3.00)--(8.00,4.00)--(9.00,5.00);
+\foreach \x/\y in {0.00/10.00,1.00/9.00,2.00/8.00,3.00/7.00,4.00/6.00,5.00/5.00,6.00/4.00,7.00/3.00,8.00/4.00,9.00/5.00} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (4.00,6.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,above left=0.4mm] at (4.00,6.00) {127};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (4.5,-2.75) {atomic radius};
+\node[font=\tiny,text=muted] at (4.5,-3.65) {falls to Ni; rise Cu--Zn};
+\end{tikzpicture}\end{minipage}
 
-\vspace{0.5mm}
-\begin{tabularx}{\linewidth}{@{}X X@{}}
-\textcolor{cGrey}{$\blacktriangleright$} \kw{IE$_1$} is almost flat Sc$\to$Ni and then jumps at \kw{Zn} (\val{906}): the 4s$^2$ pair is complete and the next electron comes out of a full 3d$^{10}$.
-&
-\textcolor{cGrey}{$\blacktriangleright$} \kw{IE$_2$} climbs and peaks at \kw{Cu} (\val{1958}): Cu$^+$ is $d^{10}$, so the second electron is taken from a completed shell.\\[0.6mm]
-\textcolor{cGrey}{$\blacktriangleright$} \kw{IE$_3$} dips at \kw{Fe} (\val{2962}) because Fe$^{3+}$ is $d^5$; Mn$^{3+}$ ($d^4$) is the expensive one at \val{3260}.
-&
-\textcolor{cGrey}{$\blacktriangleright$} \kw{r(M$^{2+}$)} bottoms at \kw{Ni} (\val{70 pm}) and then rises: Zn$^{2+}$ is $d^{10}$, fully shielded, and larger again.\\[0.6mm]
-\textcolor{cGrey}{$\blacktriangleright$} \kw{r(M$^{3+}$)} falls to \kw{Ni} (\val{60 pm}); Ni$^{3+}$ is the smallest 3d ion NCERT lists.
-&
-\textcolor{cGrey}{$\blacktriangleright$} \kw{E$^\circ$(M$^{3+}$/M$^{2+}$)} is negative for Ti--Cr (reductants) and jumps positive at \kw{Mn} (\val{+1.57 V}) and \kw{Co} (\val{+1.97 V}) --- the two strongest oxidants.\\[0.6mm]
-\textcolor{cGrey}{$\blacktriangleright$} \kw{Density} rises Sc$\to$Cu then falls at \kw{Zn} (\val{7.1}): mass rises while radius shrinks, until the $d^{10}$ expansion.
-&
-\textcolor{cGrey}{$\blacktriangleright$} \kw{$\mu$} is a bell, zero at $d^0$ (Sc$^{3+}$) and $d^{10}$ (Zn$^{2+}$), maximum at \kw{Mn$^{2+}$} ($d^5$, \val{5.92 BM}); a property of the ion, not the element.
-\end{tabularx}
-\end{tcolorbox}}
+\par\vspace{1.4mm}
+\noindent\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (0.60,0)--(9.60,0);
+\draw[tl,ptA] (1.00,3.00)--(2.00,4.40)--(3.00,5.80)--(4.00,4.40)--(5.00,5.80)--(6.00,7.20)--(7.00,8.60)--(8.00,10.00)--(9.00,8.60);
+\foreach \x/\y in {1.00/3.00,2.00/4.40,3.00/5.80,4.00/4.40,5.00/5.80,6.00/7.20,7.00/8.60,8.00/10.00,9.00/8.60} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (8.00,10.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,above=0.8mm] at (8.00,10.00) {+0.34};
+\foreach \x/\l in {1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (5.0,-2.75) {$E^\circ$(M$^{2+}$/M)};
+\node[font=\tiny,text=muted] at (5.0,-3.65) {Cu only positive};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(9.60,0);
+\draw[tl,ptA] (0.00,3.00)--(1.00,5.33)--(2.00,3.00)--(3.00,5.33)--(4.00,7.67)--(5.00,10.00)--(6.00,7.67)--(7.00,5.33)--(8.00,7.67)--(9.00,10.00);
+\foreach \x/\y in {0.00/3.00,1.00/5.33,2.00/3.00,3.00/5.33,4.00/7.67,5.00/10.00,6.00/7.67,7.00/5.33,8.00/7.67,9.00/10.00} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (9.00,10.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,above left=0.4mm] at (9.00,10.00) {906};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (4.5,-2.75) {IE$_1$};
+\node[font=\tiny,text=muted] at (4.5,-3.65) {flat, then Zn jumps};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(9.60,0);
+\draw[tl,ptA] (0.00,3.00)--(1.00,4.17)--(2.00,5.33)--(3.00,6.50)--(4.00,5.33)--(5.00,6.50)--(6.00,7.67)--(7.00,8.83)--(8.00,10.00)--(9.00,8.83);
+\foreach \x/\y in {0.00/3.00,1.00/4.17,2.00/5.33,3.00/6.50,4.00/5.33,5.00/6.50,6.00/7.67,7.00/8.83,8.00/10.00,9.00/8.83} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (8.00,10.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,above=0.8mm] at (8.00,10.00) {1958};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (4.5,-2.75) {IE$_2$};
+\node[font=\tiny,text=muted] at (4.5,-3.65) {peak at Cu ($d^{10}$)};
+\end{tikzpicture}\end{minipage}
 
-% ======================================================================
+\par\vspace{1.4mm}
+\noindent\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(9.60,0);
+\draw[tl,ptA] (0.00,3.00)--(1.00,4.00)--(2.00,5.00)--(3.00,6.00)--(4.00,7.00)--(5.00,6.00)--(6.00,7.00)--(7.00,8.00)--(8.00,9.00)--(9.00,10.00);
+\foreach \x/\y in {0.00/3.00,1.00/4.00,2.00/5.00,3.00/6.00,4.00/7.00,5.00/6.00,6.00/7.00,7.00/8.00,8.00/9.00,9.00/10.00} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (5.00,6.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,below=0.8mm] at (5.00,6.00) {2962};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (4.5,-2.75) {IE$_3$};
+\node[font=\tiny,text=muted] at (4.5,-3.65) {Fe dip; Mn high};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (1.60,0)--(9.60,0);
+\draw[tl,ptA] (2.00,5.33)--(3.00,7.67)--(4.00,10.00)--(5.00,7.67)--(6.00,5.33)--(7.00,3.00)--(8.00,5.33)--(9.00,7.67);
+\foreach \x/\y in {2.00/5.33,3.00/7.67,4.00/10.00,5.00/7.67,6.00/5.33,7.00/3.00,8.00/5.33,9.00/7.67} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (7.00,3.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,below=0.8mm] at (7.00,3.00) {70};
+\foreach \x/\l in {2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (5.5,-2.75) {r(M$^{2+}$)};
+\node[font=\tiny,text=muted] at (5.5,-3.65) {minimum at Ni};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(7.60,0);
+\draw[tl,ptA] (0.00,10.00)--(1.00,7.67)--(2.00,5.33)--(3.00,3.00)--(4.00,5.33)--(5.00,7.67)--(6.00,5.33)--(7.00,3.00);
+\foreach \x/\y in {0.00/10.00,1.00/7.67,2.00/5.33,3.00/3.00,4.00/5.33,5.00/7.67,6.00/5.33,7.00/3.00} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (7.00,3.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,below=0.8mm] at (7.00,3.00) {60};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (3.5,-2.75) {r(M$^{3+}$)};
+\node[font=\tiny,text=muted] at (3.5,-3.65) {falls to Ni};
+\end{tikzpicture}\end{minipage}
+
+\par\vspace{1.4mm}
+\noindent\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (0.60,0)--(6.60,0);
+\draw[tl,ptA] (1.00,3.00)--(2.00,10.00)--(3.00,3.00)--(4.00,10.00)--(5.00,3.00)--(6.00,10.00);
+\foreach \x/\y in {1.00/3.00,2.00/10.00,3.00/3.00,4.00/10.00,5.00/3.00,6.00/10.00} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (6.00,10.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,above left=0.4mm] at (6.00,10.00) {+1.97};
+\foreach \x/\l in {1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (3.5,-2.75) {$E^\circ$(M$^{3+}$/M$^{2+}$)};
+\node[font=\tiny,text=muted] at (3.5,-3.65) {Mn, Co strongly +};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(9.60,0);
+\draw[tl,ptA] (0.00,3.00)--(1.00,3.88)--(2.00,4.75)--(3.00,5.62)--(4.00,6.50)--(5.00,7.38)--(6.00,8.25)--(7.00,9.12)--(8.00,10.00)--(9.00,9.12);
+\foreach \x/\y in {0.00/3.00,1.00/3.88,2.00/4.75,3.00/5.62,4.00/6.50,5.00/7.38,6.00/8.25,7.00/9.12,8.00/10.00,9.00/9.12} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (9.00,9.12) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,above left=0.4mm] at (9.00,9.12) {7.1};
+\foreach \x/\l in {0/Sc,1/Ti,2/V,3/Cr,4/Mn,5/Fe,6/Co,7/Ni,8/Cu,9/Zn} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (4.5,-2.75) {density};
+\node[font=\tiny,text=muted] at (4.5,-3.65) {rise; Zn drops};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[t]{0.318\linewidth}\centering\begin{tikzpicture}[x=5.2mm,y=3.2mm,baseline=(current bounding box.north)]
+\draw[ax] (-0.50,0)--(10.60,0);
+\draw[tl,ptA] (0.00,3.00)--(1.00,4.40)--(2.00,5.80)--(3.00,7.20)--(4.00,8.60)--(5.00,10.00)--(6.00,8.60)--(7.00,7.20)--(8.00,5.80)--(9.00,4.40)--(10.00,3.00);
+\foreach \x/\y in {0.00/3.00,1.00/4.40,2.00/5.80,3.00/7.20,4.00/8.60,5.00/10.00,6.00/8.60,7.00/7.20,8.00/5.80,9.00/4.40,10.00/3.00} \fill[ptA] (\x,\y) circle[x radius=0.45mm,y radius=0.45mm];
+\fill[ptB] (5.00,10.00) circle[x radius=0.45mm,y radius=0.45mm];
+\node[font=\tiny,text=ptB,fill=white,inner sep=0.15mm,above=0.8mm] at (5.00,10.00) {5.92};
+\foreach \x/\l in {0/Sc$^{3+}$,1/Ti$^{3+}$,2/Ti$^{2+}$,3/V$^{2+}$,4/Cr$^{2+}$,5/Mn$^{2+}$,6/Fe$^{2+}$,7/Co$^{2+}$,8/Ni$^{2+}$,9/Cu$^{2+}$,10/Zn$^{2+}$} \node[font=\tiny,text=ink] at (\x,-1.35) {\l};
+\node[font=\tiny,text=muted] at (5.0,-2.75) {$\mu$ / BM};
+\node[font=\tiny,text=muted] at (5.0,-3.65) {bell: max Mn$^{2+}$};
+\end{tikzpicture}\end{minipage}
+
+\par\vspace{1.4mm}
 {\fontsize{6.5}{7.7}\selectfont
 \begin{tcolorbox}[enhanced,colback=cOrange!4,colframe={cOrange},boxrule=0.45pt,
   arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.6mm]
@@ -577,7 +562,6 @@ Cu$^+$ (\ch{d^{10}}) disproportionates: \ch{2Cu^+ -> Cu^2+ + Cu}. Cu$^{2+}$ has 
 \end{tabularx}
 \end{tcolorbox}}
 
-% ======================================================================
 {\fontsize{6.2}{7.2}\selectfont
 \begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
   arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.8mm,bottom=0.9mm,before skip=1.4mm]
@@ -601,22 +585,23 @@ IE$_1$ of Zn & IE$_2$ of Cu & IE$_3$ of Fe & r(Ni$^{2+}$) & E$^\circ$(Mn$^{3+}$/
 % ======================================================================
 %  TABLE 8.5 : HALIDES
 % ======================================================================
-{\fontsize{6.05}{7.15}\selectfont
+{\fontsize{5.85}{6.9}\selectfont
 \begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
   arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=1.0mm,bottom=1.1mm,before skip=0mm]
-{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}TABLE 8.5 \textperiodcentered\ HALIDES: COMPOUND + HALOGENS}\hfill
-{\fontsize{6.1}{6.9}\selectfont\color{muted}the halogens that actually form the compound are written beside it}
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}TABLE 8.5 \textperiodcentered\ HALIDES BY OXIDATION STATE}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}the halogens that form each compound are written in brackets}
 
 \vspace{0.6mm}
-\setlength{\tabcolsep}{0.4mm}%
-\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.055\linewidth}X@{}}
-\cellcolor{navy}\color{white}\bfseries OS & \cellcolor{navy}\color{white}\bfseries Compound (halogens that exist)\\
-\rowcolor{gray!8}+6 & $\mathrm{CrF_6}$ (F)\\
-+5 & $\mathrm{VF_5}$ (F); $\mathrm{CrF_5}$ (F)\\
-\rowcolor{gray!8}+4 & $\mathrm{TiX_4}$ (F, Cl, Br, I); $\mathrm{VX_4}$ (F, Cl, Br, I); $\mathrm{CrX_4}$ (F, Cl, Br, I); $\mathrm{MnF_4}$ (F)\\
-+3 & $\mathrm{TiX_3}$ (F, Cl, Br, I); $\mathrm{VX_3}$ (F, Cl, Br, I); $\mathrm{CrX_3}$ (F, Cl, Br, I); $\mathrm{MnF_3}$ (F); $\mathrm{FeX_3}$ (F, Cl, Br); $\mathrm{CoF_3}$ (F)\\
-\rowcolor{gray!8}+2 & $\mathrm{TiX_2}$ (Cl, Br, I); $\mathrm{VX_2}$ (F, Cl, Br, I); $\mathrm{CrX_2}$ (F, Cl, Br, I); $\mathrm{MnX_2}$ (F, Cl, Br, I); $\mathrm{FeX_2}$ (F, Cl, Br, I); $\mathrm{CoX_2}$ (F, Cl, Br, I); $\mathrm{NiX_2}$ (F, Cl, Br, I); $\mathrm{CuX_2}$ (F, Cl, Br); $\mathrm{ZnX_2}$ (F, Cl, Br, I)\\
-+1 & $\mathrm{CuX}$ (Cl, Br, I)\\
+\setlength{\tabcolsep}{0.22mm}%
+\renewcommand{\arraystretch}{1.02}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.05\linewidth}*{9}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries OS & \cellcolor{navy}\color{white}\bfseries Ti & \cellcolor{navy}\color{white}\bfseries V & \cellcolor{navy}\color{white}\bfseries Cr & \cellcolor{navy}\color{white}\bfseries Mn & \cellcolor{navy}\color{white}\bfseries Fe & \cellcolor{navy}\color{white}\bfseries Co & \cellcolor{navy}\color{white}\bfseries Ni & \cellcolor{navy}\color{white}\bfseries Cu & \cellcolor{navy}\color{white}\bfseries Zn\\
+\rowcolor{gray!8}+6 & & & $\mathrm{CrF_6}$\newline{\fontsize{5}{5.7}\selectfont (F)} & & & & & & \\
++5 & & $\mathrm{VF_5}$\newline{\fontsize{5}{5.7}\selectfont (F)} & $\mathrm{CrF_5}$\newline{\fontsize{5}{5.7}\selectfont (F)} & & & & & & \\
+\rowcolor{gray!8}+4 & $\mathrm{TiX_4}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{VX_4}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{CrX_4}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{MnF_4}$\newline{\fontsize{5}{5.7}\selectfont (F)} & & & & & \\
++3 & $\mathrm{TiX_3}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{VX_3}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{CrX_3}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{MnF_3}$\newline{\fontsize{5}{5.7}\selectfont (F)} & $\mathrm{FeX_3}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br)} & $\mathrm{CoF_3}$\newline{\fontsize{5}{5.7}\selectfont (F)} & & & \\
+\rowcolor{gray!8}+2 & $\mathrm{TiX_2}$\newline{\fontsize{5}{5.7}\selectfont (Cl, Br, I)} & $\mathrm{VX_2}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{CrX_2}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{MnX_2}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{FeX_2}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{CoX_2}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{NiX_2}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)} & $\mathrm{CuX_2}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br)} & $\mathrm{ZnX_2}$\newline{\fontsize{5}{5.7}\selectfont (F, Cl, Br, I)}\\
++1 & & & & & & & & $\mathrm{CuX}$\newline{\fontsize{5}{5.7}\selectfont (Cl, Br, I)} & \\
 \end{tabularx}
 \vspace{0.3mm}
 \noteunit{Sc forms only ScX$_3$. Mn(VII) is \ch{MnO3F}, not a simple halide. CuI$_2$ does not exist: \ch{2Cu^{2+} + 4I^- -> Cu2I2 + I2}.}
@@ -627,24 +612,25 @@ IE$_1$ of Zn & IE$_2$ of Cu & IE$_3$ of Fe & r(Ni$^{2+}$) & E$^\circ$(Mn$^{3+}$/
 % ======================================================================
 %  TABLE 8.6 : OXIDES
 % ======================================================================
-{\fontsize{6.05}{7.15}\selectfont
+{\fontsize{5.85}{6.95}\selectfont
 \begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
-  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=1.0mm,bottom=1.1mm,before skip=0mm]
-{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}TABLE 8.6 \textperiodcentered\ OXIDES: COMPOUND + ACID--BASE NATURE}\hfill
-{\fontsize{6.1}{6.9}\selectfont\color{muted}ac = acidic, b = basic, am = amphoteric; the highest oxide tracks the group}
+  arc=0.8mm,outer arc=0.8mm,left=1.5mm,right=1.3mm,top=1.0mm,bottom=1.1mm,before skip=0mm]
+{\fontsize{7.5}{8.8}\selectfont\bfseries\color{cGrey}TABLE 8.6 \textperiodcentered\ OXIDES BY OXIDATION STATE}\hfill
+{\fontsize{6.1}{6.9}\selectfont\color{muted}ac = acidic, b = basic, am = amphoteric; written beside each oxide}
 
 \vspace{0.6mm}
-\setlength{\tabcolsep}{0.4mm}%
-\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.055\linewidth}X@{}}
-\cellcolor{navy}\color{white}\bfseries OS & \cellcolor{navy}\color{white}\bfseries Oxide (nature)\\
-\rowcolor{gray!8}+7 & $\mathrm{Mn_2O_7}$ (ac)\\
-+6 & $\mathrm{CrO_3}$ (ac)\\
-\rowcolor{gray!8}+5 & $\mathrm{V_2O_5}$ (am)\\
-+4 & $\mathrm{TiO_2}$ (am); $\mathrm{V_2O_4}$ (b); $\mathrm{CrO_2}$ (b); $\mathrm{MnO_2}$ (am)\\
-\rowcolor{gray!8}+3 & $\mathrm{Sc_2O_3}$ (b); $\mathrm{Ti_2O_3}$ (b); $\mathrm{V_2O_3}$ (b); $\mathrm{Cr_2O_3}$ (am); $\mathrm{Mn_2O_3}$ (b); $\mathrm{Fe_2O_3}$ (b)\\
-mixed & $\mathrm{Mn_3O_4}$ (b); $\mathrm{Fe_3O_4}$ (b); $\mathrm{Co_3O_4}$ (b)\\
-\rowcolor{gray!8}+2 & $\mathrm{TiO}$ (b); $\mathrm{VO}$ (b); $\mathrm{CrO}$ (b); $\mathrm{MnO}$ (b); $\mathrm{FeO}$ (b); $\mathrm{CoO}$ (b); $\mathrm{NiO}$ (b); $\mathrm{CuO}$ (b); $\mathrm{ZnO}$ (am)\\
-+1 & $\mathrm{Cu_2O}$ (b)\\
+\setlength{\tabcolsep}{0.18mm}%
+\renewcommand{\arraystretch}{1.02}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.048\linewidth}*{10}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{navy}\color{white}\bfseries OS & \cellcolor{navy}\color{white}\bfseries Sc & \cellcolor{navy}\color{white}\bfseries Ti & \cellcolor{navy}\color{white}\bfseries V & \cellcolor{navy}\color{white}\bfseries Cr & \cellcolor{navy}\color{white}\bfseries Mn & \cellcolor{navy}\color{white}\bfseries Fe & \cellcolor{navy}\color{white}\bfseries Co & \cellcolor{navy}\color{white}\bfseries Ni & \cellcolor{navy}\color{white}\bfseries Cu & \cellcolor{navy}\color{white}\bfseries Zn\\
+\rowcolor{gray!8}+7 & & & & & $\mathrm{Mn_2O_7}$ (ac) & & & & & \\
++6 & & & & $\mathrm{CrO_3}$ (ac) & & & & & & \\
+\rowcolor{gray!8}+5 & & & $\mathrm{V_2O_5}$ (am) & & & & & & & \\
++4 & & $\mathrm{TiO_2}$ (am) & $\mathrm{V_2O_4}$ (b) & $\mathrm{CrO_2}$ (b) & $\mathrm{MnO_2}$ (am) & & & & & \\
+\rowcolor{gray!8}+3 & $\mathrm{Sc_2O_3}$ (b) & $\mathrm{Ti_2O_3}$ (b) & $\mathrm{V_2O_3}$ (b) & $\mathrm{Cr_2O_3}$ (am) & $\mathrm{Mn_2O_3}$ (b) & $\mathrm{Fe_2O_3}$ (b) & & & & \\
+mixed & & & & & $\mathrm{Mn_3O_4}$ (b) & $\mathrm{Fe_3O_4}$ (b) & $\mathrm{Co_3O_4}$ (b) & & & \\
+\rowcolor{gray!8}+2 & & $\mathrm{TiO}$ (b) & $\mathrm{VO}$ (b) & $\mathrm{CrO}$ (b) & $\mathrm{MnO}$ (b) & $\mathrm{FeO}$ (b) & $\mathrm{CoO}$ (b) & $\mathrm{NiO}$ (b) & $\mathrm{CuO}$ (b) & $\mathrm{ZnO}$ (am) \\
++1 & & & & & & & & & $\mathrm{Cu_2O}$ (b) & \\
 \end{tabularx}
 \vspace{0.3mm}
 \noteunit{``mixed'' = two oxidation states in one oxide: Mn$_3$O$_4$ = Mn$^{II}$Mn$^{III}_2$O$_4$, Fe$_3$O$_4$ = Fe$^{II}$Fe$^{III}_2$O$_4$, Co$_3$O$_4$ = Co$^{II}$Co$^{III}_2$O$_4$.}
@@ -760,21 +746,7 @@ mixed & $\mathrm{Mn_3O_4}$ (b); $\mathrm{Fe_3O_4}$ (b); $\mathrm{Co_3O_4}$ (b)\\
 \end{tabularx}
 \end{tcolorbox}}
 
-% ======================================================================
-%  NUMBERS STRIP (full width)
-% ======================================================================
-{\fontsize{6.2}{7.2}\selectfont
-\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
-  arc=0.8mm,outer arc=0.8mm,left=1.7mm,right=1.5mm,top=0.9mm,bottom=1.0mm,before skip=1.4mm]
-{\fontsize{7.3}{8.5}\selectfont\bfseries\color{cGrey}NUMBERS THAT DECIDE THE ANSWER}\hfill
-{\fontsize{6.0}{6.8}\selectfont\color{muted}quote the value, then the reason}
-\vspace{0.5mm}
-\setlength{\tabcolsep}{0.4mm}%
-\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
-\val{+1.57 V} & \val{+1.97 V} & \val{+0.34 V} & \val{160 / 159 pm} & \val{1246 K} & \val{281 kJ mol$^{-1}$}\\
-Mn$^{3+}$/Mn$^{2+}$ & Co$^{3+}$/Co$^{2+}$ & Cu$^{2+}$/Cu & Zr / Hf radius & Mn m.p. & Mn $\Delta_aH$\\
-\end{tabularx}
-\end{tcolorbox}}
+
 
 % ======================================================================
 %  FIVE-SECOND CHECK (full width)
