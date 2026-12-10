@@ -36,12 +36,12 @@ gallery → definitions / self-check / compound index.
 
 | Chapter | Source | PDF | Pages |
 |---|---|---|---|
-| Dual Nature of Radiation and Matter | `physics/Dual Nature - Short Notes.tex` | `pdfs/physics/Dual Nature - Short Notes.pdf` | 4 |
-| Atoms | `physics/Atoms - Short Notes.tex` | `pdfs/physics/Atoms - Short Notes.pdf` | 5 |
-| Nuclei | `physics/Nuclei - Short Notes.tex` | `pdfs/physics/Nuclei - Short Notes.pdf` | 4 |
+| Dual Nature of Radiation and Matter | `physics/Dual Nature - Short Notes.tex` | `pdfs/physics/Dual Nature - Short Notes.pdf` | 5 |
+| Atoms | `physics/Atoms - Short Notes.tex` | `pdfs/physics/Atoms - Short Notes.pdf` | 6 |
+| Nuclei | `physics/Nuclei - Short Notes.tex` | `pdfs/physics/Nuclei - Short Notes.pdf` | 5 |
 | Gravitation | `physics/Gravitation - Short Notes.tex` | `pdfs/physics/Gravitation - Short Notes.pdf` | 7 |
 
-Most modern-physics chapters are four or five sides: a formula/concept opening, a
+Most modern-physics chapters are five or six sides: a formula/concept opening, a
 definitions-and-physical-picture page, an advanced JEE page (derivations, graphs,
 worked examples), then the formula sheet, traps and recall numbers. Gravitation is
 a seven-page arc: field and potential → the shape gallery and formula bank → g,

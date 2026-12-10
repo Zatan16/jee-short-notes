@@ -6,7 +6,7 @@
 \documentclass[8pt]{extarticle}
 \input{physics-style}
 
-\physicsheader{DUAL NATURE \textperiodcentered\ RADIATION \& MATTER}{JEE Main revision \textperiodcentered\ NCERT Class XII, Ch.\ 11}
+\physicsheader{DUAL NATURE \textperiodcentered\ RADIATION \& MATTER}{JEE Main \& Advanced revision \textperiodcentered\ NCERT Class XII, Ch.\ 11}
 
 \begin{document}
 
@@ -614,6 +614,167 @@ An electron microscope can therefore resolve individual atoms ($\sim0.1$ nm); el
 0.173 nm & 0.123 nm & 0.0388 nm & 0.0123 nm\\
 \end{tabularx}}
 At the same voltage a proton has $\lambda$ smaller by $\sqrt{m_p/m_e}\approx43$.
+\end{note}
+
+\end{multicols}
+
+\newpage
+
+% ======================================================================
+%  PAGE 5 : JEE ADVANCED FORMULA VAULT
+% ======================================================================
+\sectionhead{JEE ADVANCED FORMULA VAULT}{two-state photoelectric, sphere charging, matter-wave ratios, relativistic and uncertainty shortcuts}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{TWO-STATE PHOTOELECTRIC}{cBlue}
+For the same metal at two wavelengths:
+\fml{\frac{hc}{\lambda_1}=\phi+eV_1,\qquad \frac{hc}{\lambda_2}=\phi+eV_2}
+Subtract to eliminate $\phi$:
+\fml{h=\frac{e(V_1-V_2)}{c\left(\frac1{\lambda_1}-\frac1{\lambda_2}\right)}
+=\frac{e\lambda_1\lambda_2(V_1-V_2)}{c(\lambda_2-\lambda_1)}}
+This is the JEE Advanced 2016 Paper 1 route: the $(\lambda,V_0)$ pairs lie on one line whose slope is $hc/e$.
+\sub{Speed ratio given instead}
+Use $K\propto u^2$:
+\fml{\frac{hc/\lambda_1-\phi}{hc/\lambda_2-\phi}=\left(\frac{u_1}{u_2}\right)^2}
+For $248$ nm and $310$ nm with $u_1:u_2=2:1$, $\phi=\mathbf{3.7\ eV}$ (JEE Advanced 2014).
+\end{note}
+
+% ======================================================================
+\begin{note}{$V_0$ VERSUS $1/\lambda$}{cOrange}
+\fml{V_0=\frac{hc}{e}\frac1\lambda-\frac{\phi}{e}}
+So $V_0$ against $1/\lambda$ is a straight line of slope $hc/e=1240$ V\,nm; against $\lambda$ it is a hyperbola. Every metal has the same slope, only the intercept $-\phi/e$ changes.
+Two wavelengths:
+\fml{V_1-V_2=\frac{hc}{e}\left(\frac1{\lambda_1}-\frac1{\lambda_2}\right)}
+Intensity moves neither graph: it changes only the saturation current. At fixed intensity in W\,m$^{-2}$, current $\propto1/\nu$ because $N=P/h\nu$.
+\end{note}
+
+% ======================================================================
+\begin{note}{ISOLATED SPHERE: SELF-CHARGING}{cPurple}
+A metal sphere of radius $R$ and work function $\phi$ is lit by $\lambda$. Emitted electrons leave it positive; the rising potential repels further electrons. Emission stops when
+\fml{eV_0=\frac{hc}{\lambda}-\phi,\qquad V_0=\frac{1}{4\pi\epsilon_0}\frac{Ne}{R}}
+so
+\fml{N=\frac{4\pi\epsilon_0 R}{e^2}\left(\frac{hc}{\lambda}-\phi\right)=\frac{RV_0}{k_e e}}
+with $k_e=9\times10^9$. For $R=1$ cm, $\lambda=200$ nm, $\phi=4.7$ eV: $V_0=1.5$ V and $N\sim10^7$ (JEE Advanced 2011).
+\end{note}
+
+% ======================================================================
+\begin{note}{PHOTOELECTRONS ACROSS A GAP}{cTeal}
+Cathode work function $\phi$, light $\lambda$, anode at $+V$ relative to cathode. The fastest electron arrives with
+\fml{K_a=\frac{hc}{\lambda}-\phi+eV}
+so its minimum de Broglie wavelength is
+\fml{\lambda_{\min}=\frac{h}{\sqrt{2m\left(\frac{hc}{\lambda}-\phi+eV\right)}}}
+\begin{itemize}
+\item $\lambda_{\min}$ is independent of the cathode--anode separation $d$.
+\item For large $V$, $\lambda_{\min}\propto V^{-1/2}$: four times the voltage halves it.
+\item If $V$ is retarding, replace $+eV$ by $-e|V|$; electrons arrive only while the bracket is positive.
+\end{itemize}
+If all electrons are absorbed, the force on the anode is
+\fml{F=\frac{I}{e}\sqrt{2m\left(\frac{hc}{\lambda}-\phi+eV\right)}}
+\end{note}
+
+% ======================================================================
+\begin{note}{DIFFERENTIAL DE BROGLIE SHIFT}{cGreen}
+A photon of wavelength $\lambda$ ejects an electron of maximum de Broglie wavelength $\lambda_d$:
+\fml{\frac{hc}{\lambda}-\phi=\frac{h^2}{2m\lambda_d^2}}
+Differentiate:
+\fml{\frac{d\lambda_d}{d\lambda}=\frac{mc}{h}\frac{\lambda_d^3}{\lambda^2}
+\ \Rightarrow\ \frac{\Delta\lambda}{\Delta\lambda_d}\propto\frac{\lambda^2}{\lambda_d^3}}
+This is the JEE Advanced 2017 result. With $\phi=0$ it collapses to $\lambda_d\propto\lambda^{1/2}$; with $\phi$ present, use the derivative, not the simple power.
+\end{note}
+
+% ======================================================================
+\begin{note}{PYQ DRILL: ADVANCED PATTERNS}{cRed}
+{\fontsize{6.15}{7.15}\selectfont
+\setlength{\tabcolsep}{0.35mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\cellcolor{cRed}\color{white}\bfseries Year & \cellcolor{cRed}\color{white}\bfseries Ask & \cellcolor{cRed}\color{white}\bfseries Answer\\
+2016 P1 & $h$ from $(\lambda,V_0)$ table & $6.6\times10^{-34}$ J\,s\\
+\rowcolor{gray!8}2014 P2 & $\phi$ from $u_1:u_2=2:1$ & $3.7$ eV\\
+2011 & sphere charging, $R=1$ cm & $N\sim10^7$\\
+\rowcolor{gray!8}2016 P2 & $\lambda_{\min}$ at anode & $\propto1/\sqrt V$; no $d$\\
+2017 P2 & $\Delta\lambda/\Delta\lambda_d$ & $\lambda^2/\lambda_d^3$\\
+\rowcolor{gray!8}2010 & proton vs $\alpha$ at 100 V & $\sqrt8\approx3$\\
+2013 & slope ratio Ag/Na & $1$\\
+\rowcolor{gray!8}2023 P1 & $4\to3$ photon + photoelectric & $Z=3$\\
+\end{tabularx}}
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{ACCELERATED PARTICLES: RATIOS}{cBlue}
+\fml{\lambda=\frac{h}{\sqrt{2mqV}},\qquad
+\frac{\lambda_1}{\lambda_2}=\sqrt{\frac{m_2q_2}{m_1q_1}}}
+Same $V$: $\lambda\propto1/\sqrt{mq}$. Proton : $\alpha$ $=\sqrt{4\cdot2}=\sqrt8\approx3$ (JEE Advanced 2010). Electron : proton $=\sqrt{1836}\approx43$.
+Same $K$: $\lambda\propto1/\sqrt m$. Same $\lambda$: $K\propto1/m$ and $V\propto1/(mq)$.
+{\fontsize{6.3}{7.3}\selectfont
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Particle & \cellcolor{cBlue}\color{white}\bfseries $\lambda$ at $V$ & \cellcolor{cBlue}\color{white}\bfseries $mq$ relative\\
+$e^-$ & $1.227/\sqrt V$ nm & $1$\\
+\rowcolor{gray!8}$p$ & $0.0287/\sqrt V$ nm & $1836$\\
+$\alpha$ & $0.0102/\sqrt V$ nm & $4\cdot1836\cdot2$\\
+\rowcolor{gray!8}$d$ & $0.0203/\sqrt V$ nm & $2\cdot1836$\\
+\end{tabularx}}
+\end{note}
+
+% ======================================================================
+\begin{note}{THERMAL, BOHR \& RELATIVISTIC WAVES}{cTeal}
+\sub{Thermal gas molecules}
+\fml{\lambda_{\rm rms}=\frac{h}{\sqrt{3mkT}},\quad
+\lambda_{\rm mp}=\frac{h}{\sqrt{2mkT}},\quad
+\lambda_{\rm mean}=\frac{h}{\sqrt{8mkT/\pi}}}
+Use the speed named in the question; at 300 K an electron has $\lambda\sim6$ nm.
+\sub{Bohr orbit}
+\fml{2\pi r_n=n\lambda_n,\qquad \lambda_n=\frac{2\pi a_0 n}{Z},\qquad r_n=\frac{n^2a_0}{Z}}
+Ground-state hydrogen: $\lambda=2\pi a_0=3.32$ \AA.
+\sub{Relativistic}
+\fml{\lambda=\frac{hc}{\sqrt{K^2+2mc^2K}},\qquad mc^2=511\ \text{keV}\ (e^-)}
+For $K\ll mc^2$ this is $h/\sqrt{2mK}$; for $K\gg mc^2$, $\lambda\approx hc/K$.
+\end{note}
+
+% ======================================================================
+\begin{note}{UNCERTAINTY: THREE USES}{cGreen}
+\fml{\Delta x\,\Delta p\ge\frac\hbar2,\qquad \Delta E\,\Delta t\ge\frac\hbar2}
+\begin{itemize}
+\item \kw{Confinement:} a particle held in a region $\Delta x$ has at least $K\sim\hbar^2/(2m\Delta x^2)$.
+\item \kw{Diffraction at a slit} of width $a$: $\Delta p_y\sim h/a$, angular spread $\Delta\theta\sim\lambda/a$.
+\item \kw{Short-lived state:} lifetime $\tau$ gives an energy width $\Delta E\sim\hbar/\tau$; the spectral line broadens.
+\end{itemize}
+Bohr radius estimate: minimise $\hbar^2/(2mr^2)-ke^2/r$ to get $a_0=\hbar^2/(mke^2)$.
+\end{note}
+
+% ======================================================================
+\begin{note}{X-RAYS: FORMULA CROSS-CHECK}{cPurple}
+The full X-ray page is in \kw{Atoms}, page 4; these are the formulas worth carrying here.
+\fml{\lambda_{\min}=\frac{hc}{eV}=\frac{1240}{V(\text{volts})}\ \text{nm}}
+\fml{K_\alpha\approx10.2(Z-1)^2\ \text{eV},\qquad K_\beta\approx12.1(Z-1)^2\ \text{eV}}
+\fml{\sqrt{\nu}=a(Z-b):\ b=1\ (K_\alpha),\ b\approx7.4\ (L_\alpha)}
+\fml{\frac1{\lambda_{K\alpha}}=\frac34R(Z-1)^2}
+Absorption: $I=I_0e^{-\mu x}$, half-value thickness $x_{1/2}=\ln2/\mu$. Cut-off depends only on $V$, never on target $Z$; characteristic lines depend on $Z$.
+\end{note}
+
+\begin{note}{ATOM + PHOTOELECTRIC COMBINED}{cOrange}
+A hydrogen-like ion drops from $n_i$ to $n_f$, and the emitted photon ejects an electron from a metal:
+\fml{h\nu=13.6Z^2\left(\frac1{n_f^2}-\frac1{n_i^2}\right)\ \text{eV}}
+\fml{K_{\max}=h\nu-\phi,\qquad \phi=\frac{1240}{\lambda_0(\text{nm})}\ \text{eV}}
+JEE Advanced 2023 Paper 1: $4\to3$, $K_{\max}=1.95$ eV, $\lambda_0=310$ nm.
+\fml{h\nu=4.0+1.95=5.95\ \text{eV},\quad Z^2=\frac{5.95}{13.6(7/144)}=9}
+So $Z=\mathbf{3}$. The same template covers any $n_i\to n_f$ plus a threshold wavelength.
+\end{note}
+
+% ======================================================================
+\begin{note}{ADVANCED NUMBERS}{cGrey}
+{\fontsize{6.35}{7.35}\selectfont
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+$\hbar c=197$ eV\,nm & $m_ec^2=511$ keV\\
+$m_pc^2=938$ MeV & $2\pi a_0=3.32$ \AA\\
+$1.227/\sqrt V$ nm ($e^-$) & $0.0287/\sqrt V$ nm ($p$)\\
+$0.0102/\sqrt V$ nm ($\alpha$) & $hc/e=1.24\times10^{-6}$ V\,m\\
+\end{tabularx}}
 \end{note}
 
 \end{multicols}

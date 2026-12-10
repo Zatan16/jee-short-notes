@@ -578,4 +578,122 @@ $Q>0$, so the decay is spontaneous. If $Q<0$, the decay cannot occur without sup
 
 \end{multicols}
 
+\newpage
+% ======================================================================
+%  PAGE 5 : ADVANCED FORMULA & PYQ WORKSHOP
+% ======================================================================
+\sectionhead{JEE ADVANCED FORMULA \& PYQ WORKSHOP}{Coulomb radius, fission momentum, decay chains, activity calculus and reactor numbers}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{NUCLEAR RADIUS FROM COULOMB ENERGY}{cBlue}
+For a uniformly charged sphere of $Z$ protons,
+\fml{U_C=\frac35\frac{1}{4\pi\epsilon_0}\frac{Z(Z-1)e^2}{R}}
+Using $e^2/(4\pi\epsilon_0)=1.44$ MeV fm,
+\fml{U_C=\frac{0.864\,Z(Z-1)}{R(\text{fm})}\ \text{MeV}}
+The $Z(Z-1)$ counts proton pairs; a proton's self-energy is excluded. For two mirror nuclei ($Z$ and $Z+1$),
+\fml{\Delta U_C=\frac65\frac{e^2}{4\pi\epsilon_0}\frac{Z}{R}=\frac{1.728\,Z}{R(\text{fm})}\ \text{MeV}}
+so measuring the energy difference gives $R$. JEE Advanced 2016 used this to obtain $R=3.42$ fm.
+\end{note}
+
+% ======================================================================
+\begin{note}{PROTON vs NEUTRON BINDING}{cPurple}
+The semi-empirical Coulomb term is
+\fml{E_C=-a_c\frac{Z(Z-1)}{A^{1/3}},\qquad a_c\approx0.7\ \text{MeV}}
+so adding a proton costs Coulomb energy proportional to $Z/A^{1/3}$; the symmetry term favours $N\approx Z$. A nucleus with too many protons is proton-rich and decays by $\beta^+$ or electron capture; too many neutrons gives $\beta^-$. In a fixed-$A$ chain the most stable isobar is where the Coulomb and symmetry terms balance. The \kw{proton separation energy} is $S_p=BE(A,Z)-BE(A-1,Z-1)$; the neutron separation energy is $S_n=BE(A,Z)-BE(A-1,Z)$.
+\end{note}
+
+% ======================================================================
+\begin{note}{FISSION: MOMENTUM SHARING}{cRed}
+A nucleus at rest splits into two fragments. Momentum conservation gives $p_1=p_2=p$, so
+\fml{K_1=\frac{p^2}{2m_1},\quad K_2=\frac{p^2}{2m_2}\ \Rightarrow\ \frac{K_1}{K_2}=\frac{m_2}{m_1}}
+\fml{K_1+K_2=Q\ \Rightarrow\ K_1=\frac{m_2}{m_1+m_2}Q}
+The lighter fragment carries more kinetic energy. For \nuclide{236}{92}{U}$^*\to$\nuclide{140}{54}{Xe}+\nuclide{94}{38}{Sr}+2n with $Q\approx215$ MeV:
+\fml{K_{\mathrm{Sr}}=\frac{140}{234}(215)=129\ \text{MeV},\qquad K_{\mathrm{Xe}}=86\ \text{MeV}}
+These are the JEE Advanced 2015 numbers; the two neutrons carry a few MeV. In a general $N\to P+Q$ fission, $E_P+E_Q=\delta c^2$ and $p=c\sqrt{2\mu\delta}$, with $\mu=M_PM_Q/(M_P+M_Q)$.
+\end{note}
+
+% ======================================================================
+\begin{note}{DECAY CHAIN BOOKKEEPING}{cTeal}
+In a chain of $\alpha$ and $\beta^-$ decays,
+\fml{n_\alpha=\frac{A_i-A_f}{4},\qquad n_\beta=2n_\alpha-(Z_i-Z_f)}
+because each $\alpha$ lowers $A$ by 4 and $Z$ by 2, while each $\beta^-$ raises $Z$ by 1. For \nuclide{238}{92}{U}$\to$\nuclide{206}{82}{Pb}:
+\fml{n_\alpha=\frac{238-206}{4}=8,\qquad n_\beta=16-10=6}
+For \nuclide{230}{90}{Th}$\to$\nuclide{214}{84}{Po}: $n_\alpha=4$, $n_\beta=8-6=2$, so $\alpha:\beta=2:1$ --- the JEE Advanced 2022 ratio. Gamma emission changes neither $A$ nor $Z$.
+\end{note}
+
+% ======================================================================
+\begin{note}{ACTIVITY CALCULUS}{cBlue}
+\fml{N=\frac{m}{M}N_A,\qquad A=\lambda N=\frac{0.693}{T_{1/2}}N}
+The mass needed is $m=Nm_{\text{atom}}=A\tau\,m_{\text{atom}}$; with $M$ the molar mass, $m=AM/(\lambda N_A)$.
+\textbf{JEE 2011:} $A=10^{10}$ s$^{-1}$, $\tau=10^9$ s, and one atom has mass $10^{-25}$ kg. Then $N=A\tau=10^{19}$ and $m=10^{19}\times10^{-25}=10^{-6}$ kg $=1$ mg. The fraction decayed in time $t$ is $1-e^{-\lambda t}$; for $t\ll T_{1/2}$ it is $\approx t/\tau$. \textbf{JEE Advanced 2013:} $T_{1/2}=1386$ s and $t=80$ s give $1-e^{-0.04}\approx4\%$.
+\end{note}
+
+% ======================================================================
+\begin{note}{REACTOR ARITHMETIC \& LAWSON}{cOrange}
+Each fission releases about 200 MeV $=3.2\times10^{-11}$ J. For thermal power $P$,
+\fml{\dot N=\frac{P}{200\ \text{MeV}},\qquad \dot m=\frac{\dot N\,M}{N_A}}
+A 1000 MW electric plant at 30\% efficiency has $P_{\text{th}}=3.33$ GW, so $\dot N=1.04\times10^{20}$ s$^{-1}$ and it burns about 3.5 kg of U-235 per day. The Lawson criterion for D--T fusion is
+\fml{n\tau\ge10^{20}\ \text{m}^{-3}\text{s},\qquad nT\tau\ge3\times10^{21}\ \text{keV m}^{-3}\text{s}}
+Below it the plasma loses more energy than fusion supplies. JEE 2009 asked for the largest $n\tau$ among given samples; ignition needs density, temperature and confinement time together.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- pyq drill
+{\fontsize{6.25}{7.35}\selectfont
+\begin{tcolorbox}[enhanced,colback=cBlue!3,colframe={cBlue},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.6mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cBlue}PYQ DRILL: SEVEN RESULTS}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}year, setup, answer}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}X@{}}
+\cellcolor{cBlue}\color{white}\bfseries Year & \cellcolor{cBlue}\color{white}\bfseries Setup & \cellcolor{cBlue}\color{white}\bfseries Result\\
+\rowcolor{gray!8}2016 & Coulomb-energy difference of mirror nuclei & $R=3.42$ fm\\
+2021 & $N\to P+Q$ fission, mass defect $\delta$ & $E_P+E_Q=\delta c^2$; $p=c\sqrt{2\mu\delta}$\\
+\rowcolor{gray!8}2015 & \nuclide{236}{92}{U}$^*\to$\nuclide{140}{54}{Xe}+\nuclide{94}{38}{Sr}+2n & $K_{\mathrm{Sr}}=129$ MeV, $K_{\mathrm{Xe}}=86$ MeV\\
+2022 & \nuclide{230}{90}{Th}$\to$\nuclide{214}{84}{Po} chain & $n_\alpha=4$, $n_\beta=2$; ratio $2:1$\\
+\rowcolor{gray!8}2013 & $T_{1/2}=1386$ s, decay for 80 s & fraction $\approx4\%$\\
+2011 & $A=10^{10}$ s$^{-1}$, $\tau=10^9$ s, $m_{\text{atom}}=10^{-25}$ kg & $m=1$ mg\\
+\rowcolor{gray!8}2009 & Lawson criterion for D--T plasma & largest $n\tau$ wins\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ---------------------------------------------------------------- numbers
+{\fontsize{6.3}{7.4}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.8mm,bottom=0.9mm,before skip=1.4mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cGrey}NUCLEAR NUMBERS TO CARRY}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}quote the number, then the formula behind it}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}*{7}{>{\centering\arraybackslash}X}@{}}
+\val{931.5 MeV/u} & \val{1.44 MeV fm} & \val{8.8 MeV} & \val{200 MeV} & \val{26.7 MeV} & \val{2.3e17 kg/m3} & \val{3.7e10 Bq}\\
+$c^2$ & $e^2/4\pi\epsilon_0$ & BE/nucleon at Fe & per fission & per fusion & nuclear density & 1 Ci
+\end{tabularx}
+\end{tcolorbox}}
+
+% ---------------------------------------------------------------- fission vs fusion
+{\fontsize{6.25}{7.35}\selectfont
+\begin{tcolorbox}[enhanced,colback=cGreen!3,colframe={cGreen},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.6mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cGreen}FISSION vs FUSION \textperiodcentered{} the same curve, two directions}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}both move toward the Fe-56 peak}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.6mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\cellcolor{cGreen}\color{white}\bfseries & \cellcolor{cGreen}\color{white}\bfseries Fission & \cellcolor{cGreen}\color{white}\bfseries Fusion\\
+\rowcolor{gray!8}Fuel & heavy nucleus, e.g.\ \nuclide{235}{92}{U} + slow neutron & light nuclei, e.g.\ D + T or 4H\\
+Products & two mid-mass fragments + 2--3 neutrons & \nuclide{4}{2}{He} + neutron (D--T) or He + $2\nu$\\
+\rowcolor{gray!8}$Q$ per event & $\sim200$ MeV & 17.6 MeV (D--T); 26.7 MeV (4H $\to$ He)\\
+Per nucleon & $\sim0.85$ MeV & $\sim3.5$ MeV (D--T); $\sim6.7$ MeV (4H)\\
+\rowcolor{gray!8}Condition & neutron capture; no Coulomb barrier & high $T$, high $n$, long confinement\\
+Where & reactors, weapons & stars, future reactors\\
+\end{tabularx}
+\end{tcolorbox}}
+
+\end{document}
+
 \end{document}

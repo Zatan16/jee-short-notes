@@ -711,5 +711,103 @@ Quantum \kw{orbital}: a probability distribution $|\psi|^2$; no definite path; i
 \end{note}
 
 \end{multicols}
+\newpage
+% ======================================================================
+%  PAGE 6 : ADVANCED FORMULA & PYQ WORKSHOP
+% ======================================================================
+\sectionhead{JEE ADVANCED FORMULA \& PYQ WORKSHOP}{Bohr scaling, line counting, hydrogenic ions, combined photon--magnetic problems and X-ray PYQs}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{THE HYDROGENIC TOOLKIT}{cBlue}
+Everything follows from $r_n=n^2a_0/Z$, $v_n=cZ/(137n)$ and $L=n\hbar$:
+\fml{E_n=-\frac{13.6Z^2}{n^2}\ \text{eV},\qquad K_n=\frac{13.6Z^2}{n^2},\qquad U_n=-\frac{27.2Z^2}{n^2}}
+\fml{\Delta E=13.6Z^2\left(\frac1{n_f^2}-\frac1{n_i^2}\right)\text{eV},\qquad \lambda(\text{nm})=\frac{1240}{\Delta E(\text{eV})}}
+A photon of wavelength $\lambda$ has momentum $p=E/c$; an atom of mass $M$ recoils with $v=E/Mc$. For hydrogen $v_1=c/137$ and $E_1=-13.6$ eV; for He$^+$ replace $Z$ by 2, so every binding is four times larger and every radius four times smaller.
+\end{note}
+
+% ======================================================================
+\begin{note}{LINE COUNTING \& SERIES LIMITS}{cTeal}
+From level $n$ down to the ground state, every pair of levels gives one line:
+\fml{N=\frac{n(n-1)}{2}}
+From $n_i$ down to $n_f$, only the levels between them take part:
+\fml{N=\frac{(n_i-n_f)(n_i-n_f+1)}{2}}
+For $n_i=4$: 6 lines in all --- 3 Lyman, 2 Balmer, 1 Paschen. In a series the \kw{longest} wavelength is the first line ($n_f+1\to n_f$); the \kw{shortest} is the series limit ($\infty\to n_f$). Limits: Lyman 91.2 nm, Balmer 364.6 nm, Paschen 820 nm.
+\end{note}
+
+% ======================================================================
+\begin{note}{HYDROGENIC ION RATIOS}{cGreen}
+For the same transition in a hydrogen-like ion:
+\fml{\lambda\propto\frac1{Z^2},\qquad E\propto Z^2,\qquad r\propto\frac1Z,\qquad v\propto Z}
+So He$^+$ lines are four times shorter than H lines and Li$^{2+}$ lines nine times shorter. Two numbers worth memorising:
+\fml{\mathrm{He}^+:\ 3\to2\ \ \lambda=\frac{656.3}{4}=164.1\ \text{nm}}
+\fml{\mathrm{He}^+:\ 4\to2\ \ \lambda=\frac{486.1}{4}=121.5\ \text{nm}}
+The second Balmer line of He$^+$ sits at 121.5 nm, almost exactly on the Lyman-$\alpha$ line of H at 121.6 nm --- a favourite trick.
+\end{note}
+
+% ======================================================================
+\begin{note}{EXCITATION, IONIZATION \& ABSORPTION}{cOrange}
+A photon is absorbed only if its energy equals a gap from the atom's \kw{current} level. From the ground state, excitation to $n$ costs
+\fml{E_{\text{exc}}=13.6\left(1-\frac1{n^2}\right)\text{eV}}
+Ionization from level $n$ costs $13.6/n^2$ eV, i.e.\ photons shorter than $91.2n^2$ nm (for H).
+\textbf{Two standard numbers.} A 970 \AA{} photon has $1240/97=12.8$ eV, enough to reach $n=4$ (12.75 eV); the atom then emits 6 lines. A 90 nm photon has 13.8 eV: if the atom is already in $n=2$ (binding 3.4 eV), the electron leaves with $10.4$ eV --- the JEE Advanced 2015 result.
+\end{note}
+
+% ======================================================================
+\begin{note}{PHOTON + MAGNETIC FIELD}{cRed}
+A hydrogen atom drops $3\to2$, emitting $\lambda=656$ nm ($E=1.89$ eV). The photon ejects an electron from a metal; the electron enters a magnetic field $B$ perpendicular to its velocity and moves in a circle of radius $r$. Then
+\fml{p=eBr,\qquad K=\frac{p^2}{2m}=\frac{(eBr)^2}{2m}}
+\fml{\phi=\frac{hc}{\lambda}-\frac{(eBr)^2}{2m}}
+With $B=3\times10^{-4}$ T and $r=10$ mm, $K=0.79$ eV, so $\phi=1.1$ eV (JEE Advanced 2014). The magnetic field measures momentum, not energy; the work function is what is left after subtracting $K$.
+\end{note}
+
+% ======================================================================
+\begin{note}{BOHR QUANTIZATION BEYOND COULOMB}{cGrey}
+The recipe is always $mv^2/r=|F(r)|$ plus $mvr=n\hbar$. For a \kw{harmonic} force $F=kr$ (potential $\tfrac12kr^2$):
+\fml{\omega=\sqrt{\frac km},\qquad r_n=\sqrt{\frac{n\hbar}{m\omega}},\qquad E_n=n\hbar\omega}
+For a \kw{linear} confining force $F$ (potential $Fr$):
+\fml{r_n=\left(\frac{n^2\hbar^2}{mF}\right)^{1/3},\qquad E_n=\frac32\left(\frac{n^2\hbar^2F^2}{m}\right)^{1/3}}
+These appear when a question replaces Coulomb's law by another central force; do not insert $Z$ or 13.6 eV.
+\end{note}
+
+\columnbreak
+
+% ======================================================================
+\begin{note}{X-RAY PYQ TRIO}{cTeal}
+\textbf{1. Cutoff from electron wavelength.} If the bombarding electrons have de Broglie wavelength $\lambda$, their kinetic energy is $K=h^2/(2m\lambda^2)$, so
+\fml{\lambda_{\min}=\frac{hc}{K}=\frac{2mc\lambda^2}{h}}
+(JEE 2007). \textbf{2. K$\alpha$ target ratio.} Since $1/\lambda\propto(Z-1)^2$,
+\fml{\frac{\lambda_{\mathrm{Cu}}}{\lambda_{\mathrm{Mo}}}=\left(\frac{42-1}{29-1}\right)^2=\left(\frac{41}{28}\right)^2=2.14}
+(JEE 2014). \textbf{3. What changes what.} $\lambda_{\min}$ depends only on $V$; K$\alpha$/K$\beta$ wavelengths depend only on the target $Z$; tube current changes intensity, not colours. Raising $V$ below the K-shell threshold gives only the continuous spectrum.
+\end{note}
+
+% ======================================================================
+\begin{note}{PYQ DRILL: FIVE QUICK HITS}{cPurple}
+\begin{enumerate}
+\item \kw{2015:} 90 nm photon ionizes H from $n=2$; electron kinetic energy $=10.4$ eV.
+\item \kw{2014:} $3\to2$ photon (656 nm) with $B=3\times10^{-4}$ T and $r=10$ mm gives $\phi=1.1$ eV.
+\item \kw{2011:} He$^+$ second Balmer line $=121.5$ nm.
+\item \kw{2007:} largest UV wavelength of H $=121.6$ nm; smallest IR (Paschen limit) $=820$ nm.
+\item \kw{2013:} H-like ion with $r=4.5a_0$ and $L=3h/2\pi$ has $n=3$, $Z=2$.
+\end{enumerate}
+For (5): $L=n\hbar$ gives $n=3$; then $r=9a_0/Z=4.5a_0$ gives $Z=2$.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- numbers
+{\fontsize{6.3}{7.4}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.8mm,bottom=0.9mm,before skip=1.4mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cGrey}BOHR \& X-RAY NUMBERS TO CARRY}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}quote the number, then the formula behind it}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\val{13.6 eV} & \val{0.529 \AA} & \val{121.6 nm} & \val{91.2 nm} & \val{1240 eV nm} & \val{10.2 eV}\\
+H ground binding & Bohr radius & Lyman-$\alpha$ & Lyman limit & $hc$ & per $(Z-1)^2$ for K$\alpha$
+\end{tabularx}
+\end{tcolorbox}}
 
 \end{document}
