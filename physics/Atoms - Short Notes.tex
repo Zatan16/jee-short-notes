@@ -1,17 +1,17 @@
 % ======================================================================
-%  ATOMS  |  JEE Main short notes
+%  ATOMS  |  JEE Main & Advanced short notes
 %  Source of truth: NCERT Physics Class XII, Chapter 12 (2020-21)
 %  Compile: lualatex "Atoms - Short Notes.tex"   (run twice)
 % ======================================================================
 \documentclass[8pt]{extarticle}
 \input{physics-style}
 
-\physicsheader{ATOMS}{JEE Main revision \textperiodcentered\ NCERT Class XII, Ch.\ 12}
+\physicsheader{ATOMS}{JEE Main \& Advanced \textperiodcentered\ NCERT Class XII, Ch.\ 12}
 
 \begin{document}
 
-\chapterbar{Atoms}{Rutherford to Bohr}{NCERT Ch.\ 12 \S12.1--12.6 \textperiodcentered\ scattering, Bohr model, hydrogen spectrum}{%
-\textbf{Rutherford} $d=\dfrac{2Ze^2}{4\pi\epsilon_0K}$ \quad$\vert$\quad \textbf{Bohr} $r_n=n^2a_0$,\ $E_n=-13.6/n^2$ eV \quad$\vert$\quad \textbf{Rydberg} $\dfrac1\lambda=R\left(\dfrac1{n_f^2}-\dfrac1{n_i^2}\right)$}
+\chapterbar{Atoms}{Rutherford to Bohr}{NCERT Ch.\ 12 \S12.1--12.6 \textperiodcentered\ scattering, Bohr model, spectrum, X-rays}{%
+\textbf{Rutherford} $d=\dfrac{2Ze^2}{4\pi\epsilon_0K}$ \quad$\vert$\quad \textbf{Bohr} $r_n=n^2a_0$,\ $E_n=-13.6/n^2$ eV \quad$\vert$\quad \textbf{Rydberg} $\dfrac1\lambda=R\left(\dfrac1{n_f^2}-\dfrac1{n_i^2}\right)$ \quad$\vert$\quad \textbf{X-ray} $\lambda_{\min}=\dfrac{hc}{eV}$}
 
 % ======================================================================
 %  RUTHERFORD
@@ -395,7 +395,169 @@ Applications include surgery, cutting and welding, barcode scanners, fibre-optic
 \newpage
 
 % ======================================================================
-%  PAGE 4 : SPECTRUM, DE BROGLIE, LIMITS
+%  PAGE 4 : X-RAYS \& MOSELEY
+% ======================================================================
+\sectionhead{X-RAYS \& MOSELEY'S LAW}{the JEE Advanced topic outside NCERT: continuous and characteristic spectra}
+
+\begin{multicols}{2}
+
+\begin{note}{HOW AN X-RAY TUBE WORKS}{cBlue}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.62mm,y=0.62mm,baseline=(current bounding box.north)]
+\draw[gr,cGrey] (0,0) rectangle (44,24);
+\draw[gr,cGrey] (7,4)--(7,20);
+\draw[gr,cOrange,line width=0.9pt] (7,12)--(7,14);
+\node[font=\tiny,text=cOrange,left] at (6,13) {cathode};
+\draw[gr,cBlue] (37,2)--(41,7)--(37,12)--cycle;
+\node[font=\tiny,text=cBlue,right] at (41,7) {target};
+\draw[-{Stealth[length=0.9mm]},cRed] (10,12)--(34,12);
+\node[font=\tiny,text=cRed,above] at (21,12) {electrons};
+\draw[-{Stealth[length=0.9mm]},cPurple] (38,12)--(24,20);
+\node[font=\tiny,text=cPurple,above] at (30,20) {X-rays};
+\draw[gd,gray] (7,-2)--(7,0);
+\draw[gd,gray] (39,-2)--(39,0);
+\node[font=\tiny,text=muted] at (23,-3) {$V$};
+\end{tikzpicture}
+\end{center}}
+Electrons boiled off a hot cathode are accelerated through $V$ and strike a heavy target (Cu, Mo, W). Two processes run together:
+\begin{itemize}
+\item \kw{Bremsstrahlung}: an electron is braked by a target nucleus and radiates a continuous range of photon energies.
+\item \kw{Characteristic}: an incident electron knocks out an inner-shell electron; an outer electron drops into the vacancy and emits a photon of fixed energy.
+\end{itemize}
+\fml{\lambda_{\min}=\frac{hc}{eV}=\frac{1240}{V(\text{volts})}\ \text{nm}}
+The cutoff is fixed by $V$ alone; the sharp peaks are the target's fingerprint.
+\end{note}
+
+\begin{note}{CONTINUOUS SPECTRUM \& THE CUTOFF}{cTeal}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.80mm,y=1.45mm,baseline=(current bounding box.north)]
+\draw[ax] (0,0)--(0,12);
+\draw[ax] (0,0)--(64,0);
+\draw[gr,cBlue] (10,0) .. controls (16,7) and (26,8) .. (36,6) .. controls (48,4) and (58,1.2) .. (64,0);
+\draw[gr,cRed] (23,0)--(24,7)--(25,0);
+\draw[gr,cRed] (29,0)--(30,10)--(31,0);
+\draw[gd,gray] (10,0)--(10,1.2);
+\node[font=\tiny,text=muted,below] at (10,0) {$\lambda_{\min}$};
+\node[font=\tiny,text=muted,below] at (24,0) {$K_\beta$};
+\node[font=\tiny,text=muted,below] at (30,0) {$K_\alpha$};
+\node[font=\tiny,text=muted,left] at (0,11) {$I$};
+\node[font=\tiny,text=muted,below] at (54,0) {$\lambda$};
+\end{tikzpicture}
+\end{center}}
+The continuous background is bremsstrahlung. A photon can receive at most the electron's whole kinetic energy $eV$, so nothing appears below $\lambda_{\min}$. The cutoff is \kw{independent of the target and of the tube current}; it depends only on the accelerating voltage. Raising $V$ raises the continuum and shifts $\lambda_{\min}$ left.
+\end{note}
+
+\begin{note}{CHARACTERISTIC LINES}{cPurple}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.95mm,y=0.95mm,baseline=(current bounding box.north)]
+\draw[gr,cBlue] (0,0)--(30,0);
+\draw[gr,cBlue] (0,8)--(30,8);
+\draw[gr,cBlue] (0,14)--(30,14);
+\node[font=\tiny,left] at (-0.8,0) {$n=1$};
+\node[font=\tiny,left] at (-0.8,8) {$n=2$};
+\node[font=\tiny,left] at (-0.8,14) {$n=3$};
+\draw[-{Stealth[length=0.9mm]},cRed] (20,8)--(20,0.4);
+\node[font=\tiny,text=cRed,right] at (21,4) {$K_\alpha$};
+\draw[-{Stealth[length=0.9mm]},cOrange] (12,14)--(12,0.4);
+\node[font=\tiny,text=cOrange,right] at (13,7) {$K_\beta$};
+\draw[-{Stealth[length=0.9mm]},cTeal] (26,14)--(26,8.4);
+\node[font=\tiny,text=cTeal,right] at (27,11) {$L_\alpha$};
+\end{tikzpicture}
+\end{center}}
+A K-shell vacancy is filled from $n=2$ (K$\alpha$) or $n=3$ (K$\beta$); an L-shell vacancy filled from $n=3$ gives L$\alpha$. The remaining K electron screens the nucleus, so use $Z_{\text{eff}}=Z-1$:
+\fml{E_{K\alpha}=13.6(Z-1)^2\!\left(1-\frac1{2^2}\right)\approx10.2(Z-1)^2\ \text{eV}}
+\fml{E_{K\beta}\approx12.1(Z-1)^2\ \text{eV}}
+K$\beta$ is more energetic and has a shorter wavelength than K$\alpha$; the K series lies above the L series.
+\end{note}
+
+\begin{note}{MOSELEY'S LAW}{cOrange}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.78mm,y=1.35mm,baseline=(current bounding box.north)]
+\draw[ax] (0,0)--(0,10);
+\draw[ax] (0,0)--(46,0);
+\draw[gr,cPurple] (5,0)--(42,9);
+\draw[gd,gray] (5,0)--(5,0.6);
+\node[font=\tiny,text=muted,left] at (0,9) {$\sqrt{\nu}$};
+\node[font=\tiny,text=muted,below] at (42,0) {$Z$};
+\node[font=\tiny,text=muted,below] at (5,0) {$b$};
+\node[font=\tiny,text=cPurple,above] at (30,6.8) {slope $a$};
+\end{tikzpicture}
+\end{center}}
+Moseley measured the square root of the frequency and found a straight line in $Z$:
+\fml{\sqrt{\nu}=a(Z-b)}
+For K$\alpha$: $b=1$ and $a=\sqrt{3cR/4}$; for L$\alpha$: $b\approx7.4$ and $a=\sqrt{5cR/36}$. This law ordered the elements by \kw{atomic number}, not atomic weight, and predicted missing elements. It is Bohr's formula with the screening correction $Z\to Z-b$.
+\end{note}
+
+\begin{note}{WHAT CHANGES WITH WHAT}{cGreen}
+{\fontsize{6.6}{7.7}\selectfont
+\setlength{\tabcolsep}{0.45mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\centering\arraybackslash}p{0.17\linewidth}>{\centering\arraybackslash}p{0.20\linewidth}X@{}}
+\cellcolor{cGreen}\color{white}\bfseries Change & \cellcolor{cGreen}\color{white}\bfseries $\lambda_{\min}$ & \cellcolor{cGreen}\color{white}\bfseries peaks & \cellcolor{cGreen}\color{white}\bfseries intensity\\
+\rowcolor{gray!8}$V\uparrow$ & shorter & unchanged & higher\\
+current $\uparrow$ & same & same & higher\\
+\rowcolor{gray!8}target $Z\uparrow$ & same & shorter $\lambda$ & changes\\
+\end{tabularx}}
+A higher $Z$ target also needs a higher $V$ before its characteristic lines appear: the K-shell binding energy is roughly $13.6(Z-1)^2$ eV.
+\end{note}
+
+\begin{note}{WORKED EXAMPLES}{cRed}
+\textbf{1. Cutoff.} A tube runs at $V=40$ kV:
+\fml{\lambda_{\min}=\frac{1240}{40{,}000}=0.031\ \text{nm},\qquad E_{\max}=40\ \text{keV}}
+\textbf{2. Cu K$\alpha$.} For copper $Z=29$:
+\fml{E\approx10.2(28)^2\approx8.0\ \text{keV},\qquad \lambda=\frac{1240}{8000}\approx0.155\ \text{nm}}
+The measured Cu K$\alpha$ is 0.154 nm; the small gap is the screening approximation.
+\end{note}
+
+\begin{note}{X-RAY ABSORPTION \& USES}{cTeal}
+A beam is attenuated exponentially:
+\fml{I=I_0e^{-\mu x},\qquad x_{1/2}=\frac{\ln2}{\mu}}
+Absorption rises steeply with density and with $Z$, so bone and metal cast sharp shadows while soft tissue is transparent. Uses: radiography and CT, crystallography (Bragg's law $2d\sin\theta=n\lambda$), security scanning and radiotherapy. X-rays are ionising, so they can eject inner electrons and damage DNA.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- traps
+{\fontsize{6.2}{7.3}\selectfont
+\begin{tcolorbox}[enhanced,colback=cRed!3,colframe={cRed},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.6mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cRed}X-RAY TRAPS}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}the cutoff and the peaks answer to different masters}
+\vspace{0.5mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} \kw{$\lambda_{\min}$ depends only on $V$}: not on the target, not on the current.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Characteristic lines depend on the target}: $V$ only decides whether they are excited.\\[0.7mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{K$\beta$ is harder than K$\alpha$}: shorter wavelength, larger energy.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{X-rays are EM waves}: no charge, so no deflection by $E$ or $B$.\\[0.7mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Moseley's $b$ is screening}, not a universal 1; it differs between series.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Current changes brightness, not colour}: it does not move $\lambda_{\min}$.
+\end{tabularx}
+\end{tcolorbox}}
+
+% ---------------------------------------------------------------- x-ray numbers
+{\fontsize{6.3}{7.4}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.8mm,bottom=0.9mm,before skip=1.4mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cGrey}X-RAY NUMBERS TO CARRY}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}$K\alpha$ energies from $E=10.2(Z-1)^2$ eV}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\val{0.031 nm} & \val{0.154 nm} & \val{8.0 keV} & \val{17.5 keV} & \val{13.6}\,$(Z-1)^2$ eV\\
+$\lambda_{\min}$ at 40 kV & Cu K$\alpha$ $\lambda$ & Cu K$\alpha$ $E$ & Mo K$\alpha$ $E$ & K-shell binding\\
+\end{tabularx}
+\end{tcolorbox}}
+
+\newpage
+
+% ======================================================================
+%  PAGE 5 : SPECTRUM, DE BROGLIE, LIMITS
 % ======================================================================
 \begin{plainbox}{cRed}
 {\fontsize{7.6}{8.8}\selectfont\bfseries\color{cRed}HYDROGEN SPECTRUM \textperiodcentered{} the Rydberg formula}\hfill
@@ -434,6 +596,9 @@ Angular momentum & $L=mvr=nh/2\pi$ & $n=1,2,3,\dots$\\
 \rowcolor{gray!8}Transition & $h\nu=E_i-E_f=hc/\lambda$ & $E_i>E_f$ for emission\\
 Rydberg & $1/\lambda=RZ^2(1/n_f^2-1/n_i^2)$ & $R=1.097\times10^7$ m$^{-1}$\\
 \rowcolor{gray!8}de Broglie condition & $2\pi r_n=n\lambda$ & equivalent to $L=nh/2\pi$\\
+X-ray cutoff & $\lambda_{\min}=hc/eV=1240/V$ nm & $V$ in volts; target-independent\\
+\rowcolor{gray!8}K$\alpha$ energy & $E\approx10.2(Z-1)^2$ eV & K$\beta$: $12.1(Z-1)^2$ eV\\
+Moseley & $\sqrt{\nu}=a(Z-b)$ & K$\alpha$: $b=1$; L$\alpha$: $b\approx7.4$\\
 \end{tabularx}}
 
 \vspace{1.2mm}
