@@ -1,0 +1,1047 @@
+% ======================================================================
+%  GRAVITATION  |  JEE Main & Advanced short notes
+%  Source of truth: NCERT Physics Class XI, Chapter 8 (2020-21)
+%  Compile: lualatex "Gravitation - Short Notes.tex"   (run twice)
+% ======================================================================
+\documentclass[8pt]{extarticle}
+\input{physics-style}
+
+\physicsheader{GRAVITATION}{JEE Main \& Advanced \textperiodcentered\ NCERT Class XI, Ch.\ 8}
+
+\begin{document}
+
+\chapterbar{Gravitation}{field, potential, orbits, Kepler}{NCERT Ch.\ 8 \S8.1--8.12 \textperiodcentered\ shapes \textperiodcentered\ escape \textperiodcentered\ elliptical orbits}{%
+\textbf{law} $F=Gm_1m_2/r^2$ \quad$\vert$\quad \textbf{field} $E=GM/r^2$ \quad$\vert$\quad \textbf{potential} $V=-GM/r$ \quad$\vert$\quad \textbf{escape} $v_e=\sqrt{2GM/R}$ \quad$\vert$\quad \textbf{Kepler} $T^2\propto a^3$}
+
+% ---------------------------------------------------------------- constants
+{\fontsize{6.45}{7.5}\selectfont
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\cellcolor{navy}\color{white}\bfseries $G$ & \cellcolor{navy}\color{white}\bfseries $g$ & \cellcolor{navy}\color{white}\bfseries $R_E$ & \cellcolor{navy}\color{white}\bfseries $M_E$ & \cellcolor{navy}\color{white}\bfseries $v_e$ & \cellcolor{navy}\color{white}\bfseries $v_o$ (surface)\\
+$6.674\times10^{-11}$ & $9.81$ m s$^{-2}$ & $6.4\times10^{3}$ km & $5.97\times10^{24}$ kg & $11.2$ km s$^{-1}$ & $7.9$ km s$^{-1}$\\
+\end{tabularx}}
+\noteunit{$G$ in N m$^2$ kg$^{-2}$. $v_e=\sqrt{2GM_E/R_E}$; $v_o=\sqrt{GM_E/R_E}$. Unless stated, Earth is a uniform sphere.}
+
+\vspace{1.2mm}
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{NEWTON'S LAW \& THE FIELD}{cBlue}
+Every particle attracts every other particle with a force along the line joining them:
+\fml{F=\frac{Gm_1m_2}{r^2}\qquad \vec F_{12}=-G\frac{m_1m_2}{r^2}\,\hat r_{12}}
+$G$ is a \kw{universal constant}; $g=GM/R^2$ is local and varies. The force is \kw{always attractive}, \kw{central} and \kw{conservative}, so angular momentum and mechanical energy are conserved.
+\begin{itemize}
+\item \kw{Superposition:} the net field is the vector sum of the fields of all masses. A mass distribution may be built up or hollowed out by adding and subtracting spheres.
+\item \kw{Independent of the medium} between the masses; obeys Newton's third law; infinite range; the \kw{weakest} of the four fundamental forces.
+\item \kw{Field:} $\vec E=\vec F/m$, units N kg$^{-1}$ = m s$^{-2}$. \kw{Potential:} $V=U/m$, units J kg$^{-1}$.
+\item \kw{Field is the negative gradient of potential:} $E=-dV/dr$. Field lines point \emph{towards} a mass; equipotentials are perpendicular to them.
+\end{itemize}
+\sub{Point mass}
+\fml{E=\frac{GM}{r^2},\qquad V=-\frac{GM}{r},\qquad U=-\frac{GMm}{r}}
+$V$ is negative and tends to zero at infinity. A bound system has \kw{negative total energy}; a positive $E$ means the object escapes.
+\end{note}
+
+% ======================================================================
+\begin{note}{SHELL THEOREM}{cPurple}
+A uniform spherical \kw{shell}: outside it is exactly a point mass at its centre; inside the field is \kw{zero} and the potential is \kw{constant}.
+\fml{E_{\text{out}}=\frac{GM}{r^2},\quad E_{\text{in}}=0;\qquad V_{\text{out}}=-\frac{GM}{r},\quad V_{\text{in}}=-\frac{GM}{R}}
+A uniform \kw{solid sphere}: outside, again a point mass; inside, only the mass within radius $r$ pulls.
+\fml{E_{\text{in}}=\frac{GMr}{R^3}=\frac{4}{3}\pi G\rho r,\qquad V_{\text{in}}=-\frac{GM}{2R}\left(3-\frac{r^2}{R^2}\right)}
+\begin{itemize}
+\item At the centre of a solid sphere $E=0$ but $V=-\frac{3GM}{2R}$ (the minimum).
+\item Inside a shell $E=0$ but $V\neq0$: a particle there still has potential energy.
+\item $E$ is discontinuous at a \kw{shell} surface (jump $0\to GM/R^2$); it is continuous at a \kw{solid-sphere} surface. $V$ is always continuous.
+\item For any spherically symmetric $\rho(r)$: outside $E=GM/r^2$; inside $E=G M(r)/r^2$, with $M(r)$ the mass enclosed.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{FIELD \& POTENTIAL CURVES}{cTeal}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.82mm,y=0.72mm,baseline=(current bounding box.north)]
+\draw[ax] (0,0)--(0,31);
+\draw[ax] (0,0)--(58,0);
+\draw[gr,cBlue] (0,0)--(20,26);
+\draw[gr,cBlue] plot[domain=20:56,samples=60] (\x,{26*(20/\x)^2});
+\draw[gd,cRed] (0,0)--(20,0);
+\draw[gd,cRed] plot[domain=20:56,samples=60] (\x,{26*(20/\x)^2});
+\fill[cBlue] (20,26) circle (1.0);
+\fill[cRed] (20,0) circle (1.0);
+\node[font=\tiny,text=cBlue,anchor=west] at (31,23) {solid};
+\node[font=\tiny,text=cRed,anchor=west] at (31,10) {shell};
+\node[font=\tiny,text=muted,below] at (20,0) {$R$};
+\node[font=\tiny,text=muted,below] at (40,0) {$2R$};
+\node[font=\tiny,text=muted,left] at (0,26) {$\frac{GM}{R^2}$};
+\node[font=\tiny,text=muted,rotate=90] at (-5,14) {$E$};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=0.82mm,y=0.72mm,baseline=(current bounding box.north)]
+\draw[ax] (0,-31)--(0,2);
+\draw[ax] (0,-31)--(58,-31);
+\draw[gr,cBlue] plot[domain=0:20,samples=30] (\x,{-31+11*(\x/20)^2});
+\draw[gr,cBlue] plot[domain=20:56,samples=60] (\x,{-20*(20/\x)});
+\draw[gd,cRed] (0,-20)--(20,-20);
+\draw[gd,cRed] plot[domain=20:56,samples=60] (\x,{-20*(20/\x)});
+\node[font=\tiny,text=cBlue,anchor=west] at (33,-24) {solid};
+\node[font=\tiny,text=cRed,anchor=west] at (33,-12) {shell};
+\node[font=\tiny,text=muted,below] at (20,-31) {$R$};
+\node[font=\tiny,text=muted,below] at (40,-31) {$2R$};
+\node[font=\tiny,text=muted,left] at (0,-20) {$-\frac{GM}{R}$};
+\node[font=\tiny,text=muted,left] at (0,-31) {$-\frac{3GM}{2R}$};
+\node[font=\tiny,text=muted,rotate=90] at (-5,-16) {$V$};
+\end{tikzpicture}
+\end{center}}
+\noteunit{Left: field. Right: potential. Blue solid = uniform solid sphere; red dashed = thin shell. Both curves coincide outside $r=R$.}
+\end{note}
+
+% ======================================================================
+\begin{note}{CAVITY \& SUPERPOSITION}{cOrange}
+A solid sphere with a spherical cavity = \kw{full sphere minus the cavity sphere}. Fields and potentials add as vectors/scalars.
+\fml{\vec E_{\text{cavity}}=\frac{4}{3}\pi G\rho\,\vec d=\frac{GM\vec d}{R^3}}
+where $\vec d$ runs from the centre of the full sphere to the centre of the cavity. The field \kw{inside the cavity is uniform}: same magnitude and direction everywhere. For $d=R/2$, $E=GM/2R^2$.
+\begin{itemize}
+\item Outside the cavity, use superposition point by point; inside, the two $r$-terms cancel exactly, leaving the constant above.
+\item \kw{Concentric shells:} inside the innermost shell $E=0$; between shells $E=GM_{\text{inner}}/r^2$; outside all shells $E=GM_{\text{total}}/r^2$.
+\item Potentials always add as scalars (with sign); fields add as vectors.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{FIELD LINES \& EQUIPOTENTIALS}{cGreen}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.80mm,y=0.80mm,baseline=(current bounding box.north)]
+\fill[cBlue!13] (0,0) circle (9);
+\draw[gr,cBlue] (0,0) circle (9);
+\foreach \a in {0,30,...,330}{\draw[-{Stealth[length=0.8mm]},cRed!80] (\a:10)--(\a:19);}
+\foreach \r in {14,19,24}{\draw[gd,cTeal] (0,0) circle (\r);}
+\node[font=\tiny,text=cBlue] at (0,0) {$M$};
+\node[font=\tiny,text=cTeal,anchor=west] at (20,-13) {equipotentials};
+\node[font=\tiny,text=cRed,anchor=west] at (20,12) {field lines};
+\end{tikzpicture}
+\end{center}}
+\begin{itemize}
+\item Field lines point \kw{towards} $M$; their \kw{density} measures the field strength. They never cross.
+\item Equipotentials are \kw{perpendicular} to the field lines; moving along one costs no work.
+\item Inside a shell there are \kw{no field lines}, yet the whole interior is at one potential.
+\item $E=-dV/dr$: the field points from high to low potential, down the steepest slope.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{SUPERPOSITION: THE NULL POINT}{cOrange}
+Masses $m$ and $4m$ are separated by $r$. Where is the field zero, and what is the potential there?
+\fml{\frac{Gm}{x^2}=\frac{G(4m)}{(r-x)^2}\ \Rightarrow\ \frac{r-x}{x}=2\ \Rightarrow\ x=\frac r3}
+\fml{V=-\frac{Gm}{r/3}-\frac{G(4m)}{2r/3}=-\frac{3Gm}{r}-\frac{6Gm}{r}=-\frac{9Gm}{r}}
+The null point is always \kw{closer to the smaller mass}. The potential there is \kw{not} zero: the fields cancel, the potentials add. A zero-field point can have any potential.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- gauss strip
+{\fontsize{6.15}{7.25}\selectfont
+\begin{tcolorbox}[enhanced,colback=cTeal!3,colframe={cTeal},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.8mm]
+\begin{minipage}[t]{0.49\linewidth}
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cTeal}GAUSS'S LAW FOR GRAVITY}\\[0.5mm]
+\fml{\oint \vec g\cdot d\vec A=-4\pi G M_{\text{enc}}}
+For spherical symmetry $g(4\pi r^2)=4\pi GM_{\text{enc}}$, so $g=GM_{\text{enc}}/r^2$ inward.
+\begin{itemize}
+\item A shell has $M_{\text{enc}}=0$ inside: no field, constant potential.
+\item A solid sphere has $M_{\text{enc}}=Mr^3/R^3$: $g=GMr/R^3$ inside.
+\item The same flux argument gives $2G\lambda/r$ for a line and $2\pi G\sigma$ for a sheet.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cPurple}WHY EVERYTHING FALLS ALIKE}\\[0.5mm]
+Inertial mass sits in $F=m_i a$; gravitational charge sits in $F=Gm_gM/r^2$. Experiment finds $m_i=m_g$ to one part in $10^{13}$, so
+\fml{a=\frac{GM}{r^2}}
+independent of the falling body. In a freely falling lift gravity locally disappears; the \kw{normal force}, not gravity, is what a weighing machine reads. This equivalence is the seed of general relativity --- and the reason an astronaut floats.
+\end{minipage}
+\end{tcolorbox}}
+
+\newpage
+
+% ======================================================================
+%  PAGE 2 : SHAPES GALLERY
+% ======================================================================
+\sectionhead{SHAPES: FIELD AND POTENTIAL}{the formula and the picture for every mass distribution JEE asks}
+
+{\fontsize{6.3}{7.4}\selectfont
+\noindent\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.75mm,y=0.75mm,baseline=(current bounding box.north)]
+\draw[gd,gray] (-18,0)--(26,0);
+\draw[gr,cBlue] (0,0) ellipse (9 and 3.2);
+\fill[cBlue] (0,0) circle (0.7);
+\fill[cRed] (20,0) circle (0.9);
+\node[font=\tiny,text=cRed,above] at (20,0.8) {$P$};
+\node[font=\tiny,text=muted,below] at (10,0) {$x$};
+\node[font=\tiny,text=muted,below] at (0,-3.6) {$R$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Thin ring, on axis}\par
+\fml{E=\frac{GMx}{(R^2+x^2)^{3/2}}}
+\fml{V=-\frac{GM}{\sqrt{R^2+x^2}}}
+{\fontsize{5.9}{6.8}\selectfont Centre: $E=0$, $V=-GM/R$. Maximum field at $x=R/\sqrt2$, $E_{\max}=\dfrac{2GM}{3\sqrt3\,R^2}$. Field points along the axis, away from the ring.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.75mm,y=0.75mm,baseline=(current bounding box.north)]
+\draw[gd,gray] (-18,0)--(26,0);
+\fill[cBlue!25] (0,0) ellipse (9 and 3.2);
+\draw[gr,cBlue] (0,0) ellipse (9 and 3.2);
+\fill[cBlue] (0,0) circle (0.5);
+\fill[cRed] (20,0) circle (0.9);
+\node[font=\tiny,text=cRed,above] at (20,0.8) {$P$};
+\node[font=\tiny,text=muted,below] at (10,0) {$x$};
+\node[font=\tiny,text=muted,below] at (0,-3.6) {$R$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Uniform disc, on axis}\par
+\fml{E=\frac{2GM}{R^2}\left(1-\frac{x}{\sqrt{R^2+x^2}}\right)}
+\fml{V=-\frac{2GM}{R^2}\left(\sqrt{R^2+x^2}-x\right)}
+{\fontsize{5.9}{6.8}\selectfont Centre: $E=0$. Just outside the face $E\to2\pi G\sigma$; far away $E\to GM/x^2$.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.75mm,y=0.75mm,baseline=(current bounding box.north)]
+\draw[line width=1.6pt,cBlue] (-12,0)--(12,0);
+\draw[gd,gray] (0,0)--(0,16);
+\fill[cRed] (0,14) circle (0.9);
+\node[font=\tiny,text=cRed,right] at (1,14.4) {$P$};
+\node[font=\tiny,text=muted,below] at (0,-0.4) {$d$};
+\node[font=\tiny,text=muted,below] at (0,-2.6) {$L$};
+\node[font=\tiny,text=muted] at (-11,1.6) {$-L/2$};
+\node[font=\tiny,text=muted] at (10,1.6) {$L/2$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Thin rod, perpendicular bisector}\par
+\fml{E=\frac{GM}{d\sqrt{d^2+L^2/4}}}
+\fml{V=-\frac{2GM}{L}\ln\!\frac{L/2+\sqrt{d^2+L^2/4}}{d}}
+{\fontsize{5.9}{6.8}\selectfont On the axis beyond an end: $E=\dfrac{GM}{x^2-L^2/4}$, $V=-\dfrac{GM}{L}\ln\dfrac{x+L/2}{x-L/2}$.}
+\end{minipage}
+\par\vspace{2.2mm}
+\noindent\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.75mm,y=0.75mm,baseline=(current bounding box.north)]
+\draw[gr,cBlue] (0,6) ellipse (8 and 2.6);
+\draw[gr,cBlue] (-8,-6)--(-8,6);
+\draw[gr,cBlue] (8,-6)--(8,6);
+\draw[gr,cBlue] (0,-6) ellipse (8 and 2.6);
+\draw[gd,gray] (0,-9)--(0,9);
+\draw[gd,gray] (0,0)--(19,0);
+\fill[cRed] (17,0) circle (0.9);
+\node[font=\tiny,text=cRed,above] at (17,0.8) {$P$};
+\node[font=\tiny,text=muted,below] at (9,0) {$r$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Long cylinder / line mass}\par
+\fml{E_{\text{out}}=\frac{2G\lambda}{r},\qquad E_{\text{in}}=\frac{2G\lambda r}{R^2}}
+\fml{V_{\text{out}}=2G\lambda\ln\frac{r}{r_0}}
+{\fontsize{5.9}{6.8}\selectfont $\lambda=M/L=\pi R^2\rho$. Field is radial, falls as $1/r$, not $1/r^2$. Inside a uniform cylinder $E\propto r$.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.75mm,y=0.75mm,baseline=(current bounding box.north)]
+\fill[cBlue!20] (-13,-5)--(13,-5)--(17,5)--(-9,5)--cycle;
+\draw[gr,cBlue] (-13,-5)--(13,-5)--(17,5)--(-9,5)--cycle;
+\foreach \x in {-8,-3,2,7}{
+  \draw[-{Stealth[length=0.8mm]},cRed] (\x,1)--(\x,7);
+  \draw[-{Stealth[length=0.8mm]},cRed] (\x,-1)--(\x,-7);}
+\node[font=\tiny,text=muted] at (14,7) {$\sigma$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Infinite sheet}\par
+\fml{E=2\pi G\sigma\quad\text{(uniform, both sides)}}
+\fml{V=-2\pi G\sigma\,|x|+V_0}
+{\fontsize{5.9}{6.8}\selectfont Field is constant in magnitude, perpendicular to the sheet, pointing towards it on both sides.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.75mm,y=0.75mm,baseline=(current bounding box.north)]
+\fill[cBlue!22] (0,0) circle (15);
+\fill[white] (7,0) circle (7);
+\draw[gr,cBlue] (0,0) circle (15);
+\draw[gr,cBlue] (7,0) circle (7);
+\fill[cBlue] (0,0) circle (0.7);
+\fill[cRed] (7,0) circle (0.9);
+\draw[-{Stealth[length=0.9mm]},cOrange] (0,0)--(7,0);
+\node[font=\tiny,text=cOrange,above] at (3.5,0.4) {$d$};
+\node[font=\tiny,text=muted] at (0,-16.6) {$R$};
+\node[font=\tiny,text=muted] at (7,-7.8) {$R/2$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Sphere with a spherical cavity}\par
+\fml{\vec E_{\text{in}}=\frac{GM}{R^3}\,\vec d}
+\fml{F=mE=\frac{GMmd}{R^3}}
+{\fontsize{5.9}{6.8}\selectfont The field is \kw{uniform} inside the cavity, parallel to the line of centres. For $d=R/2$: $E=GM/2R^2$.}
+\end{minipage}}
+\par\vspace{2.2mm}
+\noindent\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.72mm,y=0.72mm,baseline=(current bounding box.north)]
+\fill[cBlue!18] (0,0) circle (10);
+\fill[white] (0,0) circle (8.6);
+\draw[gr,cBlue] (0,0) circle (10);
+\draw[gr,cBlue] (0,0) circle (8.6);
+\foreach \a in {0,45,...,315}{\draw[-{Stealth[length=0.8mm]},cRed!80] (\a:11)--(\a:18);}
+\fill[cBlue] (0,0) circle (0.6);
+\node[font=\tiny,text=cBlue,below] at (0,-10.6) {$R$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Thin spherical shell}\par
+\fml{E_{\text{out}}=\frac{GM}{r^2},\qquad E_{\text{in}}=0}
+\fml{V_{\text{out}}=-\frac{GM}{r},\qquad V_{\text{in}}=-\frac{GM}{R}}
+{\fontsize{5.9}{6.8}\selectfont No field inside; the interior is an equipotential. Outside, identical to a point mass at the centre.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.72mm,y=0.72mm,baseline=(current bounding box.north)]
+\fill[cBlue!22] (0,0) circle (10);
+\fill[cBlue!14] (0,0) circle (6.6);
+\fill[cBlue!7] (0,0) circle (3.3);
+\draw[gr,cBlue] (0,0) circle (10);
+\draw[gd,cBlue!60] (0,0) circle (6.6);
+\draw[gd,cBlue!60] (0,0) circle (3.3);
+\draw[-{Stealth[length=0.9mm]},cOrange] (0,0)--(9,0);
+\node[font=\tiny,text=cOrange,above] at (4.5,0) {$r$};
+\node[font=\tiny,text=cBlue,below] at (0,-10.6) {$R$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Uniform solid sphere}\par
+\fml{E_{\text{in}}=\frac{GMr}{R^3},\qquad V_{\text{in}}=-\frac{GM}{2R}\!\left(3-\frac{r^2}{R^2}\right)}
+{\fontsize{5.9}{6.8}\selectfont At the centre $E=0$, $V=-3GM/2R$. Field rises linearly to $GM/R^2$ at the surface, then falls as $1/r^2$.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.323\linewidth}\centering
+\begin{tikzpicture}[x=0.72mm,y=0.72mm,baseline=(current bounding box.north)]
+\fill[cBlue!16] (0,0) circle (14);
+\fill[white] (0,0) circle (11.6);
+\fill[cBlue!22] (0,0) circle (8);
+\fill[white] (0,0) circle (5.6);
+\draw[gr,cBlue] (0,0) circle (14);
+\draw[gr,cBlue] (0,0) circle (11.6);
+\draw[gr,cBlue] (0,0) circle (8);
+\draw[gr,cBlue] (0,0) circle (5.6);
+\fill[cBlue] (0,0) circle (0.6);
+\node[font=\tiny,text=muted] at (0,0) {$\rho=0$};
+\node[font=\tiny,text=cBlue,below] at (0,-14.6) {$a<b$};
+\end{tikzpicture}
+\par\vspace{0.4mm}{\bfseries\color{cBlue}Two concentric shells}\par
+\fml{E=\begin{cases}0 & r<a\\ \dfrac{GM_a}{r^2} & a<r<b\\ \dfrac{G(M_a+M_b)}{r^2} & r>b\end{cases}}
+{\fontsize{5.9}{6.8}\selectfont Between the shells only the \kw{inner} mass pulls. Outside, the total mass acts at the centre.}
+\end{minipage}
+
+\vspace{1.6mm}
+% ---------------------------------------------------------------- formula bank
+{\fontsize{6.05}{7.1}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.5mm,right=1.3mm,top=0.8mm,bottom=0.9mm]
+{\fontsize{7.4}{8.6}\selectfont\bfseries\color{cGrey}FORMULA BANK BY SHAPE}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}$M$ is the total mass; $r$ or $x$ is measured from the centre}
+\vspace{0.6mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}X@{}}
+\cellcolor{navy}\color{white}\bfseries Shape & \cellcolor{navy}\color{white}\bfseries Field $E$ & \cellcolor{navy}\color{white}\bfseries Potential $V$ & \cellcolor{navy}\color{white}\bfseries Remember\\
+\rowcolor{gray!8}Point mass & $GM/r^2$ & $-GM/r$ & both $\to0$ as $r\to\infty$\\
+Thin shell, outside & $GM/r^2$ & $-GM/r$ & point-mass behaviour\\
+\rowcolor{gray!8}Thin shell, inside & $0$ & $-GM/R$ & zero field, non-zero $V$\\
+Solid sphere, outside & $GM/r^2$ & $-GM/r$ & point-mass behaviour\\
+\rowcolor{gray!8}Solid sphere, inside & $GMr/R^3$ & $-\frac{GM}{2R}\!\left(3-\frac{r^2}{R^2}\right)$ & $E\propto r$, not $1/r^2$\\
+Ring, on axis & $\frac{GMx}{(R^2+x^2)^{3/2}}$ & $-\frac{GM}{\sqrt{R^2+x^2}}$ & max at $x=R/\sqrt2$\\
+\rowcolor{gray!8}Disc, on axis & $\frac{2GM}{R^2}\!\left(1-\frac{x}{\sqrt{R^2+x^2}}\right)$ & $-\frac{2GM}{R^2}\!\left(\sqrt{R^2+x^2}-x\right)$ & $E\to2\pi G\sigma$ near face\\
+Rod, bisector & $\frac{GM}{d\sqrt{d^2+L^2/4}}$ & $-\frac{2GM}{L}\ln\frac{L/2+\sqrt{d^2+L^2/4}}{d}$ & $E\to GM/d^2$ far\\
+\rowcolor{gray!8}Long wire / cylinder & $2G\lambda/r$ & $2G\lambda\ln(r_0/r)$ & falls as $1/r$\\
+Infinite sheet & $2\pi G\sigma$ & $-2\pi G\sigma|x|$ & uniform field\\
+\rowcolor{gray!8}Sphere with cavity & $GMd/R^3$ (uniform) & superposition & independent of position\\
+\end{tabularx}
+\end{tcolorbox}}
+
+% ---------------------------------------------------------------- limits strip
+{\fontsize{6.15}{7.25}\selectfont
+\begin{tcolorbox}[enhanced,colback=cOrange!3,colframe={cOrange},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.8mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cOrange}LIMITING CASES: THE CHECKS THAT CATCH ALGEBRA SLIPS}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}every formula must reduce to the point mass far away}
+\vspace{0.6mm}
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.145\linewidth}>{\raggedright\arraybackslash}X@{}}
+\kw{Ring} & at the centre $E=0$, $V=-GM/R$; for $x\gg R$, $E\to GM/x^2$ &
+\kw{Disc} & at the face $E\to2\pi G\sigma$; for $x\gg R$, $E\to GM/x^2$\\[0.7mm]
+\kw{Rod} & far away $E\to GM/d^2$; close to the rod $E\to2G\lambda/d$ &
+\kw{Cylinder} & outside $E=2G\lambda/r$; on the axis $E=0$\\[0.7mm]
+\kw{Shell} & inside $E=0$, $V=-GM/R$; outside $E=GM/r^2$ &
+\kw{Sheet} & $E=2\pi G\sigma$ everywhere: it never falls off\\
+\end{tabularx}
+\end{tcolorbox}}
+
+\newpage
+% ======================================================================
+%  PAGE 3 : g, ENERGY, ESCAPE
+% ======================================================================
+\sectionhead{VARIATION OF $g$, ENERGY AND ESCAPE}{the four ways $g$ changes, and the energy book-keeping}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{HOW $g$ VARIES}{cBlue}
+\fml{g=\frac{GM}{R^2}}
+\sub{With height}
+\fml{g_h=\frac{GM}{(R+h)^2}=g\left(\frac{R}{R+h}\right)^2\approx g\left(1-\frac{2h}{R}\right)}
+The approximation is good for $h\ll R$; at $h=R$, $g_h=g/4$ exactly.
+\sub{With depth}
+\fml{g_d=g\left(1-\frac{d}{R}\right)}
+assuming uniform density. It falls \kw{linearly} to zero at the centre. At $d=R/2$, $g_d=g/2$; at $h=R/2$, $g_h=4g/9$ --- the two are \kw{not} equal.
+\sub{With latitude (rotation)}
+\fml{g_\phi=g-\omega^2R\cos^2\phi}
+Maximum at the \kw{poles} ($\phi=90^\circ$), minimum at the \kw{equator}. The difference is $\omega^2R\approx0.034$ m s$^{-2}$, so a 196 N body weighs about 195.3 N at the equator.
+\sub{At the poles vs equator}
+At the equator part of gravity supplies the centripetal force; at the poles none does. A body is lightest at the equator, heaviest at the poles. For weightlessness at the equator, $\omega=\sqrt{g/R}$: period about \kw{84.6 min} (17 times the present spin).
+\end{note}
+
+% ======================================================================
+\begin{note}{POTENTIAL ENERGY}{cOrange}
+\fml{U(r)=-\frac{GMm}{r}}
+The zero is at infinity; $U$ is negative everywhere finite. Near the surface:
+\fml{\Delta U=GMm\left(\frac1R-\frac1{R+h}\right)=\frac{mgh}{1+h/R}\approx mgh}
+At $h=R$ the gain is $mgR/2$, not $mgR$.
+\begin{itemize}
+\item \kw{Two masses:} $U=-Gm_1m_2/r$ is the energy of the pair (not of one mass).
+\item \kw{Self-energy} of a uniform sphere: $U=-\frac{3GM^2}{5R}$. This is the energy released in assembling it.
+\item Force from potential: $F=-dU/dr$; field $E=-dV/dr$.
+\item \kw{Binding energy} $= -E_{\text{total}}$: the energy needed to dismantle a bound system to infinity at rest.
+\item Potential is a \kw{scalar}: add potentials directly, never resolve components.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ESCAPE SPEED}{cRed}
+\fml{v_e=\sqrt{\frac{2GM}{R}}=\sqrt{2gR}=\sqrt2\,v_o}
+Set $K+U=0$ at the surface: $\frac12mv_e^2=GMm/R$.
+\begin{itemize}
+\item \kw{Independent of mass and of launch direction} (ignoring air and Earth's rotation).
+\item Earth: \val{11.2 km/s}; Moon \val{2.4}; Mars \val{5.0}; Jupiter \val{59.5}.
+\item $v_e\propto\sqrt M/\sqrt R\propto R\sqrt\rho$ for fixed density. Doubling the radius at the same density doubles $v_e$; doubling the mass at the same radius multiplies it by $\sqrt2$.
+\item A body projected with $v<v_e$ returns; with $v=v_e$ it just reaches infinity with zero speed; with $v>v_e$ it escapes with leftover kinetic energy.
+\item Escape from a circular orbit of speed $v_o$: additional $\Delta v=(\sqrt2-1)v_o\approx0.414v_o$; energy needed $=\frac12mv_o^2$ (the binding energy).
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{SATELLITE ENERGY}{cGreen}
+For a circular orbit of radius $r$:
+\fml{v_o=\sqrt{\frac{GM}{r}},\qquad K=\frac{GMm}{2r},\qquad U=-\frac{GMm}{r}}
+\fml{E=K+U=-\frac{GMm}{2r},\qquad E=-K=\frac{U}{2}}
+So $U=2E$ and $K=-E$. The total energy is negative; the \kw{binding energy} is $GMm/2r$.
+\begin{itemize}
+\item Higher orbit $\Rightarrow$ larger $r$ $\Rightarrow$ smaller speed, smaller kinetic energy, \kw{less negative} total energy. Going up costs energy even though the satellite slows down.
+\item \kw{Launch energy} from the surface to a circular orbit of radius $r$: $\Delta E=GMm\left(\frac1R-\frac1{2r}\right)$. For a surface-skimming orbit this is $mgR/2$.
+\item To escape from the orbit, add $GMm/2r$; the escape speed there is $\sqrt2$ times the orbital speed.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{$g$ VERSUS DISTANCE: ONE CURVE}{cTeal}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.82mm,y=1.85mm,baseline=(current bounding box.north)]
+\draw[ax] (0,0)--(0,12);
+\draw[ax] (0,0)--(62,0);
+\draw[gr,cBlue] (0,0)--(20,10);
+\draw[gr,cBlue] plot[domain=20:60,samples=60] (\x,{10*(20/\x)^2});
+\draw[gd,gray] (20,0)--(20,10);
+\fill[cBlue] (20,10) circle[x radius=0.9mm,y radius=0.9mm];
+\node[font=\tiny,text=muted,below] at (20,0) {$R$};
+\node[font=\tiny,text=muted,below] at (40,0) {$2R$};
+\node[font=\tiny,text=muted,below] at (60,0) {$3R$};
+\node[font=\tiny,text=muted,left] at (0,10) {$g$};
+\node[font=\tiny,text=muted,left] at (0,2.5) {$g/4$};
+\node[font=\tiny,text=cBlue,anchor=west] at (22,8.5) {inside: $g\propto r$};
+\node[font=\tiny,text=cBlue,anchor=west] at (33,3.2) {outside: $g\propto1/r^2$};
+\end{tikzpicture}
+\end{center}}
+\begin{itemize}
+\item The maximum is \kw{at the surface}, not at the centre. Inside, $g$ falls linearly to zero at the centre; outside it falls as $1/r^2$.
+\item At $r=2R$ (height $R$), $g=g/4$; at $r=3R$ (height $2R$), $g=g/9$.
+\item Depth $d$ and height $h$ are \kw{not} interchangeable: at $d=R/2$, $g=g/2$; at $h=R/2$, $g=4g/9$.
+\item The curve is continuous at the surface but has a \kw{kink} (different slopes on the two sides).
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{THREE ONE-LINE CALCULATIONS}{cOrange}
+\begin{enumerate}
+\item \kw{$g$ at 64 km:} $g_h\approx g(1-2h/R)=9.81(1-128/6400)\approx\mathbf{9.61}$ m s$^{-2}$.
+\item \kw{Weight at the equator:} a 20 kg body weighs 196 N at the pole; at the equator $W=196-m\omega^2R=196-0.68\approx\mathbf{195.3}$ N.
+\item \kw{Depth for $g/4$:} $1-d/R=1/4\Rightarrow d=\mathbf{3R/4}$.
+\end{enumerate}
+At height $R$ the same $g/4$ occurs; do not mix the two formulas.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- tunnel strip
+{\fontsize{6.15}{7.25}\selectfont
+\begin{tcolorbox}[enhanced,colback=cBlue!3,colframe={cBlue},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.8mm]
+\begin{minipage}[t]{0.15\linewidth}\centering
+\begin{tikzpicture}[x=0.60mm,y=0.60mm,baseline=(current bounding box.north)]
+\fill[cBlue!12] (0,0) circle (12);
+\draw[gr,cBlue] (0,0) circle (12);
+\draw[gr,cRed,line width=0.5pt] (-12,0)--(12,0);
+\fill[cBlue] (0,0) circle (0.6);
+\fill[cRed] (6,0) circle (1.1);
+\draw[-{Stealth[length=0.9mm]},cOrange] (6,0)--(2,0);
+\node[font=\tiny,text=muted,below] at (6,-0.4) {$r$};
+\node[font=\tiny,text=cBlue,below] at (0,-1.2) {$O$};
+\node[font=\tiny,text=cRed,right] at (13,0) {tunnel};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.82\linewidth}
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cBlue}THE EARTH TUNNEL: SHM THROUGH THE PLANET}\\[0.4mm]
+At distance $r$ from the centre only the mass inside $r$ pulls: $g(r)=GMr/R^3$ towards the centre. So $F=-kr$ with $k=GMm/R^3$ --- the motion is \kw{simple harmonic}, amplitude $R$:
+\fml{T=2\pi\sqrt{\frac{R^3}{GM}}=2\pi\sqrt{\frac Rg}\approx\mathbf{84.6\ min}}
+The period equals that of a surface-skimming satellite. Maximum speed is at the centre, $v_{\max}=\omega R=\sqrt{gR}\approx\mathbf{7.9\ km/s}$, and the surface-to-centre trip takes $T/4\approx21$ min. A straight tunnel between two surface cities is a chord: same period, smaller amplitude, same 84.6 min.
+\end{minipage}
+\end{tcolorbox}}
+
+% ---------------------------------------------------------------- worlds strip
+{\fontsize{6.15}{7.25}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.8mm,bottom=0.9mm,before skip=1.6mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cGrey}SURFACE GRAVITY AND ESCAPE SPEED}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}$g=GM/R^2$, $v_e=\sqrt{2gR}$: use these to sanity-check any planet problem}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}*{7}{>{\centering\arraybackslash}X}@{}}
+\cellcolor{gray!15}\bfseries Body & \cellcolor{gray!15}Mercury & \cellcolor{gray!15}Venus & \cellcolor{gray!15}Earth & \cellcolor{gray!15}Moon & \cellcolor{gray!15}Mars & \cellcolor{gray!15}Jupiter & \cellcolor{gray!15}Sun\\
+$g$ (m s$^{-2}$) & 3.7 & 8.9 & 9.8 & 1.6 & 3.7 & 24.8 & 274\\
+$v_e$ (km/s) & 4.3 & 10.4 & 11.2 & 2.4 & 5.0 & 59.5 & 617\\
+\end{tabularx}
+\end{tcolorbox}}
+
+\newpage
+% ======================================================================
+%  PAGE 4 : KEPLER
+% ======================================================================
+\sectionhead{KEPLER'S LAWS \& ELLIPTICAL ORBITS}{the geometry, the conserved quantities, and the speed anywhere on the ellipse}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{THE THREE LAWS}{cPurple}
+\begin{enumerate}
+\item \kw{Orbits:} every planet moves on an ellipse with the Sun at one \kw{focus} (not at the centre).
+\item \kw{Areas:} the radius vector sweeps equal areas in equal times. Areal velocity is constant:
+\fml{\frac{dA}{dt}=\frac12r^2\dot\theta=\frac{L}{2m}=\frac{\pi ab}{T}}
+\item \kw{Periods:} the square of the period is proportional to the cube of the \kw{semi-major axis}:
+\fml{T^2=\frac{4\pi^2a^3}{G(M+m)}\approx\frac{4\pi^2a^3}{GM}\quad(M\gg m)}
+\end{enumerate}
+The second law is \kw{conservation of angular momentum} (central force, zero torque). The third law follows from the first two plus the inverse-square force; it uses $a$, never the instantaneous $r$.
+\end{note}
+
+% ======================================================================
+\begin{note}{GEOMETRY OF THE ELLIPSE}{cBlue}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.80mm,y=0.80mm,baseline=(current bounding box.north)]
+\draw[gr,cBlue] (0,0) ellipse (40 and 28);
+\draw[gd,gray] (-45,0)--(45,0);
+\draw[gd,gray] (0,-30)--(0,31);
+\fill[cOrange] (26.5,0) circle (1.7);
+\node[font=\tiny,text=cOrange,below] at (26.5,-0.6) {Sun};
+\fill[cRed] (40,0) circle (1.2);
+\fill[cRed] (-40,0) circle (1.2);
+\node[font=\tiny,text=cRed,above right] at (40,0.6) {$P$};
+\node[font=\tiny,text=cRed,above left] at (-40,0.6) {$A$};
+\draw[-{Stealth[length=0.9mm]},cRed,line width=0.6pt] (40,0)--(40,11);
+\node[font=\tiny,text=cRed,right] at (40.5,10) {$v_p$};
+\draw[-{Stealth[length=0.9mm]},cRed,line width=0.6pt] (-40,0)--(-40,-7);
+\node[font=\tiny,text=cRed,left] at (-40.5,-6) {$v_a$};
+\draw[<->,gray] (0,-32)--(40,-32);
+\node[font=\tiny,text=muted,below] at (20,-32) {$a$};
+\draw[<->,gray] (0,0)--(0,28);
+\node[font=\tiny,text=muted,left] at (-0.6,14) {$b$};
+\draw[<->,gray] (26.5,5)--(40,5);
+\node[font=\tiny,text=muted,above] at (33,5) {$r_p$};
+\end{tikzpicture}
+\end{center}}
+\fml{r_p=a(1-e),\qquad r_a=a(1+e)}
+\fml{r_p+r_a=2a,\qquad b=a\sqrt{1-e^2},\qquad e=\frac{c}{a}=\frac{r_a-r_p}{r_a+r_p}}
+$P$ = perihelion (closest, fastest), $A$ = aphelion (farthest, slowest). The Sun sits at a focus, a distance $c=ea$ from the centre. For Earth's orbit $e\approx0.017$ --- almost a circle; for a comet $e$ can exceed $0.9$.
+\end{note}
+
+% ======================================================================
+\begin{note}{VIS-VIVA: SPEED ANYWHERE}{cOrange}
+\fml{v^2=GM\left(\frac{2}{r}-\frac{1}{a}\right)}
+This one equation gives the speed at every point of an orbit, ellipse or circle.
+\begin{itemize}
+\item At $r=a$: $v=\sqrt{GM/a}$ --- the circular-orbit speed for radius $a$.
+\item At perihelion and aphelion the velocity is perpendicular to $r$, so angular momentum gives $r_pv_p=r_av_a$.
+\fml{v_p=\sqrt{\frac{GM}{a}\frac{1+e}{1-e}},\qquad v_a=\sqrt{\frac{GM}{a}\frac{1-e}{1+e}}}
+\fml{\frac{v_p}{v_a}=\frac{r_a}{r_p}=\frac{1+e}{1-e}}
+\item \kw{Total energy:} $E=-\dfrac{GMm}{2a}$, independent of $e$. All orbits with the same $a$ have the same energy; $e$ decides the shape.
+\item \kw{Angular momentum:}
+\fml{L=m\sqrt{GMa(1-e^2)}=m\sqrt{GMr_pr_a}}
+\item For a circle ($e=0$, $a=r$): $v=\sqrt{GM/r}$, $E=-GMm/2r$, as before.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{READING AN ELLIPSE IN AN EXAM}{cTeal}
+\begin{itemize}
+\item \kw{Fast at perigee, slow at apogee.} Speed and $r$ are inversely related through $L=mvr\sin\alpha$; at the apsides $\alpha=90^\circ$, so $vr$ is constant.
+\item \kw{Angular speed} $\omega=v/r$, so
+\fml{\frac{\omega_p}{\omega_a}=\left(\frac{r_a}{r_p}\right)^2=\left(\frac{1+e}{1-e}\right)^2}
+A planet five times faster at perigee is \kw{25 times} faster in angular speed.
+\item \kw{Areal velocity} is the same everywhere: $\pi ab/T$. If $L$ doubles, the areal velocity doubles; the orbit shape need not change.
+\item \kw{Period} depends only on $a$: two orbits with the same $a$ but different $e$ have the same $T$. A highly eccentric orbit spends most of its time far away, moving slowly.
+\item \kw{Energy sign:} $E<0$ ellipse (bound), $E=0$ parabola (just escapes), $E>0$ hyperbola (unbound). The sign of $E$ is the sign of $1/a$: $a>0$ ellipse, $a=\infty$ parabola, $a<0$ hyperbola.
+\item \kw{Kepler's third law with $a$ in AU and $T$ in years:} $T^2=a^3$ for the solar system (with the Sun's mass in solar units).
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{TWO-BODY MOTION \& REDUCED MASS}{cTeal}
+For two masses $m_1,m_2$ attracting each other, the relative motion is a one-body problem with the \kw{reduced mass}
+\fml{\mu=\frac{m_1m_2}{m_1+m_2},\qquad a=a_1+a_2}
+\fml{T^2=\frac{4\pi^2a^3}{G(m_1+m_2)}}
+Each star orbits the \kw{common centre of mass}, with $m_1r_1=m_2r_2$ and $r_1+r_2=d$. Both have the same period and the same angular speed.
+\begin{itemize}
+\item For $m_1\gg m_2$ (Sun + planet), $\mu\approx m_2$ and the formula returns $T^2=4\pi^2a^3/GM$.
+\item For equal masses, the barycentre is midway; each moves on a circle of radius $d/2$.
+\item The gravitational force is the \kw{internal} force of the pair: total momentum stays zero if they start at rest.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ENERGY LEDGER FOR A CIRCULAR ORBIT}{cBlue}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=10.5mm,y=8.0mm,baseline=(current bounding box.north)]
+\draw[ax] (0,-2.2)--(0,1.5);
+\draw[ax] (0,0)--(4.6,0);
+\draw[gr,cBlue] plot[domain=1:4.4,samples=50] (\x,{0.5/\x});
+\draw[gr,cRed] plot[domain=1:4.4,samples=50] (\x,{-1/\x});
+\draw[gr,cGreen] plot[domain=1:4.4,samples=50] (\x,{-0.5/\x});
+\draw[gd,gray] (1,-1)--(1,0.6);
+\node[font=\tiny,text=muted,below] at (1,0) {$R$};
+\node[font=\tiny,text=muted,below] at (2.8,0) {$r$};
+\node[font=\tiny,text=cBlue,anchor=west] at (3.0,0.62) {$K$};
+\node[font=\tiny,text=cRed,anchor=west] at (3.0,-0.72) {$U$};
+\node[font=\tiny,text=cGreen,anchor=west] at (3.0,-0.28) {$E$};
+\end{tikzpicture}
+\end{center}}
+\fml{K=\frac{GMm}{2r},\qquad U=-\frac{GMm}{r},\qquad E=-\frac{GMm}{2r}}
+$K$ is positive and falls as $1/r$; $U$ is negative and twice as steep; $E$ is negative, exactly halfway between. As $r\to\infty$ all three tend to zero. The gap between $E$ and the axis is the \kw{binding energy}.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- conic strip
+{\fontsize{6.15}{7.25}\selectfont
+\begin{tcolorbox}[enhanced,colback=cPurple!3,colframe={cPurple},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.8mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cPurple}ONE NUMBER DECIDES THE ORBIT: THE SIGN OF $E$}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}$E=-GMm/2a$; the conic is set by the energy, the size by $|E|$}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{0.095\linewidth}>{\centering\arraybackslash}p{0.11\linewidth}>{\centering\arraybackslash}p{0.07\linewidth}>{\centering\arraybackslash}p{0.09\linewidth}X@{}}
+\cellcolor{cPurple}\color{white}\bfseries Energy & \cellcolor{cPurple}\color{white}\bfseries Conic & \cellcolor{cPurple}\color{white}\bfseries $e$ & \cellcolor{cPurple}\color{white}\bfseries $a$ & \cellcolor{cPurple}\color{white}\bfseries Motion\\
+\rowcolor{gray!8}$E<0$ & ellipse & $e<1$ & $a>0$ & bound, repeats every $T$\\
+$E=0$ & parabola & $e=1$ & $\infty$ & just escapes, stops at infinity\\
+\rowcolor{gray!8}$E>0$ & hyperbola & $e>1$ & $a<0$ & unbound, arrives with $v_\infty$\\
+\end{tabularx}
+\vspace{0.6mm}
+$e=\sqrt{1+\dfrac{2EL^2}{G^2M^2m^3}}$, so at fixed $L$ a more negative $E$ means a rounder orbit. For the ellipse $b=a\sqrt{1-e^2}$ and $L=m\sqrt{GMa(1-e^2)}$.
+\end{tcolorbox}}
+
+\newpage
+
+% ======================================================================
+%  PAGE 5 : SATELLITES
+% ======================================================================
+\sectionhead{SATELLITES: CIRCULAR ORBITS, GEO, TRANSFER}{orbital speed, the energy ladder, and how to change orbit}
+
+\begin{multicols}{2}
+
+% ======================================================================
+\begin{note}{CIRCULAR ORBIT}{cBlue}
+Gravity supplies the centripetal force:
+\fml{\frac{GMm}{r^2}=\frac{mv^2}{r}\;\Rightarrow\;v=\sqrt{\frac{GM}{r}}}
+\fml{T=2\pi\sqrt{\frac{r^3}{GM}},\qquad T^2\propto r^3}
+\begin{itemize}
+\item \kw{Near Earth's surface:} $v=\sqrt{gR}\approx7.9$ km/s, $T\approx84.6$ min.
+\item \kw{Higher orbit = slower speed} ($v\propto r^{-1/2}$) but \kw{longer period} ($T\propto r^{3/2}$).
+\item \kw{Radius is measured from Earth's centre}: $r=R+h$. Using $h$ instead of $R+h$ is the most common error.
+\item The orbit can be at any inclination; the plane passes through Earth's centre.
+\item \kw{Energy ladder:} as $r$ increases, $K$ falls, $U$ rises (less negative), and $E=K+U$ rises towards zero.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ORBIT TYPES \& NUMBERS}{cPurple}
+{\fontsize{5.95}{7.05}\selectfont
+\setlength{\tabcolsep}{0.3mm}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\centering\arraybackslash}p{0.14\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}X@{}}
+\cellcolor{cPurple}\color{white}\bfseries Orbit & \cellcolor{cPurple}\color{white}\bfseries $h$ & \cellcolor{cPurple}\color{white}\bfseries $T$ & \cellcolor{cPurple}\color{white}\bfseries $v$ & \cellcolor{cPurple}\color{white}\bfseries Use\\
+\rowcolor{gray!8}LEO (ISS) & 400 km & 92 min & 7.7 km/s & space station, imaging\\
+Polar (SSO) & 600--900 km & 100 min & 7.5 km/s & polar, remote sensing\\
+\rowcolor{gray!8}GPS (MEO) & 20,200 km & 12 h & 3.9 km/s & navigation\\
+Geostationary & 35,800 km & 24 h & 3.1 km/s & TV, weather, comms\\
+\rowcolor{gray!8}Moon & $3.84\times10^5$ km & 27.3 d & 1.0 km/s & natural satellite\\
+\end{tabularx}}
+Geostationary radius $r\approx42,000$ km from the centre. A geosynchronous orbit has $T=24$ h but may drift north--south; only the equatorial, west-to-east, circular one is \kw{geostationary} (appears fixed).
+\end{note}
+
+% ======================================================================
+\begin{note}{GEOSTATIONARY vs POLAR}{cGreen}
+\sub{Geostationary}
+\begin{itemize}
+\item Period exactly one sidereal day (23 h 56 min), so it hovers over one point.
+\item Must be \kw{equatorial} ($i=0$) and move \kw{west to east} with Earth's spin.
+\item $r=42,000$ km, $h\approx35,800$ km; speed 3.1 km/s.
+\item A satellite above the poles cannot be geostationary: its orbit plane must contain Earth's centre, and a polar plane does not match the equatorial spin.
+\end{itemize}
+\sub{Polar / sun-synchronous}
+\begin{itemize}
+\item Passes over the poles; Earth rotates underneath, so the whole surface is scanned.
+\item Low altitude (500--1000 km), period about 100 min.
+\item Sun-synchronous: the orbital plane precesses once a year, keeping the local solar time constant --- good for shadows and imaging.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{CHANGING ORBIT: HOHMANN TRANSFER}{cOrange}
+To move from a circular orbit $r_1$ to a larger circular orbit $r_2$, use an ellipse with perigee $r_1$ and apogee $r_2$ ($a=(r_1+r_2)/2$). Two tangential burns:
+\fml{\Delta v_1=\sqrt{\frac{GM}{r_1}}\left(\sqrt{\frac{2r_2}{r_1+r_2}}-1\right)}
+\fml{\Delta v_2=\sqrt{\frac{GM}{r_2}}\left(1-\sqrt{\frac{2r_1}{r_1+r_2}}\right)}
+\begin{itemize}
+\item \kw{Burn 1} at $r_1$ raises apogee; \kw{burn 2} at $r_2$ circularises. Both burns are in the direction of motion for a raise.
+\item \kw{The paradox:} to catch a satellite ahead of you, drop to a lower orbit first (shorter period), then raise back. Speeding up at a point raises the \emph{opposite} side of the orbit.
+\item A single impulse at $r_1$ gives an ellipse with perigee $r_1$ and the new apogee determined by energy: if speed becomes $\sqrt{3/2}\,v_1$, then $a=2r_1$ and apogee $=3r_1$.
+\item \kw{Plane change} costs $\Delta v=2v\sin(\Delta i/2)$; it is cheapest at high altitude where $v$ is small.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{WEIGHTLESSNESS}{cRed}
+An astronaut in orbit is \kw{not} outside gravity: at the ISS, $g\approx8.7$ m s$^{-2}$. The satellite and everything in it are in the \kw{same free fall}, so the floor does not push.
+\begin{itemize}
+\item \kw{Apparent weight zero} because normal reaction $N=0$, not because $g=0$.
+\item A satellite is in \kw{continuous free fall} around Earth; its tangential speed keeps it missing the ground.
+\item In a circular orbit, the astronaut feels no support force; in a manoeuvring rocket, apparent weight returns.
+\item Weight at latitude $\phi$: $W'=m(g-\omega^2R\cos^2\phi)$; zero apparent weight at the equator needs $\omega=\sqrt{g/R}$.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ORBIT DECAY: THE DRAG PARADOX}{cOrange}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.9mm,y=0.9mm,baseline=(current bounding box.north)]
+\draw[gr,cBlue] (0,0) circle (10);
+\draw[gr,cBlue,rotate=20] (0,0) ellipse (10 and 10);
+\fill[cBlue] (0,0) circle (1.2);
+\draw[-{Stealth[length=0.9mm]},cRed] (10,0)--(14,0);
+\node[font=\tiny,text=cRed,right] at (14,0) {drag};
+\node[font=\tiny,text=muted] at (0,-11) {thin air};
+\end{tikzpicture}
+\end{center}}
+A satellite in low orbit feels \kw{atmospheric drag}. The drag does negative work, so the total energy $E$ becomes more negative and the orbit \kw{shrinks}.
+\begin{itemize}
+\item Radius falls, but speed \kw{rises}: $v=\sqrt{GM/r}$. The drag slows it locally, gravity then pulls it into a faster, lower orbit.
+\item Period falls too ($T\propto r^{3/2}$), so the satellite completes more revolutions per day.
+\item The lost potential energy ends up as \kw{heat} in the atmosphere; this is why re-entry is hot even though the craft is slowing down.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{ESCAPE FROM THE SOLAR SYSTEM}{cPurple}
+At Earth's orbital radius, the Sun's escape speed is
+\fml{v_{e,\odot}=\sqrt{\frac{2GM_\odot}{r}}=42\ \text{km s}^{-1}}
+Earth already moves at \val{29.8 km/s} around the Sun, so a probe launched along Earth's motion needs only about \val{12.3 km/s} relative to Earth to escape the Sun. Combining this with Earth's own escape speed gives the \kw{third cosmic velocity}:
+\fml{v_3=\sqrt{11.2^2+12.3^2}\approx\mathbf{16.6\ km/s}}
+from Earth's surface.
+\begin{itemize}
+\item The \kw{first cosmic velocity} is the surface orbital speed, 7.9 km/s.
+\item The \kw{second} is Earth escape, 11.2 km/s; the \kw{third} is solar-system escape, about 16.6 km/s.
+\item Direction matters here: launching along Earth's orbital velocity uses the 30 km/s for free.
+\end{itemize}
+\end{note}
+
+% ======================================================================
+\begin{note}{THE TRANSFER PICTURE}{cTeal}
+{\fontsize{6.2}{7.3}\selectfont
+\begin{center}
+\begin{tikzpicture}[x=0.82mm,y=0.82mm,baseline=(current bounding box.north)]
+\draw[gr,cBlue] (0,0) circle (8);
+\draw[gr,cBlue] (0,0) circle (20);
+\draw[gr,cRed] (-6,0) ellipse (14 and 12.6);
+\fill[cBlue] (0,0) circle (1.4);
+\fill[cRed] (8,0) circle (1.2);
+\fill[cRed] (-20,0) circle (1.2);
+\draw[-{Stealth[length=0.9mm]},cOrange,line width=0.6pt] (8,0)--(8,7);
+\draw[-{Stealth[length=0.9mm]},cOrange,line width=0.6pt] (-20,0)--(-20,-5);
+\node[font=\tiny,text=cOrange,right] at (8.4,6) {burn 1};
+\node[font=\tiny,text=cOrange,left] at (-20.4,-4) {burn 2};
+\node[font=\tiny,text=muted] at (0,-21) {$r_1$};
+\node[font=\tiny,text=muted] at (0,-9.3) {$r_2$};
+\end{tikzpicture}
+\end{center}}
+The transfer ellipse is tangent to both circles: perigee $r_1$, apogee $r_2$, semi-major axis $a=(r_1+r_2)/2$. Both burns are \kw{prograde} (along the motion) for a raise; for a lowering, both are retrograde.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- launch strip
+{\fontsize{6.15}{7.25}\selectfont
+\begin{tcolorbox}[enhanced,colback=cGreen!3,colframe={cGreen},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.8mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cGreen}THE ENERGY BUDGET TO PUT A MASS IN ORBIT}\\[0.4mm]
+From rest on the surface to a circular orbit of radius $r$, the engine must supply
+\fml{W=\Delta E=GMm\left(\frac1R-\frac1{2r}\right)}
+For a low orbit $r\approx R$: $W\approx mgR/2\approx3.1\times10^{10}$ J per tonne. As $r\to\infty$ it tends to $GMm/R=mgR$: escape costs exactly twice the low-orbit energy, because the satellite keeps $K=GMm/2R$.
+\begin{itemize}
+\item Launch \kw{eastward from the equator}: Earth's spin contributes up to $465$ m s$^{-1}$ free.
+\item This is the minimum energy; drag and gravity losses make the real budget larger.
+\end{itemize}
+\end{tcolorbox}}
+
+\newpage
+% ======================================================================
+%  PAGE 6 : PYQ — JEE MAIN
+% ======================================================================
+\sectionhead{PYQ WORKSHOP: JEE MAIN}{Kepler scaling, orbital energy, speed changes and \(g\) variation}
+
+\begin{multicols}{2}
+
+\begin{note}{Q1 \textperiodcentered\ YEAR LENGTH}{cBlue}
+If the Earth--Sun distance were reduced to half its present value, the number of days in a year would become \dots
+\sub{Solution}
+\fml{\frac{T_2}{T_1}=\left(\frac{r_2}{r_1}\right)^{3/2}=\left(\frac12\right)^{3/2}=\frac1{2\sqrt2}}
+\fml{T_2=\frac{365}{2.828}\approx129\ \text{days}}
+Kepler's third law uses the semi-major axis; for a circular orbit $a=r$.
+\end{note}
+
+\begin{note}{Q2 \textperiodcentered\ ENERGY OF A SATELLITE}{cBlue}
+A satellite in a circular orbit has total mechanical energy $E_0$. Its potential energy is \dots
+\sub{Solution}
+\fml{E=K+U,\qquad U=-2K\ \Rightarrow\ E=-K}
+\fml{K=-E_0,\qquad U=2E_0}
+For any circular orbit $U=2E$ and $K=-E$; the binding energy is $-E_0$.
+\end{note}
+
+\begin{note}{Q3 \textperiodcentered\ PERIGEE AND APOGEE}{cBlue}
+A planet moves in an ellipse with speed at perihelion five times its speed at aphelion. Find $e$ and the ratio of angular speeds.
+\sub{Solution}
+Angular momentum: $r_pv_p=r_av_a$, so $r_a/r_p=5$.
+\fml{e=\frac{r_a-r_p}{r_a+r_p}=\frac{5-1}{5+1}=\frac23}
+\fml{\frac{\omega_p}{\omega_a}=\left(\frac{r_a}{r_p}\right)^2=25}
+Angular speed is $v/r$; speed ratio 5 and radius ratio 5 combine to 25.
+\end{note}
+
+\begin{note}{Q4 \textperiodcentered\ PERIOD SCALING}{cBlue}
+A geostationary satellite orbits at $r=42,000$ km with $T=24$ h. Find the radius of a satellite with period 3 h.
+\sub{Solution}
+\fml{r_2=r_1\left(\frac{T_2}{T_1}\right)^{2/3}=42{,}000\left(\frac{3}{24}\right)^{2/3}}
+\fml{=42{,}000\left(\frac14\right)=10{,}500\ \text{km}}
+$T^2\propto r^3$, so a quarter of the period means $(1/4)^{2/3}=1/4$ of the radius.
+\end{note}
+
+\begin{note}{Q5 \textperiodcentered\ SPEED INCREASE IN ORBIT}{cBlue}
+A satellite in a low circular orbit of radius $R$ has its speed increased by a factor $\sqrt{3/2}$ tangentially. Find the farthest distance from Earth's centre.
+\sub{Solution}
+At the burn point $r=R$:
+\fml{v^2=\frac32\frac{GM}{R}}
+\fml{E=\frac12v^2-\frac{GM}{R}=\left(\frac34-1\right)\frac{GM}{R}=-\frac{GM}{4R}}
+With $E=-GM/2a$, this gives $a=2R$. The burn point is the perigee, so
+\fml{r_a=2a-r_p=4R-R=3R}
+This is a standard JEE Main 2020 result: the orbit becomes an ellipse with apogee $3R$.
+\end{note}
+
+\begin{note}{Q6 \textperiodcentered\ HEIGHT FOR $g/9$}{cBlue}
+At what height above Earth's surface is $g$ equal to $g/9$?
+\sub{Solution}
+\fml{\frac{g_h}{g}=\left(\frac{R}{R+h}\right)^2=\frac19}
+\fml{R+h=3R\ \Rightarrow\ h=2R}
+At $h=2R$ the distance from the centre is $3R$, so the field is $1/9$ of its surface value.
+\end{note}
+
+\begin{note}{Q7 \textperiodcentered\ PENDULUM AT HEIGHT}{cBlue}
+A seconds pendulum is taken to a height $R$ above Earth's surface. Its new period is \dots
+\sub{Solution}
+\fml{g_h=g\left(\frac{R}{R+R}\right)^2=\frac g4}
+\fml{T=2\pi\sqrt{\frac{L}{g}}\ \Rightarrow\ \frac{T_2}{T_1}=\sqrt{\frac{g}{g/4}}=2}
+The period doubles; a pendulum clock at that height runs at half rate.
+\end{note}
+
+\begin{note}{Q8 \textperiodcentered\ ESCAPE FROM A DENSER PLANET}{cBlue}
+A planet has twice Earth's radius and the same mean density. Its escape speed is about \dots
+\sub{Solution}
+\fml{v_e=\sqrt{\frac{2GM}{R}}=\sqrt{\frac{8\pi G\rho}{3}}\,R\propto R\sqrt\rho}
+Same $\rho$, twice $R$: $v_e=2\times11.2=\mathbf{22.4\ \text{km/s}}$.
+\end{note}
+
+\begin{note}{Q9 \textperiodcentered\ LAUNCH TO INFINITY}{cBlue}
+A 1000 kg spaceship is launched from Earth's surface to infinity. Find the minimum energy needed.
+\sub{Solution}
+\fml{W=\frac{GMm}{R}=mgR}
+\fml{=1000\times9.8\times6.4\times10^6\approx\mathbf{6.3\times10^{10}\ \text{J}}}
+This is the binding energy at the surface. It is independent of the launch direction (without air).
+\end{note}
+
+\begin{note}{Q10 \textperiodcentered\ BINARY STAR RATIO}{cBlue}
+Two stars of masses $2m$ and $m$ orbit their common centre. Find the ratio of their orbital radii, speeds and kinetic energies.
+\sub{Solution}
+The centre of mass divides the separation in inverse ratio of masses:
+\fml{r_1:r_2=m_2:m_1=1:2}
+Both have the same $\omega$, so $v=\omega r$:
+\fml{v_1:v_2=1:2,\qquad K_1:K_2=\tfrac12(2m)v_1^2:\tfrac12m v_2^2=1:2}
+The heavier star moves slower on the smaller circle; both complete one orbit in the same time.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- rapid fire
+{\fontsize{6.25}{7.35}\selectfont
+\begin{tcolorbox}[enhanced,colback=cBlue!3,colframe={cBlue},boxrule=0.45pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.6mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cBlue}RAPID FIRE: SIX ONE-LINERS}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}cover the right side and answer}
+\vspace{0.6mm}
+\setlength{\tabcolsep}{0.5mm}%
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} Satellite total energy $E_0$: potential energy? & \textbf{$U=2E_0$, $K=-E_0$}\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} $g$ at height $R$ and at depth $R/2$? & \textbf{$g/4$ and $g/2$ --- not equal}\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} Extra speed to escape from a circular orbit? & \textbf{$(\sqrt2-1)v_o\approx0.414v_o$}\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} Areal velocity in terms of $L$? & \textbf{$L/2m$, constant}\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} Two stars in a binary: periods? & \textbf{equal; $T^2=4\pi^2d^3/G(m_1+m_2)$}\\[0.6mm]
+\textcolor{cGrey}{$\blacktriangleright$} $g$ at the centre of a uniform sphere? & \textbf{zero field, $V=-3GM/2R$}
+\end{tabularx}
+\end{tcolorbox}}
+
+% ---------------------------------------------------------------- numbers
+% ---------------------------------------------------------------- numbers
+{\fontsize{6.3}{7.4}\selectfont
+\begin{tcolorbox}[enhanced,colback=white,colframe={cGrey},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.8mm,bottom=0.9mm,before skip=1.4mm]
+{\fontsize{7.5}{8.7}\selectfont\bfseries\color{cGrey}NUMBERS TO CARRY INTO THE HALL}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}quote the number, then the formula behind it}
+\vspace{0.5mm}
+\setlength{\tabcolsep}{0.4mm}%
+\begin{tabularx}{\linewidth}{@{}*{7}{>{\centering\arraybackslash}X}@{}}
+\val{11.2 km/s} & \val{7.9 km/s} & \val{84.6 min} & \val{42,000 km} & \val{35,800 km} & \val{3.1 km/s} & \val{2.4 km/s}\\
+$v_e$ Earth & $v_o$ surface & $T$ surface & $r_{\text{geo}}$ & $h_{\text{geo}}$ & $v_{\text{geo}}$ & $v_e$ Moon\\
+\end{tabularx}
+\end{tcolorbox}}
+
+\newpage
+
+% ======================================================================
+%  PAGE 7 : PYQ — JEE ADVANCED + TRAPS
+% ======================================================================
+\sectionhead{PYQ WORKSHOP: JEE ADVANCED}{cavity fields, escape conditions, ellipse algebra and orbit energy}
+
+\begin{multicols}{2}
+
+\begin{note}{Q11 \textperiodcentered\ BULLET AND ESCAPE}{cPurple}
+A bullet is fired vertically with speed $v$ and reaches a maximum height where $g$ has fallen to $g/4$. If the escape speed from the surface is $v\sqrt N$, find $N$.
+\sub{Solution}
+$g_h=g/4$ at $h=R$. Energy to reach there:
+\fml{\frac12v^2=GM\left(\frac1R-\frac1{2R}\right)=\frac{GM}{2R}}
+\fml{v=\sqrt{\frac{GM}{R}},\qquad v_e=\sqrt{\frac{2GM}{R}}=\sqrt2\,v}
+Hence $N=\mathbf{2}$. Note $v$ is the circular-orbit speed at the surface, not the escape speed.
+\end{note}
+
+\begin{note}{Q12 \textperiodcentered\ CAVITY FORCE}{cPurple}
+A solid sphere of mass $M$, radius $R$ has a spherical cavity of radius $R/2$ whose centre is $R/2$ from the sphere's centre. Find the force on a point mass $m$ placed inside the cavity.
+\sub{Solution}
+Inside a cavity the field is uniform:
+\fml{E=\frac{GMd}{R^3},\qquad d=\frac R2}
+\fml{E=\frac{GM}{2R^2},\qquad F=mE=\frac{GMm}{2R^2}}
+The force is the same at every point of the cavity, directed from the sphere's centre towards the cavity centre.
+\end{note}
+
+\begin{note}{Q13 \textperiodcentered\ ELLIPSE ALGEBRA}{cPurple}
+A satellite moves in an ellipse with perigee $R$ and apogee $3R$. Find $a$, $e$, the speeds at the two apsides, and the period.
+\sub{Solution}
+\fml{r_p=R,\quad r_a=3R\ \Rightarrow\ a=\frac{r_p+r_a}{2}=2R}
+\fml{e=\frac{r_a-r_p}{r_a+r_p}=\frac12}
+\fml{v_p=\sqrt{\frac{GM}{a}\frac{1+e}{1-e}}=\sqrt{\frac{GM}{2R}\cdot3}=\sqrt{\frac{3GM}{2R}}}
+\fml{v_a=\frac{v_p}{3}=\sqrt{\frac{GM}{6R}},\qquad T=2\pi\sqrt{\frac{(2R)^3}{GM}}}
+The speed at $r=a=2R$ is $\sqrt{GM/2R}$, the circular speed there.
+\end{note}
+
+\begin{note}{Q14 \textperiodcentered\ SYNODIC PERIOD}{cPurple}
+Two satellites orbit in the same plane and the same sense at radii $r_1<r_2$. Find the time between two successive closest approaches.
+\sub{Solution}
+Angular speeds are $\omega_i=\sqrt{GM/r_i^3}$, with $\omega_1>\omega_2$. The inner satellite laps the outer once per synodic period:
+\fml{\frac{2\pi}{T_{\text{syn}}}=\omega_1-\omega_2}
+\fml{T_{\text{syn}}=\frac{T_1T_2}{T_2-T_1}}
+For $r_2=4r_1$: $T_2=8T_1$, so $T_{\text{syn}}=8T_1/7$.
+\end{note}
+
+\begin{note}{Q15 \textperiodcentered\ AREAL VELOCITY}{cPurple}
+A planet of mass $m$ moves around the Sun with angular momentum $L$. Show that its areal velocity is $L/2m$, and relate it to the ellipse.
+\sub{Solution}
+In time $dt$ the radius sweeps a triangle of area $\frac12r^2d\theta$:
+\fml{\frac{dA}{dt}=\frac12r^2\dot\theta=\frac{L}{2m}}
+For a full ellipse, area $\pi ab$ in time $T$:
+\fml{\frac{\pi ab}{T}=\frac{L}{2m}\ \Rightarrow\ L=\frac{2\pi mab}{T}}
+$L$ is constant because gravity is a central force; equal areas in equal times is the same statement.
+\end{note}
+
+\begin{note}{Q16 \textperiodcentered\ BINARY STARS}{cPurple}
+Two stars of masses $m_1$ and $m_2$ separated by $d$ revolve about their common centre of mass. Find their common period.
+\sub{Solution}
+Radii from the COM: $r_1=\dfrac{m_2d}{m_1+m_2}$, $r_2=\dfrac{m_1d}{m_1+m_2}$, with $r_1+r_2=d$.
+\fml{\frac{Gm_1m_2}{d^2}=m_1\omega^2r_1}
+\fml{\omega^2=\frac{G(m_1+m_2)}{d^3},\qquad T=2\pi\sqrt{\frac{d^3}{G(m_1+m_2)}}}
+Both stars have the \kw{same period} and the same angular speed; the heavier one moves on the smaller circle.
+\end{note}
+
+\begin{note}{Q17 \textperiodcentered\ POWER-LAW ORBIT}{cPurple}
+A particle moves in a circular orbit under a central force $F\propto r^n$. Show that $T\propto r^{(1-n)/2}$, then recover Kepler's third law.
+\sub{Solution}
+For a circular orbit, $|F|=mv^2/r=m\omega^2r$:
+\fml{r^n\propto \omega^2r\ \Rightarrow\ \omega^2\propto r^{n-1}}
+\fml{T=\frac{2\pi}{\omega}\propto r^{(1-n)/2}}
+For gravity $n=-2$, so $T\propto r^{3/2}$ --- Kepler's third law. The exponent is fixed by the force law: only an inverse-square force gives $T^2\propto r^3$.
+\end{note}
+
+\begin{note}{Q18 \textperiodcentered\ RAISING AN ORBIT}{cPurple}
+A satellite of mass $m$ is in a circular orbit of radius $r_1$. A short prograde burn sends it on an ellipse with apogee $r_2$; a second burn circularises it at $r_2$. Find the total energy the engine must supply.
+\sub{Solution}
+Only the total energy matters, not the two separate burns:
+\fml{E_1=-\frac{GMm}{2r_1},\qquad E_2=-\frac{GMm}{2r_2}}
+\fml{\Delta E=E_2-E_1=\frac{GMm}{2}\left(\frac1{r_1}-\frac1{r_2}\right)}
+For $r_2=2r_1$ this is $GMm/4r_1$. The two burns add kinetic energy at different speeds, so $\Delta E\neq\frac12m(\Delta v_1+\Delta v_2)^2$; use the energy difference, or the Hohmann $\Delta v$ formulas, never a blind sum.
+\end{note}
+
+
+
+\begin{note}{Q19 \textperiodcentered\ PARABOLIC COMET}{cPurple}
+A comet moves in a parabola with perihelion distance $p$. Find its speed at perihelion and at $r=2p$, and its total energy.
+\sub{Solution}
+For a parabola $E=0$, so at every point $\frac12mv^2=GMm/r$:
+\fml{v=\sqrt{\frac{2GM}{r}},\qquad v_p=\sqrt{\frac{2GM}{p}}}
+\fml{v(2p)=\sqrt{\frac{GM}{p}}=\frac{v_p}{\sqrt2}}
+It arrives from infinity with zero speed and leaves with zero speed; $a=\infty$.
+\end{note}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- traps
+{\fontsize{6.3}{7.4}\selectfont
+\begin{tcolorbox}[enhanced,colback=cRed!3,colframe={cRed},boxrule=0.45pt,leftrule=2.2pt,
+  arc=0.8mm,outer arc=0.8mm,left=1.6mm,right=1.4mm,top=0.9mm,bottom=1.0mm,before skip=1.6mm]
+{\fontsize{7.6}{8.8}\selectfont\bfseries\color{cRed}TRAPS THAT COST MARKS}\hfill
+{\fontsize{6.0}{6.8}\selectfont\color{muted}each line is a wrong answer waiting to happen}
+\vspace{0.6mm}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Inside a shell $E=0$ but $V\neq0$}: a body there still has potential energy $-GMm/R$.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Inside a solid sphere $E\propto r$}, not $1/r^2$; $g$ is maximum at the surface, not the centre.\\[0.7mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{$r=R+h$}, always from the centre. Using altitude in $v=\sqrt{GM/r}$ is the commonest slip.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Kepler's third law uses $a$}, the semi-major axis, not the current $r$ and not $r_p$ or $r_a$.\\[0.7mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Areal velocity is constant, speed is not}: a planet moves fastest at perihelion.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Escape speed is independent of direction} (without air); it is $\sqrt2$ times the circular speed at the same $r$.\\[0.7mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Geostationary must be equatorial}; a polar satellite can be sun-synchronous but never stationary.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Weightlessness is not zero gravity}: the astronaut and satellite share the same free fall.\\[0.7mm]
+\textcolor{cGrey}{$\blacktriangleright$} \kw{Higher orbit = slower speed but more energy}; speeding up at perigee raises apogee, it does not circularise.
+&
+\textcolor{cGrey}{$\blacktriangleright$} \kw{$U=2E$ and $K=-E$} for a circular orbit; do not quote $U=E$.
+\end{tabularx}
+\end{tcolorbox}}
+
+\end{document}

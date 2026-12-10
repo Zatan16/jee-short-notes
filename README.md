@@ -32,18 +32,21 @@ Build in the source folder, then keep the PDF in `pdfs/<subject>/`;
 Each chemistry chapter: concept pages → "structures you must be able to draw"
 gallery → definitions / self-check / compound index.
 
-## Physics — modern physics
+## Physics — mechanics & modern physics
 
 | Chapter | Source | PDF | Pages |
 |---|---|---|---|
 | Dual Nature of Radiation and Matter | `physics/Dual Nature - Short Notes.tex` | `pdfs/physics/Dual Nature - Short Notes.pdf` | 4 |
 | Atoms | `physics/Atoms - Short Notes.tex` | `pdfs/physics/Atoms - Short Notes.pdf` | 4 |
 | Nuclei | `physics/Nuclei - Short Notes.tex` | `pdfs/physics/Nuclei - Short Notes.pdf` | 4 |
+| Gravitation | `physics/Gravitation - Short Notes.tex` | `pdfs/physics/Gravitation - Short Notes.pdf` | 7 |
 
-Four sides per chapter: a formula/concept opening, a definitions-and-physical-picture
-page, an advanced JEE page (derivations, graphs, worked examples), then the formula
-sheet, traps and recall numbers. The shared layout lives in
-`physics/physics-style.tex`.
+Most modern-physics chapters are four sides: a formula/concept opening, a
+definitions-and-physical-picture page, an advanced JEE page (derivations, graphs,
+worked examples), then the formula sheet, traps and recall numbers. Gravitation is
+a seven-page arc: field and potential → the shape gallery and formula bank → g,
+energy and escape → Kepler and the ellipse → satellites and transfers → JEE Main
+and Advanced PYQ workshops. The shared layout lives in `physics/physics-style.tex`.
 
 ## Build
 
@@ -60,7 +63,7 @@ for f in "Group 1"[3-8]" - Short Notes" "d-Block - Short Notes" "f-Block - Short
 done
 
 cd ../physics
-for f in "Dual Nature" "Atoms" "Nuclei"; do
+for f in "Dual Nature" "Atoms" "Nuclei" "Gravitation"; do
   lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex"
   lualatex -interaction=nonstopmode -halt-on-error "$f - Short Notes.tex"
   mv -f "$f - Short Notes.pdf" ../pdfs/physics/
